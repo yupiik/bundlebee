@@ -104,7 +104,7 @@ public class Substitutor {
         return startOfString + doGetOrDefault(alveolus, descriptor, key, null, id) + endOfString;
     }
 
-    protected Map<String, Function<Object, String>> handlebarsHelpers() {
+    protected Map<String, Function<Object, Object>> handlebarsHelpers() {
         return Map.of();
     }
 

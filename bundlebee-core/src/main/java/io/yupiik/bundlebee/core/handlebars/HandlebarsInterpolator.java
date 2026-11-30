@@ -22,6 +22,7 @@ import io.yupiik.bundlebee.core.descriptor.Manifest;
 import io.yupiik.bundlebee.core.service.AlveolusHandler;
 import io.yupiik.fusion.framework.handlebars.HandlebarsCompiler;
 import io.yupiik.fusion.framework.handlebars.compiler.accessor.MapAccessor;
+import io.yupiik.fusion.framework.handlebars.helper.SafeString;
 import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
@@ -37,7 +38,7 @@ public class HandlebarsInterpolator {
 
     private final String id;
 
-    private final Map<String, Function<Object, String>> helpers;
+    private final Map<String, Function<Object, Object>> helpers;
 
     private final BiFunction<String, String, String> defaultLookup;
 
@@ -45,7 +46,7 @@ public class HandlebarsInterpolator {
             final Manifest.Alveolus alveolus,
             final AlveolusHandler.LoadedDescriptor descriptor,
             final String id,
-            final Map<String, Function<Object, String>> customHelpers,
+            final Map<String, Function<Object, Object>> customHelpers,
             final BiFunction<String, String, String> defaultLookup) {
         this.alveolus = alveolus;
         this.descriptor = descriptor;
@@ -55,17 +56,19 @@ public class HandlebarsInterpolator {
     }
 
     public String apply(final String template) {
-        final Map<String, Function<Object, String>> specificHelpers = helpers.entrySet().stream()
+        final Map<String, Function<Object, Object>> specificHelpers = helpers.entrySet().stream()
                 .collect(toMap(
                         Map.Entry::getKey, // inject the id as last param
                         p -> o -> p.getValue().apply(new Object[] {o, id})));
         specificHelpers.put(
-                "base64", a -> Base64.getEncoder().encodeToString(a.toString().getBytes(UTF_8)));
+                "base64",
+                a -> new SafeString(
+                        Base64.getEncoder().encodeToString(a.toString().getBytes(UTF_8))));
         specificHelpers.put(
                 "base64url",
-                a -> Base64.getUrlEncoder()
+                a -> new SafeString(Base64.getUrlEncoder()
                         .withoutPadding()
-                        .encodeToString(a.toString().getBytes(UTF_8)));
+                        .encodeToString(a.toString().getBytes(UTF_8))));
         final var rootData =
                 Map.of("alveolus", alveolus, "descriptor", descriptor, "executionId", id == null ? "" : id);
         return new HandlebarsCompiler(new MapAccessor() {

@@ -133,10 +133,10 @@ public class SubstitutorProducer {
     @Bean
     public Substitutor substitutor(final Configuration config) {
         final var self = new AtomicReference<Substitutor>();
-        final var helpers = new HashMap<String, Function<Object, String>>();
+        final var helpers = new HashMap<String, Function<Object, Object>>();
         final var ref = new Substitutor(it -> doSubstitute(self, config, it, null)) {
             @Override
-            protected Map<String, Function<Object, String>> handlebarsHelpers() {
+            protected Map<String, Function<Object, Object>> handlebarsHelpers() {
                 return helpers;
             }
 
