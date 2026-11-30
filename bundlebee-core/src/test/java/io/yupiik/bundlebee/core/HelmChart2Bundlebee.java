@@ -79,45 +79,87 @@ public final class HelmChart2Bundlebee {
         }
     }
 
+    private static boolean isHelmLabelMarker(final String stripped) {
+        // broad detection: any helm or well-known app.kubernetes.io chart label
+        return stripped.startsWith("helm.sh/")
+                || stripped.startsWith("app.kubernetes.io/")
+                || stripped.startsWith("heritage:")
+                || stripped.startsWith("release:")
+                || stripped.startsWith("chart:");
+    }
+
+    private static boolean isHelmLabel(final String stripped) {
+        // labels stripped from the output when converting a Helm chart to bundlebee
+        return stripped.startsWith("helm.sh/")
+                || stripped.startsWith("app.kubernetes.io/managed-by:")
+                || stripped.startsWith("heritage:")
+                || stripped.startsWith("release:")
+                || stripped.startsWith("chart:");
+    }
+
+    private static boolean isHelmLabelsBlock(final List<String> lines, final int from, final int labelsIndent) {
+        for (int i = from; i < lines.size(); i++) {
+            final var line = lines.get(i);
+            if (line.isBlank()) {
+                continue;
+            }
+            final var spaces = leadingSpaces(line);
+            if (spaces < labelsIndent) {
+                return false; // block ended before any helm label
+            }
+            if (spaces == labelsIndent && isHelmLabelMarker(line.strip())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static int leadingSpaces(final String line) {
+        int i = 0;
+        while (i < line.length() && line.charAt(i) == ' ') {
+            i++;
+        }
+        return i;
+    }
+
     private static String normalize(final List<String> lines) {
         final var out = new ArrayList<String>(lines.size());
-        int labels = -1;
-        for (final var line : lines) {
-            if (labels > 0) {
-                for (int i = 0; i < line.length(); i++) {
-                    if (line.charAt(i) != ' ') {
-                        if (i != labels) {
-                            // inject labels now
-                            final var prefix = IntStream.rangeClosed(0, labels)
-                                    .mapToObj(it -> "")
-                                    .collect(joining(" "));
-                            out.add(prefix + "app.kubernetes.io/managed-by: \"bundlebee\"");
-                            out.add(prefix + "deploy.by: \"{{user.name:-unknown}}\"");
-                            out.add(prefix + "deploy.time: \"{{annotations.deploytime}}\"");
-                            out.add(prefix + "deploy.environment: \"{{annotations.environment}}\"");
-                            out.add(prefix + "project.version: \"{{project.version}}\"");
-                            labels = -1;
-                            out.add(line);
-                        } else {
-                            final var stripped = line.strip();
-                            if (!stripped.startsWith("helm.sh/")
-                                    && !stripped.startsWith("app.kubernetes.io/managed-by:")
-                                    && !stripped.startsWith("release:")
-                                    && !stripped.startsWith("heritage:")
-                                    && !stripped.startsWith("release:")
-                                    && !stripped.startsWith("chart:")) {
-                                out.add(line);
-                            }
-                        }
-                        break;
-                    }
-                }
-            } else if (line.strip().equals("labels:")) {
+        int index = 0;
+        while (index < lines.size()) {
+            final var line = lines.get(index);
+            if (!line.strip().equals("labels:")) {
                 out.add(line);
-                labels = line.indexOf("l") + 2;
-            } else {
-                out.add(line);
+                index++;
+                continue;
             }
+            final var labels = line.indexOf('l') + 2;
+            if (!isHelmLabelsBlock(lines, index + 1, labels)) {
+                // not a Helm metadata.labels (e.g. a CRD OpenAPI schema 'labels' branch
+                // with additionalProperties/type children): pass through untouched
+                out.add(line);
+                index++;
+                continue;
+            }
+            // genuine Helm metadata.labels: keep non-helm children, drop helm-specific ones
+            out.add(line);
+            index++;
+            while (index < lines.size()) {
+                final var current = lines.get(index);
+                if (leadingSpaces(current) != labels) {
+                    break; // reprocess this outdent line in the outer loop
+                }
+                if (!isHelmLabel(current.strip())) {
+                    out.add(current);
+                }
+                index++;
+            }
+            final var prefix =
+                    IntStream.rangeClosed(0, labels).mapToObj(it -> "").collect(joining(" "));
+            out.add(prefix + "app.kubernetes.io/managed-by: \"bundlebee\"");
+            out.add(prefix + "deploy.by: \"{{user.name:-unknown}}\"");
+            out.add(prefix + "deploy.time: \"{{annotations.deploytime}}\"");
+            out.add(prefix + "deploy.environment: \"{{annotations.environment}}\"");
+            out.add(prefix + "project.version: \"{{project.version}}\"");
         }
         return String.join("\n", out);
     }
