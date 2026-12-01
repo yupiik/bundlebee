@@ -53,6 +53,13 @@ class ConditionJsonEvaluatorTest {
     @ParameterizedTest
     @CsvSource({
         "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":1}','{\"v\":1}',true",
+        "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":\"1\"}','{\"v\":1}',true",
+        "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":1}','{\"v\":\"1\"}',true",
+        "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":\"false\"}','{\"v\":false}',true",
+        "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":true}','{\"v\":\"true\"}',true",
+        "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":\"2\"}','{\"v\":1}',false",
+        "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":{\"key\":\"value\"}}','{\"v\":{\"key\":\"value\"}}',true",
+        "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":[\"value\",true]}','{\"v\":[\"value\",true]}',true",
         "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":\"foo\"}','{\"v\":\"foo\"}',true",
         "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":\"foo\"}','{\"v\":\"bar\"}',false",
         "'{\"type\":\"JSON_POINTER\",\"pointer\":\"/v\",\"value\":\"foo\"}','{}',false",

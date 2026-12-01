@@ -188,6 +188,40 @@ class KubernetesClientProducerTest {
     }
 
     @Test
+    void selectedKubeconfigClusterProvidesHttpProxyAndExplicitSettingsOverrideIt() throws Exception {
+        final var config =
+                kubeconfig("http://cluster.test:12345", Map.of(), Map.of("proxy-url", "http://localhost:8123"));
+        try (final var fixture = new Fixture(Map.of("kubeconfig", config), event -> {})) {
+            final var address = (InetSocketAddress) fixture.fusion
+                    .proxy()
+                    .orElseThrow()
+                    .select(URI.create("http://cluster.test:12345"))
+                    .get(0)
+                    .address();
+            assertEquals("localhost", address.getHostString());
+            assertEquals(8123, address.getPort());
+        }
+        try (final var fixture = new Fixture(
+                Map.of(
+                        "kubeconfig",
+                        config,
+                        "bundlebee.kube.proxy.host",
+                        "localhost",
+                        "bundlebee.kube.proxy.port",
+                        "8124"),
+                event -> {})) {
+            final var address = (InetSocketAddress) fixture.fusion
+                    .proxy()
+                    .orElseThrow()
+                    .select(URI.create("http://cluster.test:12345"))
+                    .get(0)
+                    .address();
+            assertEquals("localhost", address.getHostString());
+            assertEquals(8124, address.getPort());
+        }
+    }
+
+    @Test
     void proxyAuthenticationAndSystemPropertySwitchArePreserved() throws Exception {
         final var key = "jdk.http.auth.tunneling.disabledSchemes";
         final var previous = System.getProperty(key);

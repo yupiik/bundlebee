@@ -89,3 +89,6 @@ To use the template previously defined, just define another alveolus which binds
 <.> Binds the placeholders of the imported template.
 
 TIP: if your alveolus imports a dependency reimporting the template, the placeholders nesting will be respected which means the context is always the deepest one.
+
+Manifest and dependency placeholder bindings are defaults: explicit CLI placeholders, Maven `<customPlaceholders>`, system properties, environment variables and other configuration sources can override them.
+For example, `--service.port 8080` overrides the `7070` binding above without modifying the manifest.

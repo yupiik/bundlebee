@@ -20,7 +20,6 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import io.yupiik.bundlebee.core.configuration.ThreadLocalConfigSource;
 import io.yupiik.fusion.framework.api.configuration.Configuration;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
@@ -59,7 +58,7 @@ class SubstitutorTest {
                                         + "       \"email\": \"test@test.com\","
                                         + "       \"auth\": \"dGVzdDpzZWNyZXQ=\"" + "     }" + "   }" + " } " + "")
                                 .getBytes(StandardCharsets.UTF_8)),
-                new SubstitutorProducer(null, null, null, null, null, null, new ThreadLocalConfigSource())
+                new SubstitutorProducer(null, null, null, null, null, null)
                         .substitutor(Configuration.of(
                                 Map.of("domain", "localhost:5000", "username", "test", "password", "secret")))
                         .replace(

@@ -23,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.yupiik.bundlebee.core.configuration.GlobalConfiguration;
+import io.yupiik.bundlebee.core.configuration.ThreadLocalConfigSource;
+import io.yupiik.bundlebee.core.lang.Substitutor;
 import io.yupiik.fusion.framework.api.configuration.Configuration;
 import io.yupiik.fusion.framework.api.configuration.ConfigurationSource;
 import io.yupiik.fusion.framework.api.scope.DefaultScoped;
@@ -209,6 +211,23 @@ class BundleBeeBootstrapTest {
     }
 
     @Test
+    void placeholderDefaultsFollowLazyEmbeddingCliAndPlaceholderOnlyInvocationOverrides() {
+        final var value = new AtomicReference<>("first");
+        final ConfigurationSource source = key -> "bootstrap.value".equals(key) ? value.get() : null;
+        assertEquals("first", invoke(List.of(), source).placeholder());
+        value.set("second");
+        assertEquals("second", invoke(List.of(), source).placeholder());
+        assertEquals("cli", invoke(List.of("--bootstrap-value", "cli"), source).placeholder());
+        assertEquals(
+                "invocation",
+                launchAndObserve(
+                                List.of("--bootstrap-value", "cli"),
+                                args -> new BundleBee().launch(args, source, Map.of("bootstrap.value", "invocation")))
+                        .placeholder());
+        assertEquals("manifest", invoke(List.of(), Map.of()).placeholder());
+    }
+
+    @Test
     void concurrentInvocationsDoNotShareOverrides() throws Exception {
         final var file = directory.resolve("concurrent.properties");
         Files.writeString(file, "bootstrap.value=file\n");
@@ -328,6 +347,7 @@ class BundleBeeBootstrapTest {
                 : Map.<String, String>of();
         final var observation = test.invoke(options, embedding);
         assertEquals(mode, observation.value());
+        assertEquals(mode, observation.placeholder());
         assertEquals(!"cli".equals(mode), observation.dryRun());
         assertEquals(!"cli".equals(mode), observation.verbose());
         // Neither input files nor decoded Argo/embedding values become system properties.
@@ -410,7 +430,8 @@ class BundleBeeBootstrapTest {
             String lazy,
             boolean dryRun,
             boolean verbose,
-            String kubeconfig) {}
+            String kubeconfig,
+            String placeholder) {}
 
     @DefaultScoped
     @Command(name = "bootstrap-probe", description = "Exercises the generated CLI bootstrap boundary.")
@@ -419,12 +440,20 @@ class BundleBeeBootstrapTest {
         private final ProbeConfiguration options;
         private final Configuration configuration;
         private final GlobalConfiguration global;
+        private final ThreadLocalConfigSource context;
+        private final Substitutor substitutor;
 
         public Probe(
-                final ProbeConfiguration options, final Configuration configuration, final GlobalConfiguration global) {
+                final ProbeConfiguration options,
+                final Configuration configuration,
+                final GlobalConfiguration global,
+                final ThreadLocalConfigSource context,
+                final Substitutor substitutor) {
             this.options = options;
             this.configuration = configuration;
             this.global = global;
+            this.context = context;
+            this.substitutor = substitutor;
         }
 
         @Override
@@ -438,7 +467,10 @@ class BundleBeeBootstrapTest {
                             configuration.get("bootstrap.lazy").orElse("missing"),
                             global.kube().dryRun(),
                             global.kube().verbose(),
-                            global.kube().kubeconfig()));
+                            global.kube().kubeconfig(),
+                            context.withContext(
+                                    Map.of("bootstrap.value", "manifest"),
+                                    () -> substitutor.replace("{{bootstrap.value}}", options.id()))));
         }
     }
 

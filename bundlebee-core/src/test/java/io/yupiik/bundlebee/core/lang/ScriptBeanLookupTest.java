@@ -19,7 +19,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.yupiik.bundlebee.core.configuration.ThreadLocalConfigSource;
 import io.yupiik.bundlebee.core.event.OnPrepareDescriptor;
 import io.yupiik.bundlebee.extension.ScriptExtension;
 import io.yupiik.fusion.framework.api.ConfiguringContainer;
@@ -45,8 +44,7 @@ class ScriptBeanLookupTest {
         assertTrue(manager.getEngineFactories().stream()
                 .anyMatch(factory -> factory.getEngineName().equals("OpenJDK Nashorn")));
         try (final var container = container(new AtomicInteger())) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, null, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, null, null)
                     .substitutor(Configuration.of(Map.of()));
             for (final var language : List.of("js", "javascript", "application/javascript")) {
                 assertEquals(
@@ -61,8 +59,7 @@ class ScriptBeanLookupTest {
         Files.writeString(script, "lookupByType.apply(Java.type('java.lang.StringBuilder').class).toString();");
         final var destroyed = new AtomicInteger();
         try (final var container = container(destroyed)) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, null, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, null, null)
                     .substitutor(Configuration.of(Map.of()));
             assertEquals("bean", substitutor.replace("{{jsr223:" + script + "}}", null));
             assertEquals(1, destroyed.get());
@@ -72,8 +69,7 @@ class ScriptBeanLookupTest {
     @Test
     void reportsMissingEngineWithoutFallingBackToJavascript() {
         try (final var container = container(new AtomicInteger())) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, null, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, null, null)
                     .substitutor(Configuration.of(Map.of()));
             final var failure = assertThrows(
                     IllegalStateException.class,
@@ -87,8 +83,7 @@ class ScriptBeanLookupTest {
     void nameLookupIsNotExposedAndEarlierTypeLookupsAreClosed() {
         final var destroyed = new AtomicInteger();
         try (final var container = container(destroyed)) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, null, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, null, null)
                     .substitutor(Configuration.of(Map.of()));
             final var failure = assertThrows(
                     RuntimeException.class,
@@ -104,8 +99,7 @@ class ScriptBeanLookupTest {
     @Test
     void generatedExtensionIsDiscoverableAndObserversAreSynchronous() {
         try (final var container = ConfiguringContainer.of().start()) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, container, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, container, null)
                     .substitutor(Configuration.of(Map.of()));
             assertEquals(
                     "extension",
@@ -128,8 +122,7 @@ class ScriptBeanLookupTest {
     void closesTypeLookupsAfterEvaluation() {
         final var destroyed = new AtomicInteger();
         try (final var container = container(destroyed)) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, null, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, null, null)
                     .substitutor(Configuration.of(Map.of()));
             assertEquals(
                     "bean",
@@ -150,8 +143,7 @@ class ScriptBeanLookupTest {
     void closesLookupsWhenScriptFails() {
         final var destroyed = new AtomicInteger();
         try (final var container = container(destroyed)) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, null, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, null, null)
                     .substitutor(Configuration.of(Map.of()));
             assertThrows(
                     IllegalStateException.class,
@@ -165,8 +157,7 @@ class ScriptBeanLookupTest {
     @Test
     void recognizesLanguageMarker() {
         try (final var container = container(new AtomicInteger())) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, null, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, null, null)
                     .substitutor(Configuration.of(Map.of()));
             assertEquals("ok", substitutor.replace("{{jsr223:// bundlebee.language: javascript\n'ok';}}", null));
         }
@@ -184,8 +175,7 @@ class ScriptBeanLookupTest {
                     }
                 })
                 .start()) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, null, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, null, null)
                     .substitutor(Configuration.of(Map.of()));
             assertEquals(
                     "bean",
@@ -213,8 +203,7 @@ class ScriptBeanLookupTest {
                             }
                         })
                 .start()) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, null, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, null, null)
                     .substitutor(Configuration.of(Map.of()));
             final var failure = assertThrows(
                     IllegalStateException.class,
@@ -248,8 +237,7 @@ class ScriptBeanLookupTest {
                             }
                         })
                 .start()) {
-            final var substitutor = new SubstitutorProducer(
-                            null, null, null, container, null, null, new ThreadLocalConfigSource())
+            final var substitutor = new SubstitutorProducer(null, null, null, container, null, null)
                     .substitutor(Configuration.of(Map.of()));
             final var failure = assertThrows(
                     AssertionError.class,

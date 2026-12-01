@@ -26,22 +26,22 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.MissingResourceException;
 import java.util.Properties;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 import java.util.logging.Handler;
-import java.util.logging.Level;
-import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
 import org.apache.maven.execution.MavenSession;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecution;
 import org.apache.maven.plugin.PluginParameterExpressionEvaluator;
-import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
+import org.slf4j.bridge.SLF4JBridgeHandler;
 
 /**
  * Enables to have some global extension points - to change the classloader for ex.
@@ -59,12 +59,8 @@ public abstract class BaseMojo extends AbstractMojo {
     @Parameter(property = "bundlebee.skip", defaultValue = "false")
     private boolean skip;
     /**
-     * If true, use JUL only. Otherwise also forward INFO and higher records published on
-     * the execution thread to Maven, subject to the existing JUL logger levels and filters.
-     * Unowned async callbacks (including child threads and pooled workers) use JUL only:
-     * ownership cannot be inferred without explicit propagation.
-     * JUL handlers, levels and parent routing are never replaced or reconfigured, so an
-     * owner-thread record can appear through both JUL and Maven if JUL has an output handler.
+     * If true, leave JUL configuration unchanged. Otherwise temporarily bridge
+     * BundleBee and its JUL-using dependencies to Maven's SLF4J backend when needed.
      */
     @Parameter(property = "bundlebee.useDefaultLogging", defaultValue = "false")
     private boolean useDefaultLogging;
@@ -98,16 +94,17 @@ public abstract class BaseMojo extends AbstractMojo {
             getLog().info(getClass().getName() + " execution skipped");
             return;
         }
-        final var reset = setupLogger("io.yupiik.bundlebee");
-        try {
-            final ConfigurationSource source = session == null
-                    ? key -> null
-                    : new MavenConfigSource(
-                            new PluginParameterExpressionEvaluator(session, mojoExecution),
-                            !skipMavenForcedFilteringForPlaceholders);
+        final ConfigurationSource source = session == null
+                ? key -> null
+                : new MavenConfigSource(
+                        new PluginParameterExpressionEvaluator(session, mojoExecution),
+                        !skipMavenForcedFilteringForPlaceholders);
+        if (useDefaultLogging) {
             doExecute(source);
-        } finally {
-            reset.run();
+            return;
+        }
+        try (final var forwarding = JulLogging.register()) {
+            doExecute(source);
         }
     }
 
@@ -157,88 +154,112 @@ public abstract class BaseMojo extends AbstractMojo {
         }
         final var from = requireNonNull(
                 Thread.currentThread().getContextClassLoader().getResourceAsStream(value),
-                () -> "Can\'t find \'" + value + "\'");
+                () -> "Can't find '" + value + "'");
         return new InputStreamReader(from, UTF_8);
     }
 
-    private Runnable setupLogger(final String name) {
-        if (useDefaultLogging) {
-            return () -> {};
-        }
-        final var logger = Logger.getLogger(name);
-        final var forwarding = new ForwardingHandler(getLog(), Thread.currentThread());
-        logger.addHandler(forwarding);
-        return () -> {
-            logger.removeHandler(forwarding);
-            forwarding.close();
-        };
-    }
+    private static final class JulLogging {
+        // BundleBee and its JUL-using runtime dependencies. Never take over the root logger.
+        private static final List<String> NAMESPACES =
+                List.of("io.yupiik.bundlebee", "io.yupiik.fusion", "org.yaml.snakeyaml");
 
-    private static final class ForwardingHandler extends Handler {
-        private Log log;
-        private volatile Thread owner;
-
-        private ForwardingHandler(final Log log, final Thread owner) {
-            this.log = log;
-            this.owner = owner;
-            setLevel(Level.INFO);
-        }
-
-        @Override
-        public void publish(final LogRecord record) {
-            // Match the publishing thread, not the record's (potentially supplied) thread id.
-            if (Thread.currentThread() != owner || !isLoggable(record)) {
-                return;
-            }
-            switch (record.getLevel().getName()) {
-                case "INFO":
-                    log.info(toMessage(record), record.getThrown());
-                    break;
-                case "WARNING":
-                    log.warn(toMessage(record), record.getThrown());
-                    break;
-                case "SEVERE":
-                    log.error(toMessage(record), record.getThrown());
-                    break;
-                default:
-                    log.debug(toMessage(record), record.getThrown());
-            }
-        }
-
-        private String toMessage(final LogRecord record) {
-            final var catalog = record.getResourceBundle();
-            var format = record.getMessage();
-            if (catalog != null) {
-                try {
-                    format = catalog.getString(record.getMessage());
-                } catch (final MissingResourceException ex) {
-                    format = record.getMessage();
-                }
-            }
-            try {
-                final var parameters = record.getParameters();
-                if (parameters == null || parameters.length == 0) {
-                    return format;
-                }
-                if (format.contains("{0") || format.contains("{1") || format.contains("{2") || format.contains("{3")) {
-                    return java.text.MessageFormat.format(format, parameters);
-                }
-                return format;
-            } catch (final Exception ex) {
-                return format;
-            }
-        }
-
-        @Override
-        public void flush() {
+        private JulLogging() {
             // no-op
         }
 
-        @Override
-        public void close() throws SecurityException {
-            // No thread-local context is installed or inherited by worker threads.
-            owner = null;
-            log = null;
+        private static Registration register() {
+            final var releases = new ArrayList<Runnable>();
+            try {
+                for (final var namespace : NAMESPACES) {
+                    releases.add(acquire(Logger.getLogger(namespace)));
+                }
+            } catch (final RuntimeException | Error failure) {
+                releases.forEach(Runnable::run);
+                throw failure;
+            }
+            return () -> releases.forEach(Runnable::run);
+        }
+
+        @SuppressWarnings("unchecked")
+        private static Runnable acquire(final Logger logger) {
+            synchronized (logger) {
+                for (final var handler : logger.getHandlers()) {
+                    // Only JDK types cross isolated plugin realms.
+                    if (handler.getClass().getName().equals(BridgeV1.class.getName())) {
+                        if (!(handler instanceof Supplier<?>)) {
+                            throw new IllegalStateException("Incompatible BundleBee JUL BridgeV1 protocol");
+                        }
+                        return ((Supplier<Runnable>) handler).get();
+                    }
+                }
+                if (alreadyBridged(logger)) {
+                    return () -> {};
+                }
+                final var bridge = new BridgeV1(logger);
+                final var release = bridge.get();
+                for (final var handler : bridge.previous) {
+                    logger.removeHandler(handler);
+                }
+                logger.setUseParentHandlers(false);
+                logger.addHandler(bridge);
+                return release;
+            }
+        }
+
+        private static boolean alreadyBridged(final Logger logger) {
+            for (var current = logger; current != null; current = current.getParent()) {
+                for (final var handler : current.getHandlers()) {
+                    for (Class<?> type = handler.getClass(); type != null; type = type.getSuperclass()) {
+                        if (type.getName().equals(SLF4JBridgeHandler.class.getName())) {
+                            return true;
+                        }
+                    }
+                }
+                if (!current.getUseParentHandlers()) {
+                    break;
+                }
+            }
+            return false;
+        }
+
+        private interface Registration extends AutoCloseable {
+            @Override
+            void close();
+        }
+
+        private static final class BridgeV1 extends SLF4JBridgeHandler implements Supplier<Runnable> {
+            private final Logger logger;
+            private final Handler[] previous;
+            private final boolean parents;
+            private int references;
+
+            private BridgeV1(final Logger logger) {
+                this.logger = logger;
+                previous = logger.getHandlers();
+                parents = logger.getUseParentHandlers();
+            }
+
+            @Override
+            public Runnable get() {
+                synchronized (logger) {
+                    references++;
+                }
+                final var closed = new AtomicBoolean();
+                return () -> {
+                    if (!closed.compareAndSet(false, true)) {
+                        return;
+                    }
+                    synchronized (logger) {
+                        if (--references == 0) {
+                            logger.removeHandler(this);
+                            for (final var handler : previous) {
+                                logger.addHandler(handler);
+                            }
+                            logger.setUseParentHandlers(parents);
+                        }
+                    }
+                };
+            }
         }
     }
 }

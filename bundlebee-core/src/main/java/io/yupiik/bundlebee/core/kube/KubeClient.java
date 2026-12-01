@@ -720,29 +720,53 @@ public class KubeClient {
     private CompletionStage<?> awaitDeletion(final Map<String, Object> desc) {
         final var promise = new CompletableFuture<Void>();
         final var result = new AtomicBoolean();
+        final var inFlight = new AtomicBoolean();
         final var kindLowerCased = ((String) desc.get("kind")).toLowerCase(ROOT) + 's';
         final var delay = 500;
         final var remainingRetries = new AtomicInteger(30000 / delay);
-        scheduledExecutorService.scheduleWithFixedDelay(
-                () -> doExists(result, desc, kindLowerCased)
-                        .thenApply(updated -> {
-                            if (!result.get()) {
-                                promise.complete(null);
+        final var task = scheduledExecutorService.scheduleWithFixedDelay(
+                () -> {
+                    if (promise.isDone()) {
+                        return;
+                    }
+                    // Count intervals independently of HTTP completion, including stalled requests.
+                    if (remainingRetries.getAndDecrement() == 0) {
+                        promise.completeExceptionally(new IllegalArgumentException(
+                                "Resource was not deleted in 30s: " + desc.get("metadata")));
+                        return;
+                    }
+                    if (!inFlight.compareAndSet(false, true)) {
+                        return;
+                    }
+                    if (promise.isDone()) {
+                        inFlight.set(false);
+                        return;
+                    }
+                    try {
+                        doExists(result, desc, kindLowerCased).whenComplete((ok, ko) -> {
+                            try {
+                                if (promise.isDone()) {
+                                    return;
+                                }
+                                if (ko != null) {
+                                    promise.completeExceptionally(ko);
+                                } else if (!result.get()) {
+                                    promise.complete(null);
+                                }
+                            } finally {
+                                inFlight.set(false);
                             }
-                            return null;
-                        })
-                        .whenComplete((ok, ko) -> {
-                            if (promise.isDone() || promise.isCompletedExceptionally()) {
-                                return;
-                            }
-                            if (remainingRetries.decrementAndGet() == 0) {
-                                promise.completeExceptionally(new IllegalArgumentException(
-                                        "Resource was not deleted in 30s: " + desc.get("metadata")));
-                            }
-                        }),
+                        });
+                    } catch (final RuntimeException failure) {
+                        promise.completeExceptionally(failure);
+                        inFlight.set(false);
+                    }
+                },
                 0,
                 delay,
                 MILLISECONDS);
+        // Register after obtaining the handle: an immediate poll may already have completed the promise.
+        promise.whenComplete((ok, ko) -> task.cancel(false));
         return promise;
     }
 

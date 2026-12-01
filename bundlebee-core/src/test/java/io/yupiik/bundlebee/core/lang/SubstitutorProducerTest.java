@@ -83,14 +83,13 @@ class SubstitutorProducerTest {
     @Test
     void nestedResolutionPropagatesIdsAndEmitsResolvedFallbacks() {
         final var events = new ArrayList<OnPlaceholder>();
-        final var producer =
-                new SubstitutorProducer(null, null, null, null, null, null, new ThreadLocalConfigSource()) {
-                    @Override
-                    protected void onPlaceholder(
-                            final String name, final String fallback, final String value, final String id) {
-                        events.add(new OnPlaceholder(name, fallback, value, id));
-                    }
-                };
+        final var producer = new SubstitutorProducer(null, null, null, null, null, null) {
+            @Override
+            protected void onPlaceholder(
+                    final String name, final String fallback, final String value, final String id) {
+                events.add(new OnPlaceholder(name, fallback, value, id));
+            }
+        };
         producer.setInvocationPlaceholders(Map.of("value", "invocation"));
         producer.getByIdContextualPlaceholders().put("one", Map.of("key", "value", "value", "first"));
         producer.getByIdContextualPlaceholders().put("two", Map.of("key", "value", "value", "second"));
@@ -118,27 +117,26 @@ class SubstitutorProducerTest {
         final var events = new ArrayList<OnPlaceholder>();
         final var lookupFailure = new IllegalArgumentException("lookup");
         final var observerFailure = new IllegalStateException("observer");
-        final var producer =
-                new SubstitutorProducer(null, null, null, null, null, null, new ThreadLocalConfigSource()) {
-                    @Override
-                    protected String doSubstitute(
-                            final AtomicReference<Substitutor> self,
-                            final Configuration config,
-                            final String placeholder,
-                            final String id) {
-                        if ("failure".equals(placeholder)) {
-                            throw lookupFailure;
-                        }
-                        return "value".equals(placeholder) ? "resolved" : null;
-                    }
+        final var producer = new SubstitutorProducer(null, null, null, null, null, null) {
+            @Override
+            protected String doSubstitute(
+                    final AtomicReference<Substitutor> self,
+                    final Configuration config,
+                    final String placeholder,
+                    final String id) {
+                if ("failure".equals(placeholder)) {
+                    throw lookupFailure;
+                }
+                return "value".equals(placeholder) ? "resolved" : null;
+            }
 
-                    @Override
-                    protected void onPlaceholder(
-                            final String name, final String fallback, final String value, final String id) {
-                        events.add(new OnPlaceholder(name, fallback, value, id));
-                        throw observerFailure;
-                    }
-                };
+            @Override
+            protected void onPlaceholder(
+                    final String name, final String fallback, final String value, final String id) {
+                events.add(new OnPlaceholder(name, fallback, value, id));
+                throw observerFailure;
+            }
+        };
         final var substitute = producer.substitutor(Configuration.of(Map.of()));
         assertSame(
                 observerFailure,
@@ -165,15 +163,13 @@ class SubstitutorProducerTest {
         final var file = Files.writeString(root.resolve("nested.txt"), "{{value}}/{{executionId}}");
         final var events = new ArrayList<OnPlaceholder>();
         try (final var json = container.lookup(JsonMapper.class)) {
-            final var withJson =
-                    new SubstitutorProducer(
-                            json.instance(), null, null, null, null, null, new ThreadLocalConfigSource()) {
-                        @Override
-                        protected void onPlaceholder(
-                                final String name, final String fallback, final String value, final String id) {
-                            events.add(new OnPlaceholder(name, fallback, value, id));
-                        }
-                    };
+            final var withJson = new SubstitutorProducer(json.instance(), null, null, null, null, null) {
+                @Override
+                protected void onPlaceholder(
+                        final String name, final String fallback, final String value, final String id) {
+                    events.add(new OnPlaceholder(name, fallback, value, id));
+                }
+            };
             withJson.getByIdContextualPlaceholders().put("run", Map.of("value", "contextual"));
             final var recursive = withJson.substitutor(Configuration.of(Map.of("value", "configured")));
             assertEquals("contextual/run", recursive.replace("{{bundlebee-json-inline-file:" + file + "}}", "run"));
@@ -190,7 +186,7 @@ class SubstitutorProducerTest {
 
     @Test
     void handlebarsPlaceholderHelperAcceptsExplicitNullId() {
-        final var producer = new SubstitutorProducer(null, null, null, null, null, null, new ThreadLocalConfigSource());
+        final var producer = new SubstitutorProducer(null, null, null, null, null, null);
         producer.getByIdContextualPlaceholders().put("run", Map.of("value", "contextual"));
         final var substitute = producer.substitutor(Configuration.of(Map.of("value", "configured")));
         try (final var json = container.lookup(JsonMapper.class)) {
@@ -206,8 +202,7 @@ class SubstitutorProducerTest {
 
     @Test
     void invocationPlaceholdersAreCopiedAndFallbackAfterContextualValues() {
-        final var producer =
-                new SubstitutorProducer(null, null, null, container, null, null, new ThreadLocalConfigSource());
+        final var producer = new SubstitutorProducer(null, null, null, container, null, null);
         final var values = new HashMap<>(Map.of("message", "invocation", "kubeconfig", "placeholder-only"));
         producer.setInvocationPlaceholders(values);
         values.put("message", "mutated");
@@ -223,15 +218,43 @@ class SubstitutorProducerTest {
         assertEquals("explicit", config.get("kubeconfig").orElseThrow());
         assertEquals(
                 "config",
-                new SubstitutorProducer(null, null, null, container, null, null, new ThreadLocalConfigSource())
+                new SubstitutorProducer(null, null, null, container, null, null)
                         .substitutor(config)
                         .replace("{{message}}", null));
     }
 
     @Test
+    void manifestDefaultsFollowInvocationAndConfigurationAndRestoreNestedContexts() {
+        try (final var configuration = container.lookup(Configuration.class);
+                final var contextInstance = container.lookup(ThreadLocalConfigSource.class)) {
+            final var context = contextInstance.instance();
+            final var producer = new SubstitutorProducer(null, null, null, null, null, null);
+            producer.setInvocationPlaceholders(Map.of("message", "standalone"));
+            producer.setInvocationPlaceholders("run", Map.of("message", "execution"));
+            final var substitute = producer.substitutor(configuration.instance());
+            final var template = "{{message}}/{{decipher.masterKey}}/{{default:-inline}}";
+            context.withContext(
+                    Map.of("message", "manifest", "decipher.masterKey", "manifest", "default", "parent"), () -> {
+                        assertEquals("execution/test/parent", substitute.replace(template, "run"));
+                        assertEquals("standalone/test/parent", substitute.replace(template, null));
+                        producer.getByIdContextualPlaceholders().put("run", Map.of("message", "special-command"));
+                        assertEquals("special-command/test/parent", substitute.replace(template, "run"));
+                        producer.clearInvocationPlaceholders("run");
+                        assertEquals("standalone/test/parent", substitute.replace(template, "run"));
+                        context.withContext(Map.of("default", "child"), () -> {
+                            assertEquals("standalone/test/child", substitute.replace(template, "run"));
+                            return null;
+                        });
+                        assertEquals("standalone/test/parent", substitute.replace(template, "run"));
+                        return null;
+                    });
+            assertEquals("standalone/test/inline", substitute.replace(template, "run"));
+        }
+    }
+
+    @Test
     void executionPlaceholdersAreCopiedIsolatedAndReleased() {
-        final var producer =
-                new SubstitutorProducer(null, null, null, container, null, null, new ThreadLocalConfigSource());
+        final var producer = new SubstitutorProducer(null, null, null, container, null, null);
         final var values = new HashMap<>(Map.of("message", "first"));
         producer.setInvocationPlaceholders("first-id", values);
         producer.setInvocationPlaceholders("second-id", Map.of("message", "second"));
@@ -298,8 +321,7 @@ class SubstitutorProducerTest {
                 return completedFuture(Map.of("data", Map.of("token", "dmFsdWU=")));
             }
         };
-        final var producer =
-                new SubstitutorProducer(null, client, null, container, null, null, new ThreadLocalConfigSource());
+        final var producer = new SubstitutorProducer(null, client, null, container, null, null);
         assertEquals(
                 "value",
                 producer.doSubstitute(

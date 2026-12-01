@@ -4,7 +4,7 @@
 :minisite-index-description: Build-time Fusion registration, configuration and JSON integration.
 :minisite-index-icon: plug
 
-BundleBee 2 Java extensions target Java 17 and Yupiik Fusion `1.2.1-SNAPSHOT`.
+BundleBee 2 Java extensions target Java 17 and Yupiik Fusion `1.3.0`.
 Use the same BundleBee version as the host application (`2.0.0-SNAPSHOT` for the current development line).
 Manifest-only bundles do not need Java extension code or a dependency injection container.
 

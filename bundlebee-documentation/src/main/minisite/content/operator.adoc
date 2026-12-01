@@ -47,7 +47,7 @@ Arbitrary recipe placeholder names remain supported: pass `--message hello` and 
 Unknown non-reserved keys go into an invocation-owned placeholder-only map, never into Fusion configuration or service startup settings.
 Placeholder keys are exact: `--recipe.message` supplies `{{recipe.message}}`, not `{{recipe-message}}`.
 Known command options remain actual CLI options; reserved BundleBee/Fusion configuration namespaces, global aliases, JVM/bootstrap keys and other-command options are rejected rather than treated as placeholders.
-Execution-context (manifest) placeholders take precedence over invocation placeholders, which take precedence over the normal configuration fallback; built-in substitution functions retain their existing behavior.
+Invocation placeholders take precedence over normal configuration values, which in turn override manifest/dependency placeholder defaults; built-in substitution functions and explicit execution-ID contextual overrides retain their existing behavior.
 Each event has its own command and placeholder overrides; these do not change the operator's startup configuration or subsequent events.
 The operator allocates an execution ID, registers that event's placeholders, waits for asynchronous execution before closing the command lookup, and clears the invocation placeholders in a `finally` block.
 

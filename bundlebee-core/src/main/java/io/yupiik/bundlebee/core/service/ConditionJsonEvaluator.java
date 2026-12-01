@@ -70,7 +70,13 @@ public class ConditionJsonEvaluator {
     }
 
     private String stringify(final Object json) {
-        return json == null ? null : json instanceof String value ? value : jsonMapper.toString(json);
+        if (json == null) {
+            return null;
+        }
+        if (json instanceof String || json instanceof Number || json instanceof Boolean) {
+            return json.toString();
+        }
+        return jsonMapper.toString(json);
     }
 
     private boolean evaluate(final Manifest.JsonPointerOperator type, final String value, final String evaluated) {

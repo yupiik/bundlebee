@@ -18,8 +18,16 @@ package io.yupiik.bundlebee.maven.interpolation;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import io.yupiik.bundlebee.core.configuration.ThreadLocalConfigSource;
+import io.yupiik.bundlebee.core.lang.Substitutor;
+import io.yupiik.bundlebee.core.lang.SubstitutorProducer;
+import io.yupiik.fusion.framework.api.ConfiguringContainer;
+import io.yupiik.fusion.framework.api.configuration.ConfigurationSource;
+import io.yupiik.fusion.framework.api.container.bean.ProvidedInstanceBean;
+import io.yupiik.fusion.framework.api.scope.ApplicationScoped;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.CompletableFuture;
 import org.apache.maven.execution.MavenSession;
@@ -49,6 +57,29 @@ class MavenConfigSourceTest {
         assertNull(source.get("prop.name"));
         assertEquals("one", source.get("${prop.name}"));
         assertNull(source.get("missing"));
+    }
+
+    @Test
+    void mavenExpressionsAndCustomPlaceholdersOverrideManifestDefaults() {
+        final var source = source("maven-expression", true);
+        try (final var container = ConfiguringContainer.of()
+                        .register(new ProvidedInstanceBean<>(
+                                ApplicationScoped.class, ConfigurationSource.class, () -> source))
+                        .start();
+                final var context = container.lookup(ThreadLocalConfigSource.class);
+                final var producer = container.lookup(SubstitutorProducer.class);
+                final var substitute = container.lookup(Substitutor.class)) {
+            context.instance().withContext(Map.of("prop.name", "manifest", "fallback", "manifest-default"), () -> {
+                assertEquals(
+                        "maven-expression/manifest-default",
+                        substitute.instance().replace("{{prop.name}}/{{fallback}}", null));
+                producer.instance().setInvocationPlaceholders(Map.of("prop.name", "custom-placeholder"));
+                assertEquals(
+                        "custom-placeholder/manifest-default",
+                        substitute.instance().replace("{{prop.name}}/{{fallback}}", null));
+                return null;
+            });
+        }
     }
 
     @Test

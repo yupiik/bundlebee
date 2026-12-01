@@ -108,11 +108,7 @@ public final class MojoGenerator {
                                 : sharedParameters.keySet().stream()
                                         .flatMap(k -> Stream.of(
                                                 "\"--" + k.replace('.', '-') + "\"",
-                                                ("java.util.Set".equals(string(sharedOptions.get(k), "type"))
-                                                                || "java.util.List"
-                                                                        .equals(string(sharedOptions.get(k), "type")))
-                                                        ? "String.join(\",\", " + fromParameterToFieldName(k) + ")"
-                                                        : "String.valueOf(" + fromParameterToFieldName(k) + ")"))
+                                                sharedParameterValue(sharedOptions.get(k))))
                                         .collect(joining(
                                                 ",\n                                ",
                                                 "                                ",
@@ -229,6 +225,20 @@ public final class MojoGenerator {
     private static String declaration(final Map<String, Object> option, final String field, final boolean specific) {
         final var key = string(option, "name");
         final var desc = string(option, "description");
+        if (key == null || desc == null || desc.isBlank()) {
+            throw new IllegalStateException("Incomplete option metadata: " + option);
+        }
+        final var description = desc.replace("*/", "* /").replace('\n', ' ');
+        if ("bundlebee.maven.http.timeout".equals(key)) {
+            // Neither annotation can have a default: Maven would inject it before alias precedence is resolved.
+            return "    /**\n     * " + description + "\n     */\n"
+                    + "    @Parameter(property = \"bundlebee.maven.http.timeout\")\n"
+                    + "    private Integer mavenHttpTimeout;\n\n"
+                    + "    /**\n     * @deprecated Use {@link #mavenHttpTimeout} instead.\n     */\n"
+                    + "    @Deprecated\n"
+                    + "    @Parameter(property = \"bundlebee.maven.http.connectTimeout\")\n"
+                    + "    private Integer mavenHttpConnectTimeout;";
+        }
         final var rawDefault = string(option, "defaultValue");
         final var defaultValue = specific ? findDefault(key, rawDefault == null ? UNSET : rawDefault) : rawDefault;
         final var rawType = string(option, "type");
@@ -239,15 +249,26 @@ public final class MojoGenerator {
                         : ("java.util.Set".equals(rawType)
                                 ? "Set<String>"
                                 : rawType.replace("java.lang.", "").replace('$', '.')));
-        if (key == null || desc == null || desc.isBlank()) {
-            throw new IllegalStateException("Incomplete option metadata: " + option);
-        }
-        return "    /**\n     * " + desc.replace("*/", "* /").replace('\n', ' ') + "\n     */\n"
-                + "    @Parameter(property = \"" + escape(key) + "\""
+        return "    /**\n     * " + description + "\n     */\n"
+                + "    @Parameter(property = \"" + escape("bundlebee.kube.kubeconfig".equals(key) ? "kubeconfig" : key)
+                + "\""
                 + (defaultValue == null || "\000".equals(defaultValue)
                         ? ""
                         : ", defaultValue = \"" + escape(defaultValue) + "\"")
                 + ")\n" + "    private " + type + " " + field + ";";
+    }
+
+    private static String sharedParameterValue(final Map<String, Object> option) {
+        final var key = string(option, "name");
+        if ("bundlebee.maven.http.timeout".equals(key)) {
+            return "String.valueOf(mavenHttpTimeout != null ? mavenHttpTimeout : "
+                    + "(mavenHttpConnectTimeout != null ? mavenHttpConnectTimeout : "
+                    + string(option, "defaultValue") + "))";
+        }
+        final var field = fromParameterToFieldName(key);
+        return "java.util.Set".equals(string(option, "type")) || "java.util.List".equals(string(option, "type"))
+                ? "String.join(\",\", " + field + ")"
+                : "String.valueOf(" + field + ")";
     }
 
     private static String escape(final String value) {
@@ -303,6 +324,9 @@ public final class MojoGenerator {
     }
 
     private static String fromParameterToFieldName(final String name) {
+        if ("bundlebee.kube.kubeconfig".equals(name)) {
+            return "kubeconfig";
+        }
         if (name.startsWith("comp.")) {
             return fromParameterToFieldName(name.substring("comp.".length()));
         }

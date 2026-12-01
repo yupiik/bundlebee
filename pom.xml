@@ -87,6 +87,7 @@
   </distributionManagement>
 
   <properties>
+    <asm.version>9.11.1</asm.version>
     <fusion.version>1.3.0</fusion.version>
     <junit5.version>6.1.3</junit5.version>
     <arthur.version>1.0.10</arthur.version>
@@ -163,9 +164,34 @@
         <version>2.7</version>
       </dependency>
       <dependency>
+        <groupId>commons-codec</groupId>
+        <artifactId>commons-codec</artifactId>
+        <version>1.23.0</version>
+      </dependency>
+      <dependency>
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-compress</artifactId>
         <version>1.28.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.ow2.asm</groupId>
+        <artifactId>asm</artifactId>
+        <version>${asm.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.ow2.asm</groupId>
+        <artifactId>asm-commons</artifactId>
+        <version>${asm.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.ow2.asm</groupId>
+        <artifactId>asm-util</artifactId>
+        <version>${asm.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.ow2.asm</groupId>
+        <artifactId>asm-tree</artifactId>
+        <version>${asm.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -407,6 +433,7 @@
           <!-- XML element names cannot start with '.', so pass this property to the test JVM. -->
           <argLine>-D.handlers=io.yupiik.logging.jul.handler.StandardHandler</argLine>
           <systemPropertyVariables>
+            <fusion.cli.shell>bash</fusion.cli.shell>
             <bundlebee.maven.repositories.downloads.enabled>false</bundlebee.maven.repositories.downloads.enabled>
             <bundlebee.kube.api>https://kubernetes.bundlebee.yupiik.test</bundlebee.kube.api>
             <bundlebee.kube.validateSSL>false</bundlebee.kube.validateSSL>

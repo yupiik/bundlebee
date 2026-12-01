@@ -4,7 +4,7 @@
 :minisite-index-description: Upgrade the runtime, configuration and extensions to Fusion.
 :minisite-index-icon: exchange-alt
 
-BundleBee `2.0.0-SNAPSHOT` keeps Java 17 as its runtime baseline and uses Yupiik Fusion `1.2.1-SNAPSHOT`.
+BundleBee `2.0.0-SNAPSHOT` raises the runtime baseline from Java 11 to Java 17 and uses released Yupiik Fusion `1.3.0` artifacts.
 Building BundleBee from source requires Java 21 or 25 for the Spotless/Palantir formatting tooling; application code is still compiled with `--release 17`.
 The CLI and the Maven plugin still deploy the same manifests and alveoli; the major change is the Java extension and embedding runtime.
 This is a snapshot version, not a published stable release.
@@ -12,6 +12,8 @@ This is a snapshot version, not a published stable release.
 == Upgrade checklist
 
 * Install Java 17 or later for the CLI, Maven and embedded callers.
+* Remove XML `DOCTYPE` declarations from Maven settings, POMs and repository metadata consumed by BundleBee.
+* Replace script `lookupByName` calls with type-based lookups and review the configuration-key aliases below.
 * Align all BundleBee modules and the Maven plugin on the same version.
 * Rebuild Java extensions against BundleBee 2 and the Fusion annotation processor.
 * Remove CDI descriptors, MicroProfile Config providers and JSON-P/JSON-B dependencies added only for BundleBee extensions.
@@ -52,6 +54,8 @@ Existing documented leaf keys and defaults are retained, except for the canonica
 |===
 
 Update properties files and embedded configuration maps to use the canonical keys.
+Maven XML retains `<kubeconfig>` and the `kubeconfig` property as an explicit compatibility exception, forwarding the canonical Kubernetes setting.
+The Maven HTTP parameter is now `<mavenHttpTimeout>`; `<mavenHttpConnectTimeout>` and its old property are deprecated aliases, and the new parameter wins when both are configured.
 A core configuration source retains `bundlebee.maven.http.connectTimeout` as a fallback for ordinary Fusion containers as well as the launcher.
 When both Maven timeout names are supplied, `bundlebee.maven.http.timeout` wins regardless of source priority; priority still determines the value within each name.
 The existing launcher/Kubernetes compatibility alias `kubeconfig` retains its existing precedence, so avoid configuring both kubeconfig names.
@@ -96,8 +100,11 @@ Deployment settings, such as resource mappings and apply behavior, remain under 
 Consult the generated configuration reference for the complete list.
 
 Fusion handles kubeconfig context selection, bearer tokens, token files, exec credentials, TLS certificates, namespace discovery, and kubeconfig username/password Basic authentication.
-Basic authentication requires the locally patched `1.2.1-SNAPSHOT` built from the validation worktree until the upstream change is released.
+These features are included in Fusion `1.3.0`; no locally patched snapshot is required.
 BundleBee retains its deployment operations, dry-run policy, HTTP logging, rate limiting, and request events around the Fusion client.
+The selected kubeconfig cluster's `proxy-url` is handled by Fusion for `http://` proxies.
+SOCKS5 (`socks5://`) and HTTPS (`https://`) proxy URLs are not supported by Fusion `1.3.0`; this migration does not provide the SOCKS5 connectivity described in issue #16.
+An explicit `bundlebee.kube.proxy.host` overrides kubeconfig proxy selection.
 
 === CLI behavior changes
 
@@ -120,6 +127,8 @@ These wrappers normalize dotted JVM properties for generated CLI lookups, which 
 Embedding, Argo and file precedence is an explicit launcher policy, not an additional user requirement or a special Fusion source-name convention.
 The Argo input still uses the typed `@JsonModel` decoder, and decoded parameters are immutable and invocation-local.
 Neither file is modified or copied into JVM properties.
+Manifest/dependency placeholder bindings remain defaults below explicit CLI or Maven invocation placeholders and configured values, including JVM system properties and environment variables.
+Command-specific execution-ID contextual overrides retain their separate precedence and do not change these manifest defaults.
 Both overloads wait for asynchronous command execution, propagate failures, and restore the interrupt flag if waiting is interrupted.
 
 === Operator resource arguments
@@ -133,11 +142,7 @@ Launcher arguments take precedence over JVM system properties and environment va
 The supplied deployment explicitly sets `OPERATOR_ENABLED=true` and `FUSION_LAUNCHER_USEHOOK=true` to start the operator and close the container on JVM shutdown.
 Applications starting the operator themselves must explicitly set `operator.enabled=true` (or `OPERATOR_ENABLED=true`) and enable `fusion.launcher.useHook=true` when using Launcher for a long-running process.
 The image retains its JVM logging-manager, handler and JSON formatter settings; when launching Java directly, supply those JVM settings explicitly if the same logging behavior is required.
-Until these changes are released, the locally installed `fusion-kubernetes-operator-base:1.2.1-SNAPSHOT` must include both the opt-in lifecycle and the watch-recovery fixes.
-An unpatched artifact with the same snapshot version eagerly resolves runtime settings even when disabled and does not provide the recovery behavior described below.
-Keep these fixes in the Fusion checkout used for normal builds, not only in a temporary validation worktree.
-Building an unpatched checkout can overwrite the local snapshot with the same version.
-Build only the patched module with `mvn -f /path/to/patched-fusion/fusion-kubernetes-operator-base/pom.xml clean install`, without `-am`, to retain the other locally patched Fusion dependencies.
+The operator uses released `fusion-kubernetes-operator-base:1.3.0`; the old locally patched snapshot bootstrap is no longer required.
 `ADDED` and `MODIFIED` invoke `ApplyCommand.execute(executionId)` directly; `DELETED` invokes `DeleteCommand.execute(executionId)`.
 Modified resources are reapplied without deleting first or implicitly pruning removed descriptors.
 The shared startup Kubernetes client, scheduler and services survive individual commands; no subprocess or nested container is created for a custom resource.

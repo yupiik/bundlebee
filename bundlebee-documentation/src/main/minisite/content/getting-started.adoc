@@ -8,8 +8,9 @@
 BundleBee is a light Java package manager for Kubernetes applications.
 This page explains how to get started with it.
 
-The current development line is `2.0.0-SNAPSHOT`, based on Yupiik Fusion `1.2.1-SNAPSHOT`.
-See xref:migration-2.adoc[the migration guide] when upgrading Java extensions from BundleBee 1.
+The current development line is `2.0.0-SNAPSHOT`, based on released Yupiik Fusion `1.3.0` artifacts.
+BundleBee 2 raises the Java runtime baseline from 11 to 17, replaces CDI/MicroProfile/JSON extension APIs, rejects XML `DOCTYPE` declarations and removes script `lookupByName` support.
+See xref:migration-2.adoc[the migration guide] before upgrading an existing deployment or Java extension from BundleBee 1.
 
 == Installation
 
@@ -20,16 +21,16 @@ See xref:migration-2.adoc[the migration guide] when upgrading Java extensions fr
 . You can now run it with the command: `java -jar bundlebee-core-<version>-fat.jar`.
 
 NOTE: Maven Central contains released versions, not the development snapshot.
-For `2.0.0-SNAPSHOT`, install the pinned Fusion snapshot locally, then build BundleBee with `mvn package -Dmaven.javadoc.skip=true` and run `java -jar bundlebee-core/target/bundlebee-core-2.0.0-SNAPSHOT-fat.jar version` from the checkout.
+For `2.0.0-SNAPSHOT`, build BundleBee with `mvn package -Dmaven.javadoc.skip=true` and run `java -jar bundlebee-core/target/bundlebee-core-2.0.0-SNAPSHOT-fat.jar version` from the checkout.
 
 === Building from source
 
 Building BundleBee requires Apache Maven 3.8 or newer running on JDK 21 or newer, including the standalone packaging verifier.
-We kept the Java 17 baseline, but the build requires Java 21 for formatting tooling.
+The runtime baseline is Java 17 (Java 11 in BundleBee 1), but the build requires Java 21 for formatting tooling.
 Spotless uses Palantir Java Format 2.103.0 consistently in both builds; compiler and Javadoc targets remain Java 17.
 Running BundleBee or using its Maven plugin still requires only Java 17 or newer.
 To test the Java 17 runtime, keep Maven on JDK 21+ and select the Surefire fork with `-Djvm=/path/to/jdk17/bin/java`.
-Until Fusion 1.2.1 is published on Maven Central, the locally patched Fusion snapshot described in xref:migration-2.adoc[the migration guide] remains a build prerequisite.
+Fusion `1.3.0` dependencies are resolved from Maven Central; no locally patched Fusion snapshot is required.
 
 === Binary
 

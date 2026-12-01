@@ -15,15 +15,22 @@
  */
 package io.yupiik.bundlebee.core.configuration;
 
-import io.yupiik.fusion.framework.api.configuration.ConfigurationSource;
+import io.yupiik.fusion.framework.api.container.configuration.ConfigurationRegistration;
 import io.yupiik.fusion.framework.api.scope.ApplicationScoped;
+import io.yupiik.fusion.framework.build.api.event.OnEvent;
+import io.yupiik.fusion.framework.build.api.order.Order;
 import java.util.Map;
 import java.util.function.Supplier;
 
 @ApplicationScoped
-public class ThreadLocalConfigSource implements ConfigurationSource {
+public class ThreadLocalConfigSource {
 
     private final ThreadLocal<Map<String, String>> threadLocal = new ThreadLocal<>();
+
+    public void register(@OnEvent @Order(Integer.MAX_VALUE) final ConfigurationRegistration registration) {
+        // Manifest/dependency defaults follow explicit sources, built-ins and other fallback registrations.
+        registration.addSource().accept(this::get);
+    }
 
     public Map<String, String> getProperties() {
         final var current = threadLocal.get();
@@ -34,7 +41,6 @@ public class ThreadLocalConfigSource implements ConfigurationSource {
         return current;
     }
 
-    @Override
     public String get(final String s) {
         return getProperties().get(s);
     }

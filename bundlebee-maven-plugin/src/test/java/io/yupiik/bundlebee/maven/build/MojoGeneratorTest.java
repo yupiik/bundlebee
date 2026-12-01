@@ -20,13 +20,82 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import javax.tools.ToolProvider;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class MojoGeneratorTest {
+    @Test
+    void timeoutAliasPreservesExplicitPrecedenceAndDefault(@TempDir final Path output) throws Exception {
+        MojoGenerator.main("unused", output.toString());
+        final var mojo = Files.readString(output.resolve("io/yupiik/bundlebee/maven/generated/mojo/ApplyMojo.java"));
+        assertAll(
+                () -> assertTrue(mojo.contains("@Parameter(property = \"bundlebee.maven.http.timeout\")\n"
+                        + "    private Integer mavenHttpTimeout;")),
+                () -> assertTrue(mojo.contains("@Deprecated\n"
+                        + "    @Parameter(property = \"bundlebee.maven.http.connectTimeout\")\n"
+                        + "    private Integer mavenHttpConnectTimeout;")),
+                () -> assertTrue(mojo.contains("@deprecated Use {@link #mavenHttpTimeout} instead.")),
+                () -> assertFalse(mojo.contains("\"--bundlebee-maven-http-connectTimeout\"")));
+
+        // Compile the actual generated declarations and forwarded expression, not a copy of the fallback logic.
+        final var declarations = mojo.substring(
+                mojo.indexOf("    @Parameter(property = \"bundlebee.maven.http.timeout\")"),
+                mojo.indexOf("    private Integer mavenHttpConnectTimeout;")
+                        + "    private Integer mavenHttpConnectTimeout;".length());
+        final var argument = mojo.substring(mojo.indexOf("\"--bundlebee-maven-http-timeout\",")
+                        + "\"--bundlebee-maven-http-timeout\",".length())
+                .stripLeading();
+        final var expression = argument.substring(0, argument.indexOf(",\n"));
+        final var source = output.resolve("TimeoutContract.java");
+        Files.writeString(
+                source,
+                "import org.apache.maven.plugins.annotations.Parameter;\n"
+                        + "public class TimeoutContract {\n" + declarations + "\n"
+                        + "    public String timeout(Integer canonical, Integer legacy) {\n"
+                        + "        mavenHttpTimeout = canonical;\n"
+                        + "        mavenHttpConnectTimeout = legacy;\n"
+                        + "        return " + expression + ";\n    }\n}\n");
+        final var classpath = Path.of(Parameter.class
+                        .getProtectionDomain()
+                        .getCodeSource()
+                        .getLocation()
+                        .toURI())
+                .toString();
+        assertEquals(
+                0,
+                ToolProvider.getSystemJavaCompiler()
+                        .run(
+                                null,
+                                null,
+                                null,
+                                "-proc:none",
+                                "-classpath",
+                                classpath,
+                                "-d",
+                                output.toString(),
+                                source.toString()));
+        try (final var loader = new URLClassLoader(
+                new URL[] {output.toUri().toURL()}, getClass().getClassLoader())) {
+            final var contract = loader.loadClass("TimeoutContract");
+            final var instance = contract.getConstructor().newInstance();
+            final var timeout = contract.getMethod("timeout", Integer.class, Integer.class);
+            assertAll(
+                    () -> assertEquals("30000", timeout.invoke(instance, null, null)),
+                    () -> assertEquals("1234", timeout.invoke(instance, null, 1234)),
+                    () -> assertEquals("5678", timeout.invoke(instance, 5678, null)),
+                    () -> assertEquals("5678", timeout.invoke(instance, 5678, 1234)),
+                    () -> assertEquals("30000", timeout.invoke(instance, 30000, 1234)),
+                    () -> assertEquals("0", timeout.invoke(instance, 0, 1234)));
+        }
+    }
+
     @Test
     void repeatedGenerationUsesDetachedMetadata(@TempDir final Path output) throws Exception {
         final var first = output.resolve("first");
@@ -65,9 +134,13 @@ class MojoGeneratorTest {
                         "@Parameter(property = \"bundlebee.awaiter.retryInterval\", defaultValue = \"500\")")),
                 () -> assertTrue(apply.contains("private long awaiterRetryInterval;")),
                 () -> assertTrue(apply.contains("private Set<String> kubeFiltersStatefulesetSpecAllowed;")),
-                () -> assertTrue(apply.contains(
-                        "@Parameter(property = \"bundlebee.kube.kubeconfig\", defaultValue = \"auto\")")),
-                () -> assertFalse(apply.contains("@Parameter(property = \"kubeconfig\"")),
+                () -> assertTrue(apply.contains("@Parameter(property = \"kubeconfig\", defaultValue = \"auto\")")),
+                () -> assertTrue(apply.contains("private String kubeconfig;")),
+                () -> assertFalse(apply.contains("@Parameter(property = \"bundlebee.kube.kubeconfig\"")),
+                () -> assertFalse(apply.contains("kubeKubeconfig")),
+                () -> assertTrue(
+                        apply.contains(
+                                "\"--bundlebee-kube-kubeconfig\",\n                                String.valueOf(kubeconfig)")),
                 () -> assertTrue(
                         apply.contains(
                                 "\"--bundlebee-awaiter-retryInterval\",\n                                String.valueOf(awaiterRetryInterval)")),

@@ -105,21 +105,23 @@ class AlveolusHandlerTest {
                         .getCause());
     }
 
-    @Test
-    void manifestDependencyContextsPrecedeInvocationWithoutLeakingAcrossAsyncBranches(@TempDir final Path directory)
-            throws Exception {
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void manifestDependencyDefaultsFollowOverridesWithoutLeakingAcrossAsyncBranches(
+            final boolean invocationOverrides, @TempDir final Path directory) throws Exception {
         final var kubernetes = Files.createDirectories(directory.resolve("bundlebee/kubernetes"));
         Files.writeString(directory.resolve("bundlebee/manifest.json"), "{}");
         Files.writeString(
-                kubernetes.resolve("test.json"), "{{message}}|{{inherited}}|{{option}}|{{fallback}}|{{executionId}}");
+                kubernetes.resolve("test.json"),
+                "{{message}}|{{inherited}}|{{branch}}|{{option}}|{{fallback}}|{{executionId}}");
         final var manifest = locatedManifest(directory, """
                 {"alveoli":[
-                  {"name":"root","placeholders":{"message":"parent","inherited":"parent"},
+                  {"name":"root","placeholders":{"message":"parent","inherited":"parent","branch":"parent"},
                    "dependencies":[{"name":"left"},{"name":"right"}],
                    "descriptors":[{"name":"test.json","interpolate":true}]},
-                  {"name":"left","placeholders":{"message":"left"},
+                  {"name":"left","placeholders":{"message":"left","branch":"left"},
                    "descriptors":[{"name":"test.json","interpolate":true}]},
-                  {"name":"right","placeholders":{"message":"right"},
+                  {"name":"right","placeholders":{"message":"right","branch":"right"},
                    "descriptors":[{"name":"test.json","interpolate":true}]}]}
                 """);
         final var gates = new ConcurrentHashMap<String, CompletableFuture<Void>>();
@@ -128,7 +130,8 @@ class AlveolusHandlerTest {
         final var executor = Executors.newFixedThreadPool(2);
         try {
             for (final var id : List.of("one", "two")) {
-                producer.setInvocationPlaceholders(id, Map.of("message", "invocation", "option", id));
+                producer.setInvocationPlaceholders(
+                        id, invocationOverrides ? Map.of("message", "invocation", "option", id) : Map.of());
                 operations.add(handler.executeOnAlveolus(
                                 null,
                                 manifest,
@@ -165,11 +168,14 @@ class AlveolusHandlerTest {
             for (final var id : List.of("one", "two")) {
                 for (final var name : List.of("left", "right", "root")) {
                     assertEquals(
-                            ("root".equals(name) ? "parent" : name) + "|parent|" + id + "|config|" + id,
+                            (invocationOverrides ? "invocation" : "config") + "|parent|"
+                                    + ("root".equals(name) ? "parent" : name) + "|"
+                                    + (invocationOverrides ? id : "config") + "|config|" + id,
                             results.get(id + "/" + name));
                 }
                 assertEquals(
-                        "invocation|" + id + "|config", substitutor.replace("{{message}}|{{option}}|{{fallback}}", id));
+                        invocationOverrides ? "invocation|" + id + "|config" : "config|config|config",
+                        substitutor.replace("{{message}}|{{option}}|{{fallback}}", id));
             }
             assertTrue(contextSource.getProperties().isEmpty());
             assertEquals("config", configuration.get("option").orElseThrow());

@@ -24,7 +24,6 @@ import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.StreamSupport.stream;
 
-import io.yupiik.bundlebee.core.configuration.ThreadLocalConfigSource;
 import io.yupiik.bundlebee.core.event.OnPlaceholder;
 import io.yupiik.bundlebee.core.kube.KubeClient;
 import io.yupiik.bundlebee.core.service.Maven;
@@ -81,7 +80,7 @@ public class SubstitutorProducer {
 
     protected SubstitutorProducer() {
         // Fusion application-scope proxy only; all service calls delegate to the initialized bean.
-        this(null, null, null, null, null, null, null);
+        this(null, null, null, null, null, null);
     }
 
     public SubstitutorProducer(
@@ -90,15 +89,13 @@ public class SubstitutorProducer {
             final Maven maven,
             final RuntimeContainer container,
             final Emitter onPlaceholderEvent,
-            final NamespaceProvider httpKubeClient,
-            final ThreadLocalConfigSource threadLocalConfigSource) {
+            final NamespaceProvider httpKubeClient) {
         this.kubeClient = kubeClient;
         this.jsonb = jsonb;
         this.maven = maven;
         this.container = container;
         this.onPlaceholderEvent = onPlaceholderEvent;
         this.httpKubeClient = httpKubeClient;
-        this.threadLocalConfigSource = threadLocalConfigSource;
     }
 
     private final KubeClient kubeClient;
@@ -107,7 +104,6 @@ public class SubstitutorProducer {
     private final RuntimeContainer container;
     private final Emitter onPlaceholderEvent;
     private final NamespaceProvider httpKubeClient;
-    private final ThreadLocalConfigSource threadLocalConfigSource;
     private final Map<String, Map<String, String>> byIdContextualPlaceholders = new ConcurrentHashMap<>();
     private volatile Map<String, String> invocationPlaceholders = Map.of();
     private final Map<String, Map<String, String>> invocationPlaceholdersById = new ConcurrentHashMap<>();
@@ -131,6 +127,7 @@ public class SubstitutorProducer {
     }
 
     @Bean
+    @ApplicationScoped
     public Substitutor substitutor(final Configuration config) {
         final var self = new AtomicReference<Substitutor>();
         final var helpers = new HashMap<String, Function<Object, Object>>();
@@ -166,7 +163,7 @@ public class SubstitutorProducer {
 
     protected void onPlaceholder(
             final String varName, final String varDefaultValue, final String value, final String id) {
-        log.finest(() -> "Resolved \'" + varName + "\' to \'" + value + "\'");
+        log.finest(() -> "Resolved '" + varName + "' to '" + value + "'");
         if (onPlaceholderEvent != null) {
             onPlaceholderEvent.emit(new OnPlaceholder(varName, varDefaultValue, value, id));
         }
@@ -309,12 +306,10 @@ public class SubstitutorProducer {
                                 text.substring(sep1 + 1, sep2).strip())
                         .digest(text.substring(sep2 + 1).strip().getBytes(StandardCharsets.UTF_8));
                 final var encoding = text.substring(0, sep1).strip();
-                switch (encoding.toLowerCase(ROOT)) {
-                    case "base64":
-                        return Base64.getEncoder().encodeToString(digest);
-                    default:
-                        throw new IllegalArgumentException("Unknown encoding: \'" + encoding + "\'");
-                }
+                return switch (encoding.toLowerCase(ROOT)) {
+                    case "base64" -> Base64.getEncoder().encodeToString(digest);
+                    default -> throw new IllegalArgumentException("Unknown encoding: \'" + encoding + "\'");
+                };
             } catch (final NoSuchAlgorithmException e) {
                 throw new IllegalStateException(e);
             }
@@ -397,12 +392,7 @@ public class SubstitutorProducer {
                 return value;
             }
         }
-        // Descriptor preparation installs the merged manifest/dependency context on this thread.
-        // Read that channel directly: Configuration can also contain higher-priority global sources.
-        final var contextual = threadLocalConfigSource.get(placeholder);
-        if (contextual != null) {
-            return contextual;
-        }
+        // Command-specific values are distinct from manifest/dependency defaults.
         if (id != null) {
             final var custom = byIdContextualPlaceholders.get(id);
             if (custom != null && custom.containsKey(placeholder)) {
