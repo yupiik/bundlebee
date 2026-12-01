@@ -117,7 +117,7 @@ The configuration follows `yupiik-ai`, using one Palantir version consistently i
 See link:pom.xml[the root POM] for the Spotless Maven plugin and Palantir Java Format versions and link:packaging-verification/pom.xml[the standalone verifier POM] for its matching configuration.
 The selected formatter requires JDK 21 or newer and is verified on build JDKs 21 and 25.
 
-With Maven running on JDK 21 or 25, run `mvn spotless:apply` at the repository root and `mvn -f packaging-verification/pom.xml spotless:apply` for the standalone verifier, review the changes, then use the corresponding `spotless:check` goals.
+With Maven running on JDK 21 or 25, run `mvn spotless:apply` at the repository root.
 JDK 27 is not supported by the selected formatter: its javac internals changed, causing `NoSuchFieldError` during formatting.
 CI distinguishes the build JDK from the test runtime: the Java 17 runtime lane builds and formats on JDK 21 and forks Surefire on Java 17 using the standard `-Djvm=/path/to/jdk17/bin/java` option.
 The Java 21 and 25 lanes build and test on their respective JDKs; native packaging runs only in the Java 21 lane.

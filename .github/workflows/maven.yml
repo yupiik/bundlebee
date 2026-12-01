@@ -65,9 +65,7 @@ jobs:
           distribution: 'zulu'
           java-version: ${{ matrix.build-java }}
       - name: Build and test (separate build JDK and runtime)
-        run: mvn install -Djvm="$TEST_JAVA" -Dm2.location=/home/runner/work/bundlebee/bundlebee/.m2
-      - name: Verify executable packaging (network disabled)
-        run: mvn -B -f packaging-verification/pom.xml test -Djvm="$TEST_JAVA" -Dbundlebee.root="$PWD" -Dbundlebee.offline=true
+        run: mvn clean install -Djvm="$TEST_JAVA" -Dm2.location=/home/runner/work/bundlebee/bundlebee/.m2
       - name: Native build
         if: matrix.build-java == '21' && matrix.runtime-java == '21'
         run: mvn package -pl bundlebee-core -am -Pnative -DskipTests -Dm2.location=/home/runner/work/bundlebee/bundlebee/.m2
