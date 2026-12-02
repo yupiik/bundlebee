@@ -16,9 +16,9 @@
 package io.yupiik.bundlebee.operator;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.sun.net.httpserver.HttpServer;
@@ -178,23 +178,15 @@ class OperatorCommandBoundaryTest {
                 for (final var attempt : attempts) {
                     final var args = new ArrayList<>(List.of("--alveolus", "event"));
                     args.addAll(attempt);
-                    assertThrows(
-                            IllegalArgumentException.class,
-                            () -> fixture.handler.onEvent(type, object(args)),
-                            type + ": " + attempt.get(0));
+                    assertDoesNotThrow(() -> fixture.handler.onEvent(type, object(args)), type + ": " + attempt.get(0));
                     assertFalse(Files.exists(marker), "Untrusted kubeconfig exec must not run");
                     assertTrue(fixture.requests.isEmpty(), "Rejected event must not launch Kubernetes operations");
                 }
             }
-            assertThrows(
-                    IllegalArgumentException.class,
-                    () -> fixture.handler.onEvent("ADDED", object(List.of("--alveolus=event"))));
-            assertThrows(
-                    IllegalArgumentException.class,
-                    () -> fixture.handler.onEvent("ADDED", object(List.of("--alveolus"))));
-            assertThrows(
-                    IllegalArgumentException.class,
-                    () -> fixture.handler.onEvent("DELETED", object(List.of("--skipGet", "true"))));
+            assertDoesNotThrow(() -> fixture.handler.onEvent("ADDED", object(List.of("--alveolus=event"))));
+            assertDoesNotThrow(() -> fixture.handler.onEvent("ADDED", object(List.of("--alveolus"))));
+            assertDoesNotThrow(() -> fixture.handler.onEvent("DELETED", object(List.of("--skipGet", "true"))));
+            assertTrue(fixture.requests.isEmpty(), "Rejected event must not launch Kubernetes operations");
             // A rejected event cannot poison a subsequent valid event.
             fixture.handler.onEvent("ADDED", object(List.of()));
             fixture.assertWrites("startup:startup");

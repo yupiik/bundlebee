@@ -42,7 +42,7 @@ class BundlebeeOperatorTest {
     }
 
     @Test
-    void callbacksApplyModificationsWithoutDeletingFirstAndPropagateFailures() {
+    void callbacksApplyModificationsWithoutDeletingFirstAndContinueAfterFailures() {
         final var invocations = new ArrayList<List<String>>();
         final var runner = new CommandRunner(null, null, null) {
             @Override
@@ -64,11 +64,37 @@ class BundlebeeOperatorTest {
                         List.of("apply", "--alveolus", "test"),
                         List.of("delete", "--alveolus", "test")),
                 invocations);
-        assertThrows(IllegalStateException.class, () -> operator.onModify(object("fail")));
+        assertDoesNotThrow(() -> operator.onAdd(object("fail")));
+        assertDoesNotThrow(() -> operator.onModify(object("fail")));
+        assertDoesNotThrow(() -> operator.onDelete(object("fail")));
+        operator.onAdd(resource);
+        assertEquals(
+                List.of(
+                        List.of("apply", "--alveolus", "test"),
+                        List.of("apply", "--alveolus", "test"),
+                        List.of("delete", "--alveolus", "test"),
+                        List.of("apply", "--alveolus", "fail"),
+                        List.of("apply", "--alveolus", "fail"),
+                        List.of("delete", "--alveolus", "fail"),
+                        List.of("apply", "--alveolus", "test")),
+                invocations);
         assertEquals(AlveoliResource.class, operator.resourceType());
         assertEquals("bundlebee.yupiik.io/v1", operator.apiVersion());
         assertEquals("alveoli", operator.pluralName());
         assertEquals(List.of("test"), operator.namespaces());
+    }
+
+    @Test
+    void callbacksDoNotSwallowErrors() {
+        final var failure = new AssertionError("fatal failure");
+        final var runner = new CommandRunner(null, null, null) {
+            @Override
+            public void run(final String[] args) {
+                throw failure;
+            }
+        };
+        final var handler = new ActionHandler(runner);
+        assertSame(failure, assertThrows(AssertionError.class, () -> handler.onEvent("ADDED", object("test"))));
     }
 
     @Test

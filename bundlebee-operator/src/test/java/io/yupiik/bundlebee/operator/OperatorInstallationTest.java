@@ -32,7 +32,7 @@ import org.junit.jupiter.api.Test;
 
 class OperatorInstallationTest {
     @Test
-    void deploymentUsesNamespacedWatchAndTypedConnectivityKeys() throws Exception {
+    void deploymentUsesNamespacedWatchTypedConnectivityKeysAndHealthProbes() throws Exception {
         try (final var container = ConfiguringContainer.of().start();
                 final var mapper = container.lookup(JsonMapper.class);
                 final var stream = Objects.requireNonNull(getClass()
@@ -44,6 +44,8 @@ class OperatorInstallationTest {
             final var pod = (Map<?, ?>) template.get("spec");
             final var containers = (List<?>) pod.get("containers");
             final var operator = (Map<?, ?>) containers.get(0);
+            assertHttpProbe(operator, "livenessProbe", "/health", 30);
+            assertHttpProbe(operator, "readinessProbe", "/ready", 5);
             final var environment = ((List<?>) operator.get("env"))
                     .stream()
                             .map(Map.class::cast)
@@ -62,6 +64,52 @@ class OperatorInstallationTest {
             final var context = (Map<?, ?>) ((List<?>) kubeconfig.get("contexts")).get(0);
             assertEquals(
                     "{{bundlebee.operator.namespace:-default}}", ((Map<?, ?>) context.get("context")).get("namespace"));
+        }
+    }
+
+    private static void assertHttpProbe(
+            final Map<?, ?> operator, final String name, final String path, final int initialDelaySeconds) {
+        final var probe = (Map<?, ?>) operator.get(name);
+        final var httpGet = (Map<?, ?>) probe.get("httpGet");
+        assertEquals(path, httpGet.get("path"));
+        assertEquals(8081, ((Number) httpGet.get("port")).intValue());
+        assertEquals(initialDelaySeconds, ((Number) probe.get("initialDelaySeconds")).intValue());
+        assertEquals(10, ((Number) probe.get("periodSeconds")).intValue());
+        assertEquals(2, ((Number) probe.get("timeoutSeconds")).intValue());
+        assertEquals(3, ((Number) probe.get("failureThreshold")).intValue());
+    }
+
+    @Test
+    void patchPermissionIsScopedToExistingAppsResources() throws Exception {
+        try (final var container = ConfiguringContainer.of().start();
+                final var mapper = container.lookup(JsonMapper.class);
+                final var stream = Objects.requireNonNull(getClass()
+                        .getResourceAsStream("/bundlebee/kubernetes/io.yupiik/bundlebee-operator/role.json"))) {
+            final Map<?, ?> role =
+                    mapper.instance().fromString(Map.class, new String(stream.readAllBytes(), StandardCharsets.UTF_8));
+            assertEquals("Role", role.get("kind"));
+            assertEquals(
+                    List.of(
+                            Map.of(
+                                    "apiGroups", List.of("bundlebee.yupiik.io"),
+                                    "resources", List.of("alveoli"),
+                                    "verbs", List.of("*")),
+                            Map.of(
+                                    "apiGroups", List.of("apps"),
+                                    "resources", List.of("daemonsets", "statefulsets", "deployments"),
+                                    "verbs", List.of("get", "create", "update", "patch", "delete")),
+                            Map.of(
+                                    "apiGroups", List.of(""),
+                                    "resources",
+                                            List.of(
+                                                    "configmaps",
+                                                    "secrets",
+                                                    "pods",
+                                                    "persistentvolumes",
+                                                    "persistentvolumeclaims",
+                                                    "services"),
+                                    "verbs", List.of("*"))),
+                    role.get("rules"));
         }
     }
 

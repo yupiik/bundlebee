@@ -16,6 +16,7 @@
 package io.yupiik.bundlebee.operator.handler;
 
 import static java.util.Locale.ROOT;
+import static java.util.logging.Level.SEVERE;
 
 import io.yupiik.bundlebee.operator.model.AlveoliResource;
 import io.yupiik.fusion.framework.api.scope.ApplicationScoped;
@@ -50,6 +51,15 @@ public class ActionHandler {
         final var arguments =
                 obj.spec() == null || obj.spec().args() == null ? Stream.<String>empty() : obj.spec().args().stream();
         final var commandArgs = Stream.concat(Stream.of(command), arguments).toArray(String[]::new);
-        runner.run(commandArgs);
+        try {
+            runner.run(commandArgs);
+        } catch (final RuntimeException failure) {
+            // A failed recipe must not terminate the watch or block unrelated resources.
+            logger.log(
+                    SEVERE,
+                    "Failed '" + command + "' for '" + obj.metadata().namespace() + "/"
+                            + obj.metadata().name() + "'",
+                    failure);
+        }
     }
 }

@@ -34,6 +34,26 @@
           {
             "name": "bundlebee-operator",
             "image": "yupiik/bundlebee/operator:${project.version}",
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health",
+                "port": 8081
+              },
+              "initialDelaySeconds": 30,
+              "periodSeconds": 10,
+              "timeoutSeconds": 2,
+              "failureThreshold": 3
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready",
+                "port": 8081
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "timeoutSeconds": 2,
+              "failureThreshold": 3
+            },
             "env": [
               {
                 "name": "OPERATOR_ENABLED",

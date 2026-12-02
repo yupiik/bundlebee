@@ -20,13 +20,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.sun.net.httpserver.HttpServer;
 import io.yupiik.bundlebee.core.service.CoreResources;
+import io.yupiik.bundlebee.operator.handler.ActionHandler;
 import io.yupiik.bundlebee.operator.handler.CommandRunner;
 import io.yupiik.fusion.framework.api.ConfiguringContainer;
 import io.yupiik.fusion.framework.api.configuration.Configuration;
 import io.yupiik.fusion.framework.api.container.bean.ProvidedInstanceBean;
 import io.yupiik.fusion.framework.api.scope.ApplicationScoped;
 import io.yupiik.fusion.json.internal.JsonMapperImpl;
-import io.yupiik.kubernetes.operator.base.impl.OperatorRuntime;
 import io.yupiik.kubernetes.operator.base.impl.Threads;
 import java.net.InetSocketAddress;
 import java.nio.file.Files;
@@ -43,6 +43,7 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Handler;
+import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
@@ -186,10 +187,13 @@ class AppCallbackTest {
     }
 
     @Test
-    void applicationWatchStopsAfterFailedCallbackWithoutAdvancingInventory() throws Exception {
+    void applicationWatchLogsFailedCommandAndContinuesOnSameWatch() throws Exception {
         final var callbacks = new CopyOnWriteArrayList<List<String>>();
+        final var failures = new CopyOnWriteArrayList<LogRecord>();
         final var watches = new AtomicInteger();
-        final var stopped = new CountDownLatch(1);
+        final var processed = new CountDownLatch(4);
+        final var logged = new CountDownLatch(1);
+        final var failure = new IllegalArgumentException("Rejected recipe");
         final var releaseWatch = new CountDownLatch(1);
         final var scheduler = Executors.newScheduledThreadPool(2);
         final var httpThreads = Executors.newCachedThreadPool();
@@ -198,15 +202,17 @@ class AppCallbackTest {
             public void run(final String[] args) {
                 callbacks.add(List.of(args));
                 if (List.of(args).contains("fail")) {
-                    throw new IllegalArgumentException("Rejected recipe");
+                    throw failure;
                 }
+                processed.countDown();
             }
         };
         final var diagnostics = new Handler() {
             @Override
             public void publish(final LogRecord record) {
-                if (record.getMessage().contains("handler failed; restart required; affected watch stopped")) {
-                    stopped.countDown();
+                if (record.getThrown() == failure) {
+                    failures.add(record);
+                    logged.countDown();
                 }
             }
 
@@ -220,7 +226,7 @@ class AppCallbackTest {
                 // no-op
             }
         };
-        final var logger = Logger.getLogger(OperatorRuntime.class.getName());
+        final var logger = Logger.getLogger(ActionHandler.class.getName());
         final var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.setExecutor(httpThreads);
         server.createContext("/apis/bundlebee.yupiik.io/v1/namespaces/test/alveoli", exchange -> {
@@ -236,7 +242,11 @@ class AppCallbackTest {
                 watches.incrementAndGet();
                 exchange.sendResponseHeaders(200, 0);
                 exchange.getResponseBody()
-                        .write((event("ADDED", "first") + event("MODIFIED", "fail") + event("MODIFIED", "must-not-run"))
+                        .write((event("ADDED", "first")
+                                        + event("MODIFIED", "fail")
+                                        + event("ADDED", "next")
+                                        + event("MODIFIED", "updated")
+                                        + event("DELETED", "last"))
                                 .getBytes(UTF_8));
                 exchange.getResponseBody().flush();
                 try {
@@ -265,21 +275,29 @@ class AppCallbackTest {
                             new SelectedBean<>(CommandRunner.class, () -> runner))
                     .start()) {
                 assertTrue(
-                        stopped.await(5, TimeUnit.SECONDS),
-                        () -> "Failed callback did not stop its watch: " + callbacks);
+                        processed.await(5, TimeUnit.SECONDS),
+                        () -> "Events after the failed command were not processed: " + callbacks);
+                assertTrue(logged.await(5, TimeUnit.SECONDS), "Command exception was not logged");
             }
             assertEquals(
-                    List.of(List.of("apply", "--alveolus", "first"), List.of("apply", "--alveolus", "fail")),
+                    List.of(
+                            List.of("apply", "--alveolus", "first"),
+                            List.of("apply", "--alveolus", "fail"),
+                            List.of("apply", "--alveolus", "next"),
+                            List.of("apply", "--alveolus", "updated"),
+                            List.of("delete", "--alveolus", "last")),
                     callbacks);
-            assertEquals(1, watches.get(), "A failed deployment must not be silently skipped by reconnecting");
+            assertEquals(1, watches.get(), "Command failure must not stop or reconnect the watch");
+            assertEquals(1, failures.size());
+            assertEquals(Level.SEVERE, failures.get(0).getLevel());
+            assertEquals("Failed 'apply' for 'test/test'", failures.get(0).getMessage());
+            assertSame(failure, failures.get(0).getThrown());
             assertTrue(scheduler.isShutdown());
             assertFalse(Files.exists(directory.resolve("alveoli")));
             try (final var mapper = new JsonMapperImpl(List.of(), type -> Optional.empty())) {
                 final var inventory =
                         mapper.fromString(Map.class, Files.readString(directory.resolve("alveoli.items")));
-                final var items = (List<?>) inventory.get("items");
-                assertEquals(1, items.size());
-                assertEquals(Map.of("args", List.of("--alveolus", "first")), ((Map<?, ?>) items.get(0)).get("spec"));
+                assertEquals(List.of(), inventory.get("items"));
             }
         } finally {
             logger.removeHandler(diagnostics);
