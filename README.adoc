@@ -33,15 +33,23 @@ Or use it directly from your Maven project:
 [source,xml]
 ----
 <dependency>
-    <groupId>io.yupiik.bundlebee</groupId>
+    <groupId>io.yupiik</groupId>
     <artifactId>bundlebee-core</artifactId>
-    <version>1.0.31</version>
+    <version>${bundlebee.version}</version>
 </dependency>
 ----
+
+Set `bundlebee.version` to the BundleBee version you want to use.
 
 == 📖 Quickstart
 
 🌐 https://www.yupiik.io/bundlebee/getting-started.html
+
+=== Upgrading from BundleBee 1
+
+BundleBee 2 raises the runtime baseline from Java 11 to Java 17 and replaces CDI, MicroProfile Config and JSON-P/JSON-B extension APIs with Yupiik Fusion.
+It also rejects XML `DOCTYPE` declarations and removes the script `lookupByName` binding in favor of `lookupByType`.
+Review link:bundlebee-documentation/src/main/minisite/content/migration-2.adoc[the migration guide], including configuration-key changes, before upgrading an existing deployment or extension.
 
 == 🛠️ Useful Commands
 
@@ -90,7 +98,29 @@ We warmly welcome contributions!
 
 === Build
 
-Pre-requisite: Apache Maven >= 3.8 and Java >= 17.
+Pre-requisite: Apache Maven >= 3.8 running on JDK 21 or newer (minimum build JDK for BundleBee 2.x).
+The runtime baseline is Java 17 (Java 11 in BundleBee 1), but the build requires Java 21 for formatting tooling.
+Application compilation and Javadoc remain targeted at Java 17; running BundleBee 2.x requires only Java 17 or newer.
+BundleBee uses released Yupiik Fusion artifacts for dependency injection, configuration and JSON; see link:pom.xml[the root POM] for the current versions.
+No locally patched Fusion snapshot is required.
+See link:bundlebee-documentation/src/main/minisite/content/migration-2.adoc[the migration guide] and link:bundlebee-documentation/src/main/minisite/content/extensions.adoc[the Java extension guide] before upgrading a CDI-based extension.
+
+=== Formatting
+
+Spotless checks formatting during `compile`, inherited by application modules and explicitly configured in the standalone `packaging-verification` project, which has no root parent.
+It covers handwritten `src/main/java`, `src/test/java` and `src/main/java-templates` files, shortens fully qualified types, removes unused imports, sorts each module's POM, and applies whitespace/newline hygiene to `.gitignore` and `.gitattributes` where present.
+The current Java templates contain Maven placeholders only inside string literals (`${project.version}`), so they are included without filtering those values; generated Java/output directories are excluded.
+Artifact-specific incremental indexes live under `.mvn/.spotless/` and are ignored by Git, including for standalone builds.
+
+The configuration follows `yupiik-ai`, using one Palantir version consistently in the reactor and standalone verifier, without adopting its Java 25 application baseline.
+
+See link:pom.xml[the root POM] for the Spotless Maven plugin and Palantir Java Format versions and link:packaging-verification/pom.xml[the standalone verifier POM] for its matching configuration.
+The selected formatter requires JDK 21 or newer and is verified on build JDKs 21 and 25.
+
+With Maven running on JDK 21 or 25, run `mvn spotless:apply` at the repository root.
+JDK 27 is not supported by the selected formatter: its javac internals changed, causing `NoSuchFieldError` during formatting.
+CI distinguishes the build JDK from the test runtime: the Java 17 runtime lane builds and formats on JDK 21 and forks Surefire on Java 17 using the standard `-Djvm=/path/to/jdk17/bin/java` option.
+The Java 21 and 25 lanes build and test on their respective JDKs; native packaging runs only in the Java 21 lane.
 
 == 📜 License
 

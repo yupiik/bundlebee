@@ -34,6 +34,7 @@
         "get",
         "create",
         "update",
+        "patch",
         "delete"
       ]
     },

@@ -15,18 +15,23 @@
  */
 package io.yupiik.bundlebee.core.configuration;
 
-import io.yupiik.bundlebee.core.service.AlveolusHandler;
-import org.eclipse.microprofile.config.spi.ConfigSource;
-
-import javax.enterprise.inject.Vetoed;
+import io.yupiik.fusion.framework.api.container.configuration.ConfigurationRegistration;
+import io.yupiik.fusion.framework.api.scope.ApplicationScoped;
+import io.yupiik.fusion.framework.build.api.event.OnEvent;
+import io.yupiik.fusion.framework.build.api.order.Order;
 import java.util.Map;
 import java.util.function.Supplier;
 
-@Vetoed
-public class ThreadLocalConfigSource implements ConfigSource {
+@ApplicationScoped
+public class ThreadLocalConfigSource {
+
     private final ThreadLocal<Map<String, String>> threadLocal = new ThreadLocal<>();
 
-    @Override
+    public void register(@OnEvent @Order(Integer.MAX_VALUE) final ConfigurationRegistration registration) {
+        // Manifest/dependency defaults follow explicit sources, built-ins and other fallback registrations.
+        registration.addSource().accept(this::get);
+    }
+
     public Map<String, String> getProperties() {
         final var current = threadLocal.get();
         if (current == null) {
@@ -36,12 +41,10 @@ public class ThreadLocalConfigSource implements ConfigSource {
         return current;
     }
 
-    @Override
-    public String getValue(final String s) {
+    public String get(final String s) {
         return getProperties().get(s);
     }
 
-    @Override
     public String getName() {
         return "thread-local";
     }
