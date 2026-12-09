@@ -25,6 +25,21 @@ The configuration is the same than the ones of the CLI so you can review the xre
 
 More information on xref:maven/bundlebee-maven-plugin.adoc[mojos] documentation.
 
+=== Logging behavior
+
+By default (`bundlebee.useDefaultLogging=false`), the plugin uses Maven's existing JUL-to-SLF4J bridge when one is present on the logger's parent route, as in Maven 4.
+Otherwise, it temporarily bridges the `io.yupiik.bundlebee`, `io.yupiik.fusion` and `org.yaml.snakeyaml` namespaces to Maven's SLF4J backend, covering BundleBee and its JUL-using runtime dependencies without changing the root logger.
+The standard SLF4J bridge preserves logger names and formats JUL message parameters, resource bundles and exceptions.
+All threads use the same route; output from concurrent modules can be interleaved and is not attributed to an individual mojo.
+Nested and concurrent executions share reference-counted registrations, including across isolated plugin realms.
+The first registration saves the namespace logger's handlers and parent-routing flag, and the last restores them without closing host handlers.
+Logger levels and filters remain unchanged, and lifecycle synchronization does not serialize goal execution or log publication.
+Handlers attached directly to descendant loggers remain untouched and can still produce duplicate output.
+Avoid changing the intercepted loggers' handlers or parent routing from other code while plugin executions are active.
+Late asynchronous records use normal JUL routing after the last registration is released.
+Set `-Dbundlebee.useDefaultLogging=true` (or `<useDefaultLogging>true</useDefaultLogging>`) to skip registration for that execution; an existing host bridge or another concurrent execution's adapter can still apply.
+Do not combine a JUL-to-SLF4J bridge with the reverse `slf4j-jdk14` backend, which creates a logging loop.
+
 == Example
 
 Here a sample to generate a web alveolus in a maven module (note it can be defined in parent pom):
@@ -67,3 +82,16 @@ TIP: even if the `add-alveolus` goal will enable you to deploy your web service,
 This goal (`add-alveolus`) is mainly to get started but once you got your `manifest.json` written you can remove the plugin execution until you write a custom `io.yupiik.bundlebee.core.command.AddAlveolusTypeHandler` added in plugin dependencies.
 
 
+
+== BundleBee 2 runtime
+
+Run Maven with Java 17 or later and align the plugin version with the BundleBee runtime (`2.0.0-SNAPSHOT` on the current development line).
+The plugin uses Fusion `1.3.0` configuration instead of a globally registered MicroProfile Config source.
+Maven expressions are resolved through an invocation-local configuration source tied to the current session and mojo execution.
+This prevents one module's Maven evaluator from being reused by another invocation.
+The `bundlebee.skipMavenForcedFilteringForPlaceholders` option still controls whether an unwrapped key such as `project.version` is retried as `${project.version}`.
+Explicitly wrapped Maven expressions are evaluated in either mode.
+The Kubernetes configuration parameter remains `<kubeconfig>` (or `-Dkubeconfig=...`), even though it forwards the canonical runtime key `bundlebee.kube.kubeconfig`.
+Use `<mavenHttpTimeout>` (or `-Dbundlebee.maven.http.timeout=...`) for the Maven HTTP request timeout in milliseconds.
+The old `<mavenHttpConnectTimeout>` parameter and `bundlebee.maven.http.connectTimeout` property remain deprecated aliases; the new parameter wins when both are configured.
+See xref:migration-2.adoc[the migration guide] for Java extensions and embedded integrations.

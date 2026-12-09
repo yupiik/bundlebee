@@ -15,36 +15,33 @@
  */
 package io.yupiik.bundlebee.maven.mojo;
 
-import io.yupiik.bundlebee.core.lang.Tuple2;
-import io.yupiik.bundlebee.maven.interpolation.MavenConfigSource;
-import lombok.RequiredArgsConstructor;
-import org.apache.maven.execution.MavenSession;
-import org.apache.maven.plugin.AbstractMojo;
-import org.apache.maven.plugin.MojoExecution;
-import org.apache.maven.plugin.PluginParameterExpressionEvaluator;
-import org.apache.maven.plugin.logging.Log;
-import org.apache.maven.plugins.annotations.Parameter;
-import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
+import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.util.Map.entry;
+import static java.util.Objects.requireNonNull;
 
+import io.yupiik.bundlebee.maven.interpolation.MavenConfigSource;
+import io.yupiik.fusion.framework.api.configuration.ConfigurationSource;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.MissingResourceException;
 import java.util.Properties;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 import java.util.logging.Handler;
-import java.util.logging.Level;
-import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
-
-import static java.nio.charset.StandardCharsets.UTF_8;
-import static java.util.Map.entry;
-import static java.util.Objects.requireNonNull;
-import static java.util.stream.Collectors.toList;
+import org.apache.maven.execution.MavenSession;
+import org.apache.maven.plugin.AbstractMojo;
+import org.apache.maven.plugin.MojoExecution;
+import org.apache.maven.plugin.PluginParameterExpressionEvaluator;
+import org.apache.maven.plugins.annotations.Parameter;
+import org.codehaus.plexus.component.configurator.expression.ExpressionEvaluationException;
+import org.slf4j.bridge.SLF4JBridgeHandler;
 
 /**
  * Enables to have some global extension points - to change the classloader for ex.
@@ -56,25 +53,22 @@ public abstract class BaseMojo extends AbstractMojo {
      */
     @Parameter(property = "bundlebee.skipMavenForcedFilteringForPlaceholders", defaultValue = "false")
     private boolean skipMavenForcedFilteringForPlaceholders;
-
     /**
      * Skip execution.
      */
     @Parameter(property = "bundlebee.skip", defaultValue = "false")
     private boolean skip;
-
     /**
-     * Should JUL logging redirected to Maven logging (enable it only if you set up maven to use JUL).
+     * If true, leave JUL configuration unchanged. Otherwise temporarily bridge
+     * BundleBee and its JUL-using dependencies to Maven's SLF4J backend when needed.
      */
     @Parameter(property = "bundlebee.useDefaultLogging", defaultValue = "false")
     private boolean useDefaultLogging;
-
     /**
      * Skipped packaging types.
      */
     @Parameter(property = "bundlebee.skipPackaging", defaultValue = "pom")
     private List<String> skipPackaging;
-
     /**
      * Current module packaging.
      */
@@ -87,60 +81,55 @@ public abstract class BaseMojo extends AbstractMojo {
     @Parameter(defaultValue = "${mojoExecution}", readonly = true)
     private MojoExecution mojoExecution;
 
-    protected abstract void doExecute();
+    /**
+     * Executes with an invocation-local Maven configuration source.
+     *
+     * @param configuration lazy Maven expression lookup for this invocation
+     */
+    protected abstract void doExecute(final ConfigurationSource configuration);
 
     @Override
     public void execute() {
-        final var reset = Stream.of(
-                        setupLogger("org.apache.webbeans", Level.WARNING),
-                        setupLogger("io.yupiik.bundlebee", Level.INFO))
-                .collect(toList());
         if (skip || (skipPackaging != null && skipPackaging.contains(packaging))) {
             getLog().info(getClass().getName() + " execution skipped");
             return;
         }
-
-        if (session == null) {
-            doExecute();
+        final ConfigurationSource source = session == null
+                ? key -> null
+                : new MavenConfigSource(
+                        new PluginParameterExpressionEvaluator(session, mojoExecution),
+                        !skipMavenForcedFilteringForPlaceholders);
+        if (useDefaultLogging) {
+            doExecute(source);
             return;
         }
-        synchronized (session) { // todo: better locking
-            final var old = new Tuple2<>(MavenConfigSource.expressionEvaluator, MavenConfigSource.config);
-            MavenConfigSource.expressionEvaluator = new PluginParameterExpressionEvaluator(session, mojoExecution);
-            MavenConfigSource.config = new MavenConfigSource.Config(!skipMavenForcedFilteringForPlaceholders);
-            try {
-                doExecute();
-            } finally {
-                reset.forEach(Runnable::run);
-                MavenConfigSource.expressionEvaluator = old.getFirst();
-                MavenConfigSource.config = old.getSecond();
-            }
+        try (final var forwarding = JulLogging.register()) {
+            doExecute(source);
         }
     }
 
     protected Stream<String> toArgs(final Map<String, String> placeholders) {
-        return placeholders == null ?
-                Stream.empty() :
-                placeholders.entrySet().stream()
+        return placeholders == null
+                ? Stream.empty()
+                : placeholders.entrySet().stream()
                         .flatMap(this::loadPlaceholders)
                         .flatMap(it -> Stream.of("--" + it.getKey(), it.getValue()));
     }
 
     private Stream<Map.Entry<String, String>> loadPlaceholders(final Map.Entry<String, String> entry) {
-        return !entry.getKey().startsWith("bundlebee-placeholder-import") ?
-                Stream.of(entry) :
-                loadProperties(entry.getValue());
+        return !entry.getKey().startsWith("bundlebee-placeholder-import")
+                ? Stream.of(entry)
+                : loadProperties(entry.getValue());
     }
 
     private Stream<Map.Entry<String, String>> loadProperties(final String value) {
         final var props = new Properties();
-        try (final var reader = resolveReader(value)) {
+        try (var reader = resolveReader(value)) {
             props.load(reader);
         } catch (final IOException e) {
             throw new IllegalArgumentException(e);
         }
-        final var base = props.stringPropertyNames().stream()
-                .map(k -> entry(k, props.getProperty(k)));
+        final var base = props.stringPropertyNames().stream().map(k -> entry(k, props.getProperty(k)));
         if (session == null) {
             return base;
         }
@@ -169,88 +158,108 @@ public abstract class BaseMojo extends AbstractMojo {
         return new InputStreamReader(from, UTF_8);
     }
 
-    // forward jul to maven logs to have a nicer output
-    private Runnable setupLogger(final String name, final Level newLevel) {
-        final var logger = Logger.getLogger(name);
+    private static final class JulLogging {
+        // BundleBee and its JUL-using runtime dependencies. Never take over the root logger.
+        private static final List<String> NAMESPACES =
+                List.of("io.yupiik.bundlebee", "io.yupiik.fusion", "org.yaml.snakeyaml");
 
-        final var originalUseParent = logger.getUseParentHandlers();
-
-        final Handler[] originalHandlers;
-        if (!useDefaultLogging) {
-            originalHandlers = logger.getHandlers();
-            Stream.of(originalHandlers).forEach(logger::removeHandler);
-
-            logger.setUseParentHandlers(false);
-
-            logger.addHandler(new ForwardingHandler(getLog()));
-        } else {
-            originalHandlers = new Handler[0];
-        }
-
-        final var oldLevel = logger.getLevel();
-        logger.setLevel(newLevel);
-
-        return () -> {
-            logger.setLevel(oldLevel);
-            logger.setUseParentHandlers(originalUseParent);
-            Stream.of(originalHandlers).forEach(logger::addHandler);
-        };
-    }
-
-    @RequiredArgsConstructor
-    private static class ForwardingHandler extends Handler {
-        private final Log log;
-
-        @Override
-        public void publish(final LogRecord record) {
-            switch (record.getLevel().getName()) {
-                case "INFO":
-                    log.info(toMessage(record), record.getThrown());
-                    break;
-                case "WARNING":
-                    log.warn(toMessage(record), record.getThrown());
-                    break;
-                case "SEVERE":
-                    log.error(toMessage(record), record.getThrown());
-                    break;
-                default:
-                    log.debug(toMessage(record), record.getThrown());
-            }
-        }
-
-        private String toMessage(final LogRecord record) {
-            final var catalog = record.getResourceBundle();
-            var format = record.getMessage();
-            if (catalog != null) {
-                try {
-                    format = catalog.getString(record.getMessage());
-                } catch (final MissingResourceException ex) {
-                    format = record.getMessage();
-                }
-            }
-            try {
-                final var parameters = record.getParameters();
-                if (parameters == null || parameters.length == 0) {
-                    return format;
-                }
-                if (format.contains("{0") || format.contains("{1")
-                        || format.contains("{2") || format.contains("{3")) {
-                    return java.text.MessageFormat.format(format, parameters);
-                }
-                return format;
-            } catch (final Exception ex) {
-                return format;
-            }
-        }
-
-        @Override
-        public void flush() {
+        private JulLogging() {
             // no-op
         }
 
-        @Override
-        public void close() throws SecurityException {
-            flush();
+        private static Registration register() {
+            final var releases = new ArrayList<Runnable>();
+            try {
+                for (final var namespace : NAMESPACES) {
+                    releases.add(acquire(Logger.getLogger(namespace)));
+                }
+            } catch (final RuntimeException | Error failure) {
+                releases.forEach(Runnable::run);
+                throw failure;
+            }
+            return () -> releases.forEach(Runnable::run);
+        }
+
+        @SuppressWarnings("unchecked")
+        private static Runnable acquire(final Logger logger) {
+            synchronized (logger) {
+                for (final var handler : logger.getHandlers()) {
+                    // Only JDK types cross isolated plugin realms.
+                    if (handler.getClass().getName().equals(BridgeV1.class.getName())) {
+                        if (!(handler instanceof Supplier<?>)) {
+                            throw new IllegalStateException("Incompatible BundleBee JUL BridgeV1 protocol");
+                        }
+                        return ((Supplier<Runnable>) handler).get();
+                    }
+                }
+                if (alreadyBridged(logger)) {
+                    return () -> {};
+                }
+                final var bridge = new BridgeV1(logger);
+                final var release = bridge.get();
+                for (final var handler : bridge.previous) {
+                    logger.removeHandler(handler);
+                }
+                logger.setUseParentHandlers(false);
+                logger.addHandler(bridge);
+                return release;
+            }
+        }
+
+        private static boolean alreadyBridged(final Logger logger) {
+            for (var current = logger; current != null; current = current.getParent()) {
+                for (final var handler : current.getHandlers()) {
+                    for (Class<?> type = handler.getClass(); type != null; type = type.getSuperclass()) {
+                        if (type.getName().equals(SLF4JBridgeHandler.class.getName())) {
+                            return true;
+                        }
+                    }
+                }
+                if (!current.getUseParentHandlers()) {
+                    break;
+                }
+            }
+            return false;
+        }
+
+        private interface Registration extends AutoCloseable {
+            @Override
+            void close();
+        }
+
+        private static final class BridgeV1 extends SLF4JBridgeHandler implements Supplier<Runnable> {
+            private final Logger logger;
+            private final Handler[] previous;
+            private final boolean parents;
+            private int references;
+
+            private BridgeV1(final Logger logger) {
+                this.logger = logger;
+                previous = logger.getHandlers();
+                parents = logger.getUseParentHandlers();
+            }
+
+            @Override
+            public Runnable get() {
+                synchronized (logger) {
+                    references++;
+                }
+                final var closed = new AtomicBoolean();
+                return () -> {
+                    if (!closed.compareAndSet(false, true)) {
+                        return;
+                    }
+                    synchronized (logger) {
+                        if (--references == 0) {
+                            logger.removeHandler(this);
+                            for (final var handler : previous) {
+                                logger.addHandler(handler);
+                            }
+                            logger.setUseParentHandlers(parents);
+                        }
+                    }
+                };
+            }
         }
     }
 }
