@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Migration to 2.0</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BundleBee is a light Java Kubernetes package manager.">
+    <meta name="author" content="Yupiik Minisite Generator">
+    <meta name="generator" content="Yupiik Minisite Generator">
+    
+    <link rel="shortcut icon" href="//www.yupiik.io/bundlebee/images/favicon.png">
+    <meta name="theme-color" content="#191b20" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#191b20" media="(prefers-color-scheme: light)">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="//www.yupiik.io/bundlebee/css/syntax-highlighting.css?v=2.0.0">
+    <link id="theme-style" rel="stylesheet" href="//www.yupiik.io/bundlebee/css/theme.css?v=2.0.0">
+    
+    <style>
+            .first-version {border-top-width:1px !important;}
+            </style>
+<script>/* inline to avoid flicker */try{var t=localStorage.getItem('yupiik-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+</head>
+<body>
+<header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <a class="brand-link" title="Home" href="//www.yupiik.io/bundlebee/index.html">
+                    <img class="brand-logo" src="//www.yupiik.io/bundlebee/images/logo.svg" alt="logo">
+                    <span class="brand-text">Bundlebee<span class="brand-side">Documentation</span></span>
+                </a>
+            </div>
+            <div class="header-actions">
+                
+                <button class="icon-btn" id="search-button" type="button" title="Search" aria-label="Search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+    </button>
+                
+				<ul class="social-list">
+				<li class="list-inline-item"><a title="LinkedIn" target="_blank" href="https://www.linkedin.com/company/yupiik/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+              <li class="list-inline-item"><a title="Twitter" target="_blank" href="https://twitter.com/Yupiik/"><i class="fab fa-twitter fa-fw"></i></a></li>
+              <li class="list-inline-item"><a title="Github" target="_blank" href="https://www.github.com/yupiik/bundlebee"><i class="fab fa-github fa-fw"></i></a></li>
+				</ul>
+				<button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+					<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm0-16a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM6.34 4.93a1 1 0 1 1 1.41 1.41 1 1 0 0 1-1.41-1.41zm11.32 12.73a1 1 0 1 1 1.41 1.41 1 1 0 0 1-1.41-1.41zM4 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm16 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM4.93 17.66a1 1 0 1 1 1.41-1.41 1 1 0 0 1-1.41 1.41zm12.73-11.32a1 1 0 1 1 1.41-1.41 1 1 0 0 1-1.41 1.41z"/></svg>
+					<svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+				</button>
+            </div>
+        </div>
+    </header>
+	<div class="page">
+<div class="page-navigation-left">
+    <h3 class="menu-label">Menu</h3>
+    <ul>
+<li>
+    <a title="Getting Started" href="//www.yupiik.io/bundlebee/getting-started.html">
+        <i class="fas fa-play"></i>Getting Started
+    </a>
+</li><li>
+    <a title="How it works" href="//www.yupiik.io/bundlebee/how-it-works.html">
+        <i class="fas fa-car-battery"></i>How it works
+    </a>
+</li><li>
+    <a title="Available commands" href="//www.yupiik.io/bundlebee/commands.html">
+        <i class="fas fa-terminal"></i>Commands
+    </a>
+</li><li>
+    <a title="Helm Support" href="//www.yupiik.io/bundlebee/helm.html">
+        <i class="fas fa-cube"></i>Helm
+    </a>
+</li><li>
+    <a title="Available Alveoli" href="//www.yupiik.io/bundlebee/alveoli.html">
+        <i class="fas fa-puzzle-piece"></i>Alveoli
+    </a>
+</li><li>
+    <a title="BundleBee Maven Plugin" href="//www.yupiik.io/bundlebee/maven-plugin.html">
+        <i class="fas fa-building"></i>Maven Plugin
+    </a>
+</li><li>
+    <a title="Migrating to BundleBee 2" href="//www.yupiik.io/bundlebee/migration-2.html" aria-current="page">
+        <i class="fas fa-exchange-alt"></i>Migration to 2.0
+    </a>
+</li><li>
+    <a title="Writing Java extensions" href="//www.yupiik.io/bundlebee/extensions.html">
+        <i class="fas fa-plug"></i>Java extensions
+    </a>
+</li>
+    </ul>
+</div>
+<div id="migration-2-html-container" class="container page-content migration-2-html ">
+            <div class="page-header">
+                <h1>Migrating to BundleBee 2</h1>
+            </div>
+            <div class="page-content-body">
+                <div id="preamble">
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>BundleBee <code>2.0.0-SNAPSHOT</code> raises the runtime baseline from Java 11 to Java 17 and uses released Yupiik Fusion <code>1.3.0</code> artifacts. Building BundleBee from source requires Java 21 or 25 for the Spotless/Palantir formatting tooling; application code is still compiled with <code>--release 17</code>. The CLI and the Maven plugin still deploy the same manifests and alveoli; the major change is the Java extension and embedding runtime. This is a snapshot version, not a published stable release.</p>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_upgrade_checklist">Upgrade checklist</h2>
+ <div class="sectionbody">
+ <div class="ulist">
+ <ul>
+  <li>
+ <p>
+Install Java 17 or later for the CLI, Maven and embedded callers.
+ </p>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Remove XML <code>DOCTYPE</code> declarations from Maven settings, POMs and repository metadata consumed by BundleBee.</p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Replace script <code>lookupByName</code> calls with type-based lookups and review the configuration-key aliases below.</p>
+ </div>
+  </li>
+  <li>
+ <p>
+Align all BundleBee modules and the Maven plugin on the same version.
+ </p>
+  </li>
+  <li>
+ <p>
+Rebuild Java extensions against BundleBee 2 and the Fusion annotation processor.
+ </p>
+  </li>
+  <li>
+ <p>
+Remove CDI descriptors, MicroProfile Config providers and JSON-P/JSON-B dependencies added only for BundleBee extensions.
+ </p>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Run <code>bundlebee help</code> and your deployment's dry-run checks before applying to a cluster.</p>
+ </div>
+  </li>
+ </ul>
+ </div>
+ <div class="paragraph">
+ <p>Existing <code>bundlebee/manifest.json</code> files, descriptor placeholders and command-line option names are not Java extension registration mechanisms and do not need to be converted to Fusion annotations. Keep your configuration keys unchanged unless an individual command documents a change. The  <a href="commands.html">command reference</a>
+ and  <a href="user-configuration.html">configuration guide</a>
+ describe the available options.</p>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_dependency_injection_and_lifecycle">Dependency injection and lifecycle</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>CDI scopes, producer methods, observers and portable extensions no longer register components in BundleBee. Use Fusion scopes and constructor injection, and compile extension modules with the Fusion processor enabled. Fusion generates the bean and module metadata at build time; classes are not discovered by scanning CDI annotations at runtime. Do not depend on a public no-argument command constructor for discovery, help text or documentation generation. See  <a href="extensions.html">Writing extensions</a>
+ for the new extension model.</p>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_configuration">Configuration</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>Replace MicroProfile <code>Config</code> and <code>ConfigSource</code> integrations with Fusion <code>Configuration</code> and <code>ConfigurationSource</code>. A Fusion source implements <code>String get(String key)</code> and returns <code>null</code> when it has no value. Configuration intended for one embedded execution must be supplied to that execution, not installed in static mutable state or JVM-wide system properties. This is particularly important for Maven reactor builds and long-running embedded applications. The Maven integration evaluates expressions against the current mojo's session and execution only; it does not publish a process-wide expression evaluator.</p>
+ </div>
+ <div class="sect2">
+  <h3 id="_shared_typed_configuration">Shared typed configuration</h3>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>Shared settings now have one generated configuration root, <code>bundlebee</code>, composed from the same typed HTTP, Maven and Kubernetes records injected into services. Kubernetes transport and deployment settings are disjoint subgroups composed at the same <code>bundlebee.kube</code> prefix, not at a new <code>deployment</code> prefix. Help, completion, documentation and Maven option generation consume the generated leaf metadata rather than a separate option catalog. Existing documented leaf keys and defaults are retained, except for the canonical names listed below.</p>
+ </div>
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Legacy key    </th>
+    <th class="tableblock halign-left">
+Canonical key    </th>
+    <th class="tableblock halign-left">
+Migration    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>kubeconfig</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>bundlebee.kube.kubeconfig</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Use <code>--bundlebee-kube-kubeconfig</code> in canonical Fusion CLI syntax.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>bundlebee.maven.http.connectTimeout</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>bundlebee.maven.http.timeout</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+This value is an HTTP request timeout in milliseconds, not a connection-establishment timeout.</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ <div class="paragraph">
+ <p>Update properties files and embedded configuration maps to use the canonical keys. Maven XML retains <code>&lt;kubeconfig&gt;</code> and the <code>kubeconfig</code> property as an explicit compatibility exception, forwarding the canonical Kubernetes setting. The Maven HTTP parameter is now <code>&lt;mavenHttpTimeout&gt;</code>; <code>&lt;mavenHttpConnectTimeout&gt;</code> and its old property are deprecated aliases, and the new parameter wins when both are configured. A core configuration source retains <code>bundlebee.maven.http.connectTimeout</code> as a fallback for ordinary Fusion containers as well as the launcher. When both Maven timeout names are supplied, <code>bundlebee.maven.http.timeout</code> wins regardless of source priority; priority still determines the value within each name. The existing launcher/Kubernetes compatibility alias <code>kubeconfig</code> retains its existing precedence, so avoid configuring both kubeconfig names. The actual HTTP connection-establishment timeout remains <code>bundlebee.httpclient.connectTimeout</code> and uses an ISO-8601 duration. Java integrations must rebuild against the nested <code>GlobalConfiguration</code> record; service constructors still accept <code>HttpClientConfiguration</code>, <code>MavenConfiguration</code>, <code>KubernetesConfiguration</code> and <code>DeploymentConfiguration</code>, and those records retain their existing accessor and constructor contracts. The subgroup records are no longer independent configuration roots: Fusion-generated producer beans expose them from <code>GlobalConfiguration</code>, with no dependency on generated implementation class names.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_maven_xml_security">Maven XML security</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>BundleBee rejects <code>DOCTYPE</code> declarations in POM files, <code>settings.xml</code>, <code>settings-security.xml</code> and repository metadata. External entities, external DTD/schema access and XInclude processing are disabled. Replace DTD-defined entity references with literal values and remove the <code>DOCTYPE</code> declaration before upgrading. Custom JAXP providers must support these security restrictions; BundleBee fails initialization instead of using an insecure parser when they cannot be applied. Invalid repository metadata retains the existing version-resolution fallback behavior.</p>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_json_extensions">JSON extensions</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>JSON-P <code>JsonObject</code> and <code>JsonArray</code> values become generic Java trees: <code>Map&lt;String, Object&gt;</code> and <code>List&lt;Object&gt;</code>. Strings, booleans, numbers and <code>null</code> retain their JSON meaning. Use Fusion <code>JsonMapper.fromString(Object.class, text)</code> and <code>JsonMapper.toString(value)</code> for generic trees. Do not use <code>Map.toString()</code> as a JSON serializer. Use generated Fusion codecs for typed models rather than JSON-B field introspection or Johnzon-specific settings. A mapper created by your code must be closed when no longer needed; do not close a mapper owned by the container.</p>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_embedding">Embedding</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>Use the supported <code>BundleBee</code> launcher rather than constructing commands or starting a CDI container yourself. Keep per-run overrides local to the invocation and propagate launch failures to the calling application. The executable entry point remains <code>io.yupiik.bundlebee.core.BundleBee</code>, but dispatch, option resolution and CLI errors now come from Fusion <code>CliAwaiter</code> and its generated <code>CliCommand</code> descriptors. For example, use <code>apply --bundlebee-apply-alveolus my-app --bundlebee-kube-dryRun true</code>. The command-relative alias <code>--alveolus</code> remains supported for <code>bundlebee.apply.alveolus</code>. Fusion replaces dots with hyphens in CLI names and preserves case: <code>bundlebee.apply.injectTimestamp</code> becomes <code>--bundlebee-apply-injectTimestamp</code>. Configuration keys in properties files and the embedding override map use dotted names.</p>
+ </div>
+ <div class="sect2">
+  <h3 id="_kubernetes_connectivity">Kubernetes connectivity</h3>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>Kubernetes transport now uses Fusion's Kubernetes client, with typed configuration rooted at <code>bundlebee.kube</code>. Existing connectivity and HTTP policy keys retain this prefix, including <code>api</code>, <code>token</code>, <code>validateSSL</code>, <code>dryRun</code>, and <code>verbose</code>. For example, <code>bundlebee.kube.dryRun</code> is exposed as <code>--bundlebee-kube-dryRun</code> by Fusion CLI. The typed kubeconfig setting is <code>bundlebee.kube.kubeconfig</code>. Deployment settings, such as resource mappings and apply behavior, remain under <code>bundlebee.kube.*</code>. Consult the generated configuration reference for the complete list.</p>
+ </div>
+ <div class="paragraph">
+ <p>Fusion handles kubeconfig context selection, bearer tokens, token files, exec credentials, TLS certificates, namespace discovery, and kubeconfig username/password Basic authentication. These features are included in Fusion <code>1.3.0</code>; no locally patched snapshot is required. BundleBee retains its deployment operations, dry-run policy, HTTP logging, rate limiting, and request events around the Fusion client. The selected kubeconfig cluster's <code>proxy-url</code> is handled by Fusion for <code> <a href="http://" class="inline-code">http://</a>
+</code> proxies. SOCKS5 (<code>socks5://</code>) and HTTPS (<code> <a href="https://" class="inline-code">https://</a>
+</code>) proxy URLs are not supported by Fusion <code>1.3.0</code>; this migration does not provide the SOCKS5 connectivity described in issue #16. An explicit <code>bundlebee.kube.proxy.host</code> overrides kubeconfig proxy selection.</p>
+ </div>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_cli_behavior_changes">CLI behavior changes</h3>
+ <div class="sectionbody">
+ <div class="ulist">
+ <ul>
+  <li>
+ <p>
+Options use command/value pairs and require explicit values, including booleans.
+ </p>
+  </li>
+  <li>
+ <p>
+Repeated options retain the last value, including values containing commas.
+ </p>
+  </li>
+  <li>
+ <p>
+List properties use Fusion's list conversion; see the compatibility verification report for remaining edge-case coverage.
+ </p>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p><code>--config-file path</code> and <code>--config-file=path</code> remain supported, including before the command.</p>
+ </div>
+  </li>
+  <li>
+ <p>
+Missing and unknown commands fall back to BundleBee help.
+ </p>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Use <code>bundlebee version</code> to print the version; the valueless <code>--version</code> flag is rejected in v2 instead of falling back to help.</p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Run <code>help</code> or <code>help --command &lt;name&gt;</code> for command usage.</p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>The existing <code>completion</code> command retains its <code>comp.line</code>, <code>comp.point</code> and <code>useLogger</code> inputs for shell integration.</p>
+ </div>
+  </li>
+ </ul>
+ </div>
+ <div class="paragraph">
+ <p><code>BundleBee.launch(String[], Map&lt;String, String&gt;)</code> copies invocation-local overrides without changing JVM properties. <code>BundleBee.launch(String[], ConfigurationSource)</code> retains lazy source evaluation, which the Maven integration uses for descriptor placeholders. CLI options now override every source, including shared typed settings; files and ArgoCD parameters no longer override colliding CLI options. The order is CLI, embedding overrides, ArgoCD parameters, the explicit configuration file, JVM system properties, environment variables, then <code>~/.bundlebeerc</code> (highest first). In particular, <code>.bundlebeerc</code> now provides defaults below system properties and environment variables instead of overriding them. Fusion orders registered <code>ConfigurationSource</code> beans before its built-in sources; BundleBee uses this native ordering for embedding, Argo and the explicit file, and registers alias-aware system/environment sources ahead of the independent rc source. These wrappers normalize dotted JVM properties for generated CLI lookups, which use dashed option names; Fusion's built-in sources alone do not provide that alias mapping. Embedding, Argo and file precedence is an explicit launcher policy, not an additional user requirement or a special Fusion source-name convention. The Argo input still uses the typed <code>@JsonModel</code> decoder, and decoded parameters are immutable and invocation-local. Neither file is modified or copied into JVM properties. Manifest/dependency placeholder bindings remain defaults below explicit CLI or Maven invocation placeholders and configured values, including JVM system properties and environment variables. Command-specific execution-ID contextual overrides retain their separate precedence and do not change these manifest defaults. Both overloads wait for asynchronous command execution, propagate failures, and restore the interrupt flag if waiting is interrupted.</p>
+ </div>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_operator_resource_arguments">Operator resource arguments</h3>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>The operator now starts one Fusion container and adapts <code>Operator&lt;AlveoliResource&gt;</code> from <code>fusion-kubernetes-operator-base</code>. BundleBee appends a fallback <code>MapConfigSource</code> setting <code>operator.enabled=false</code>, even when Fusion's own default is <code>true</code>, so metadata generators and core CLI containers do not start watches, construct operator HTTP clients or bind probes merely because the operator is on the classpath. The fallback is added through <code>ConfigurationRegistration</code> after Fusion's built-in system, environment and secret-directory sources, not registered as an authoritative configuration-source bean. The operator entry point is now <code>io.yupiik.fusion.framework.api.main.Launcher</code>; the BundleBee-specific <code>BundlebeeOperator</code> entry point has been removed. An operator Fusion module excludes the CLI awaiter when Launcher's <code>ArgsConfigSource</code> bean is registered, so Launcher awaits the operator rather than dispatching a CLI command; <code>BundleBee.launch</code> retains CLI dispatch and command metadata remains available in both paths. Launcher arguments take precedence over JVM system properties and environment variables, and all these explicit settings take precedence over the disabled fallback. The supplied deployment explicitly sets <code>OPERATOR_ENABLED=true</code> and <code>FUSION_LAUNCHER_USEHOOK=true</code> to start the operator and close the container on JVM shutdown. Applications starting the operator themselves must explicitly set <code>operator.enabled=true</code> (or <code>OPERATOR_ENABLED=true</code>) and enable <code>fusion.launcher.useHook=true</code> when using Launcher for a long-running process. The image retains its JVM logging-manager, handler and JSON formatter settings; when launching Java directly, supply those JVM settings explicitly if the same logging behavior is required. The operator uses released <code>fusion-kubernetes-operator-base:1.3.0</code>; the old locally patched snapshot bootstrap is no longer required. <code>ADDED</code> and <code>MODIFIED</code> invoke <code>ApplyCommand.execute(executionId)</code> directly; <code>DELETED</code> invokes <code>DeleteCommand.execute(executionId)</code>. Modified resources are reapplied without deleting first or implicitly pruning removed descriptors. The shared startup Kubernetes client, scheduler and services survive individual commands; no subprocess or nested container is created for a custom resource.</p>
+ </div>
+ <div class="paragraph">
+ <p>Operator <code>spec.args</code> retains arbitrary recipe placeholder names such as <code>--message hello</code> with <code>{{message}}</code>; no <code>custom.*</code> migration is needed. Generated metadata identifies actual <code>apply</code>/<code>delete</code> command options and their aliases. Other non-reserved keys are copied into a separate invocation-owned substitution map, not a Fusion configuration source, so they cannot change Kubernetes credentials, endpoints or service startup configuration. Global configuration keys and aliases, reserved configuration namespaces, bootstrap options and options belonging only to another command are rejected before execution. Each event has an isolated map, including concurrent events, and placeholder names are matched exactly rather than normalized as CLI aliases. The embedding API <code>BundleBee.launch(String[], ConfigurationSource, Map&lt;String, String&gt;)</code> exposes this placeholder-only channel separately from trusted configuration overrides. The operator itself registers placeholders with <code>SubstitutorProducer.setInvocationPlaceholders(executionId, map)</code>, joins asynchronous command execution before closing its lookup, and clears placeholders in <code>finally</code>.</p>
+ </div>
+ <div class="paragraph">
+ <p>
+There are no legacy operator configuration adapters; update startup configuration explicitly.
+ </p>
+ </div>
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 28%;">
+   <col style="width: 28%;">
+   <col style="width: 42%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+BundleBee 1 setting or behavior    </th>
+    <th class="tableblock halign-left">
+BundleBee 2 setting or behavior    </th>
+    <th class="tableblock halign-left">
+Migration    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>bundlebee.operator.storage</code> / <code>BUNDLEBEE_OPERATOR_STORAGE</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>operator.storage</code> / <code>OPERATOR_STORAGE</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+No default directory; explicitly configure and mount a writable directory to retain the processed resource inventory.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Legacy operator watch namespace configuration</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>bundlebee.operator.namespaces</code> / <code>BUNDLEBEE_OPERATOR_NAMESPACES</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Set the comma-separated watch namespace list explicitly; default is <code>default</code>.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Legacy event loop and health listener settings</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>operator.event-thread-count</code>, <code>operator.use-bookmarks</code>, <code>operator.probe-port</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Use the operator base keys; defaults are <code>1</code>, <code>true</code> and <code>8081</code>; disable probes with a negative port.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Separate watch and command connectivity</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Shared <code>bundlebee.kube.*</code> startup configuration</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Keep BundleBee connectivity keys; <code>operator.kubernetes.*</code> is not a second connection channel in this application.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Legacy event state</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Operator-base inventory JSON</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+The processed inventory is retained in <code>&lt;storage&gt;/alveoli.items</code>, or <code>&lt;storage&gt;/alveoli-&lt;namespace&gt;.items</code> when multiple namespaces are watched; startup always lists current API state instead of resuming a persisted cursor.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+One-shot watch</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+List/watch with reconnect</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Resource versions are opaque and kept in memory; normal EOF and transport errors reconnect, and HTTP or watch-event <code>410</code> discards the expired token and relists.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Command failure or shutdown</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Fail-closed watch and bounded drain</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+A callback failure stops the affected watch and marks it unready, requiring a restart instead of silently advancing past failed work; shutdown cancels watches/reconnects and gives callbacks up to five seconds to drain before interrupting operator workers.</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ <div class="paragraph">
+ <p>See  <a href="operator.html">Operator configuration</a>
+ for the option boundary and recipe trust requirements.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="script-bean-lookup">Script bean lookup</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>JSR223 scripts retain <code>lookupByType</code> for Fusion bean class lookup. The <code>lookupByName</code> binding has been removed in favor of <code>lookupByType</code>; arbitrary CDI names are no longer resolved. This is a Java extension compatibility break, not a transparent equivalent of the old lookup. For example, this BundleBee 1 extension and descriptor recipe are incompatible with the Fusion runtime:</p>
+ </div>
+ <div class="listingblock">
+ <div class="content">
+ <pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">@Named(&quot;releaseValues&quot;)
+@ApplicationScoped
+public class ReleaseValues {
+    public String channel() {
+        return &quot;stable&quot;;
+    }
+}
+</code></pre>
+ </div>
+ </div>
+ <div class="listingblock">
+ <div class="content">
+ <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">channel: &quot;{{jsr223:lookupByName.apply('releaseValues').channel();}}&quot;
+</code></pre>
+ </div>
+ </div>
+ <div class="paragraph">
+ <p>The old <code>BeanManager.getBeans(&quot;releaseValues&quot;)</code> resolved the CDI name independently of the bean class name. Fusion's supported lookup API resolves Java types and provides no equivalent arbitrary-name lookup. Adding a CDI <code>@Named</code> annotation or <code>beans.xml</code> to an extension does not restore this behavior.</p>
+ </div>
+ <div class="paragraph">
+ <p>Rebuild <code>com.acme.ReleaseValues</code> using Fusion scopes and the processor, then change the recipe to <code>{{jsr223:lookupByType.apply(Java.type('com.acme.ReleaseValues').class).channel();}}</code> for a JavaScript engine supporting Java interop. BundleBee 2 does not provide an alias registry or a CDI compatibility container.</p>
+ </div>
+ <div class="paragraph">
+ <p>For multiple legacy named beans of the same Java type, merely replacing each name with that type is not equivalent. Resolve that extension design explicitly before migrating; do not assume a class-name lookup will distinguish the old aliases. Scripts referring to <code>lookupByName</code> now fail because that binding is absent; migrate them to the type-based lookup. Lookup handles remain valid during script evaluation and string conversion and are closed afterwards, including when evaluation fails.</p>
+ </div>
+ <div class="paragraph">
+ <p>JavaScript is not bundled with Java 17 or later, and Nashorn is a test-only core dependency, not a shipped CLI engine. Install a JSR223 implementation and its runtime dependencies on the actual execution classpath before validating script recipes. The executable script tests cover Nashorn 15.4 with extension <code>js</code>, name <code>javascript</code>, MIME type <code>application/javascript</code>, language comments, file scripts and missing-engine failures; they do not establish compatibility with other engines. See  <a href="extensions.html">Writing Java extensions</a>
+ for generated registration, synchronous observer semantics and scripting lifecycle rules.</p>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_apply_state_tracking_correction">Apply state tracking correction</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>When <code>bundlebee.apply.trackState=true</code> and an explicit alveolus is selected, BundleBee reads the inventory from the Secret's <code>data.state</code> field. This intentionally fixes the BundleBee 1 reader, which looked for a top-level <code>state</code> field despite writing <code>data.state</code>. State tracking is still disabled by default.</p>
+ </div>
+ <div class="paragraph">
+ <p>The stored version-1 inventory accepts existing path-only entries and adds optional per-resource <code>status</code> and <code>httpStatus</code> fields. An absent status means the last apply succeeded; other statuses are <code>APPLY_FAILED</code>, <code>PENDING_DELETION</code>, and <code>DELETE_FAILED</code>. The original <code>State.Resource(String path)</code> Java constructor remains available. Response bodies and credentials are not copied into failure status fields.</p>
+ </div>
+ <div class="paragraph">
+ <p>Before stale-resource cleanup, BundleBee saves a checkpoint containing the applied inventory and resources still awaiting deletion. If checkpoint persistence fails, no cleanup is attempted. Partial apply failures are recorded without pruning previous resources, and the command fails. <code>skipStaledResourceDeletion=true</code> retains pending resources so cleanup can be retried by a later execution.</p>
+ </div>
+ <div class="paragraph">
+ <p>
+Cleanup retains resources until absence is confirmed by HTTP 404, including a GET after an acknowledged DELETE when finalizers may still retain the object. Pending deletions remain in state; HTTP and transport failures are flagged, persisted, and propagated to CLI or Maven callers. If the final state write fails, the earlier checkpoint permits a safe retry, including an already-missing resource. Malformed or unsupported state fails before applying resources rather than silently overwriting the inventory. Stored cleanup URLs must remain within the configured Kubernetes API origin and base path; foreign origins are rejected before credentials or requests are sent.
+ </p>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_lombok_removal">Lombok removal</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>BundleBee no longer requires Lombok to compile its sources. Mutable events retain explicit constructors, bean accessors and setters where required by interception. Value implementations use ordinary Java equality and hashing; exact numeric hash codes are not a compatibility contract. <code>Tuple2</code> is now a record with <code>first()</code> and <code>second()</code> accessors, record equality and record string representation. Extensions using Lombok themselves must declare their own dependency and annotation processor instead of inheriting them from the BundleBee build.</p>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_java_extension_api_cleanup">Java extension API cleanup</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>BundleBee 2 removes deprecated overloads rather than retaining compatibility bridges. Pass the execution ID explicitly through substitutions, events, archive loading and manifest processing; pass <code>null</code> only for work that genuinely has no execution context. Do not replace execution-ID propagation with thread-local state, since asynchronous callbacks can run on different threads.</p>
+ </div>
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 33%;">
+   <col style="width: 66%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Old API or assumption    </th>
+    <th class="tableblock halign-left">
+Migration    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>Executable.completer()</code> and <code>Executable.Completer</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Implement <code>CompletingExecutable.complete(Map&lt;String, String&gt;, String)</code> for option-value completion; ordinary commands need no completion method.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>CompletionService.Command.getCompleter()</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Call <code>CompletionService.Command.complete(options, optionName)</code>.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>Tuple2.getFirst()</code> and <code>getSecond()</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Use record accessors <code>first()</code> and <code>second()</code>; subclasses and <code>canEqual</code> overrides are no longer supported.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Substitution hooks and <code>replace</code> overloads without an execution ID</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Use the retained ID-bearing overloads and propagate the supplied ID through recursive evaluation.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Deprecated event constructors without an execution ID</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Use the constructor accepting an explicit execution ID.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Deprecated manifest, archive and alveolus methods without an execution ID</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Use the corresponding explicit-ID methods.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Maven <code>BaseMojo.doExecute()</code> override</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Override <code>doExecute(ConfigurationSource)</code> and keep the source local to the invocation.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>ParameterExtractor.loadMetadata()</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+At the generator entry point, own a Fusion container and its <code>ParameterExtractor</code> lookup with try-with-resources, then call instance <code>metadata()</code>.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Null elements in typed Manifest or SARIF model lists</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Provide non-null entries; typed list snapshots now reject null elements at construction while retaining a nullable list reference.</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ <div class="paragraph">
+ <p>
+Dynamic JSON values, including null elements in JSON arrays and dynamic patch data, remain distinct from typed model lists. Completion implementations can return lazy streams, but callers must consume and close those streams before closing the command lookup that owns their dependencies.
+ </p>
+ </div>
+ </div>
+ </div>
+                
+                
+            </div>
+        </div>
+<div class="page-navigation-right">
+        <h3>Navigation</h3>
+        <nav class="generated-nav-menu"></nav>
+    </div>
+    </div>
+<footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-social">
+                <ul class="social-list">
+                <li class="list-inline-item"><a title="LinkedIn" target="_blank" href="https://www.linkedin.com/company/yupiik/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+              <li class="list-inline-item"><a title="Twitter" target="_blank" href="https://twitter.com/Yupiik/"><i class="fab fa-twitter fa-fw"></i></a></li>
+              <li class="list-inline-item"><a title="Github" target="_blank" href="https://www.github.com/yupiik/bundlebee"><i class="fab fa-github fa-fw"></i></a></li>
+                </ul>
+            </div>
+            <nav class="footer-bar"><small class="copyright">© 2025 <strong><a href="https://www.yupiik.com">Yupiik</a></strong>. All Rights Reserved</small><a class="legal-link" href="https://www.yupiik.com/terms-of-use/">Terms of use</a><a class="legal-link" href="https://www.yupiik.com/privacy-policy/">Privacy policy</a></nav>
+        </div>
+    </footer>
+
+    <div class="modal" id="searchModal" role="dialog" aria-label="Search site">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title">Search</h5>
+            <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input class="form-control" id="searchInput" placeholder="Search the docs..." autocomplete="off">
+            <div class="search-hits"></div>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/highlight.min.js" integrity="sha384-pZ4gLQJIEk/VKnGk59xUSQK8Ne/erZQR9cpnPXPLB9iN1tXsVkRVfHYGdFYrSkv1" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/languages/bash.min.js" integrity="sha384-efs9Q+5nnPiBO0WMrHtZ2b4ZbGnY0xWwGyXD6wEdpsx5FloMqm1cIVIKG1Bdvg40" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/languages/json.min.js" integrity="sha384-NnOc9XV+udt/++RdhhzykFpOtc2D05945J+tYJKxgDKzBhgT/v7WDgIYAfP5LaSa" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/languages/dockerfile.min.js" integrity="sha384-0zNCDFuDropscQQX105Gh/3QcoGRmz/FNUFCljVEETiDYRYMhSEyRydgyjQTlgds" crossorigin="anonymous"></script>
+    <script>if (!(window.minisite || {}).skipHighlightJs) {
+        document.querySelectorAll('.page-content-body pre code').forEach(function (codeBlock) {
+            hljs.highlightElement(codeBlock);
+        });
+        function addCopyButtons(clipboard) {
+          document.querySelectorAll('.page-content-body pre').forEach(function (codeBlock) {
+            var button = document.createElement('button');
+            button.className = 'copy-code-button';
+            button.type = 'button';
+            button.setAttribute('aria-label', 'Copy code to clipboard');
+            button.innerHTML = '<svg class="copy-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 5.5v-1A2 2 0 0 0 8.5 2.5h-5A2 2 0 0 0 1.5 4.5v5a2 2 0 0 0 2 2h1"></path></svg>' +
+                '<svg class="copy-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>';
+            button.addEventListener('click', function () {
+              clipboard.writeText(codeBlock.querySelector('code') ? codeBlock.querySelector('code').innerText : codeBlock.innerText).then(function () {
+                button.classList.add('is-copied');
+                button.blur();
+                setTimeout(function () { button.classList.remove('is-copied'); }, 2000);
+              }, function () {
+                button.classList.add('is-copied');
+                button.querySelector('.copy-check').style.stroke = 'var(--brand-purple)';
+              });
+            });
+            codeBlock.appendChild(button);
+          });
+        }
+        if (navigator && navigator.clipboard) {
+         addCopyButtons(navigator.clipboard);
+        } else {
+         var script = document.createElement('script');
+         script.src = '//cdnjs.cloudflare.com/ajax/libs/clipboard-polyfill/2.7.0/clipboard-polyfill.promise.js';
+         script.integrity = 'sha256-waClS2re9NUbXRsryKoof+F9qc1gjjIhc2eT7ZbIv94=';
+         script.crossOrigin = 'anonymous';
+         script.onload = function() {addCopyButtons(clipboard);};
+         document.body.appendChild(script);
+        }
+    }</script>
+    <script src="//www.yupiik.io/bundlebee/js/minisite.js?v=2.0.0"></script>
+    <script>$('.page-content-body').generatedNavMenu();</script>
+    
+    <script>
+            document.querySelector('div.site-logo > a').href =
+            document.location.pathname.indexOf('/bundlebee') == 0 ? '/bundlebee/index.html' : '/index.html';
+            </script>
+
+<script>
+    (function () {
+        // theme toggle
+        var root = document.documentElement;
+        var toggle = document.getElementById('theme-toggle');
+        if (toggle) {
+            function currentDark() {
+                var stored = root.getAttribute('data-theme');
+                if (stored === 'light' || stored === 'dark') return stored === 'dark';
+                // no explicit attribute yet: follow the OS preference
+                return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            toggle.addEventListener('click', function () {
+                var next = currentDark() ? 'light' : 'dark';
+                root.setAttribute('data-theme', next);
+                try { localStorage.setItem('yupiik-theme', next); } catch (e) {}
+            });
+        }
+        // search modal
+        var modal = document.getElementById('searchModal');
+        function openModal() { if (modal) modal.classList.add('open'); }
+        function closeModal() { if (modal) modal.classList.remove('open'); }
+        var sb = document.getElementById('search-button');
+        if (sb) sb.addEventListener('click', function (e) { e.preventDefault(); openModal(); });
+        if (modal) {
+            modal.addEventListener('click', function (e) { if (e.target.closest('[data-close-modal]')) closeModal(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+        }
+    })();
+</script>
+</body>
+</html>

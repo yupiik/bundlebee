@@ -11,150 +11,89 @@
     <meta name="generator" content="Yupiik Minisite Generator">
     
     <link rel="shortcut icon" href="//www.yupiik.io/bundlebee/images/favicon.png">
+    <meta name="theme-color" content="#191b20" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#191b20" media="(prefers-color-scheme: light)">
 
-    <link href="//fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Montserrat:300,400,500,700" rel="stylesheet">
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/asciidoctor.js/1.5.5-5/css/asciidoctor.min.css" integrity="sha512-kI7tn5cuEg16kMeXnYmg8rEJPxbxzEM7Gsr191iQdLDevFBLXPCSU9aZWSVuP61tMZWU3nBAR1cJ7SmXnOGLZw==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.3/css/bootstrap.min.css" integrity="sha512-oc9+XSs1H243/FRN9Rw62Fn8EtxjEYWHXRvjS43YtueEewbS6ObfXcJNyohjHqVKFPoXXUxwc+q1K7Dee6vv9g==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.1/styles/atom-one-dark.min.css" integrity="sha512-Fcqyubi5qOvl+yCwSJ+r7lli+CO1eHXMaugsZrnxuU4DVpLYWXTVoHy55+mCb4VZpMgy7PBhV7IiymC0yu9tkQ==" crossorigin="anonymous" />
-    <style>
-        :root {
-            /* YUPIIK colors (from dark to light) */
-            --yupiik-site-green: #46F72F;
-            --yupiik-site-purple: #D858FF;
-            --yupiik-site-blue-light: #02ABEA;
-            --yupiik-site-blue-dark: #056EBB;
-            --yupiik-site-grey-light: #F4F4F4;
-            --yupiik-site-grey-dark: #212121;
-
-            --yupiik-blue1: var(--yupiik-site-blue-dark);
-            --yupiik-blue2: var(--yupiik-site-blue-dark);
-            --yupiik-blue3: var(--yupiik-site-blue-dark);
-
-            --yupiik-color-white: #fff;
-            --yupiik-color-black: #000;
-
-            --yupiik-color-gray-0: var(--yupiik-color-white);
-            --yupiik-color-gray-100: #f5f6f7;
-            --yupiik-color-gray-200: #ebedf0;
-            --yupiik-color-gray-300: #dadde1;
-            --yupiik-color-gray-400: #ccd0d5;
-            --yupiik-color-gray-500: #bec3c9;
-            --yupiik-color-gray-600: #8d949e;
-            --yupiik-color-gray-700: #606770;
-            --yupiik-color-gray-800: #444950;
-            --yupiik-color-gray-900: #1c1e21;
-            --yupiik-color-gray-1000: var(--yupiik-color-black);
-
-            --yupiik-color-emphasis-0: var(--yupiik-color-gray-0);
-            --yupiik-color-emphasis-100: var(--yupiik-color-gray-100);
-            --yupiik-color-emphasis-200: var(--yupiik-color-gray-200);
-            --yupiik-color-emphasis-300: var(--yupiik-color-gray-300);
-            --yupiik-color-emphasis-400: var(--yupiik-color-gray-400);
-            --yupiik-color-emphasis-500: var(--yupiik-color-gray-500);
-            --yupiik-color-emphasis-600: var(--yupiik-color-gray-600);
-            --yupiik-color-emphasis-700: var(--yupiik-color-gray-700);
-            --yupiik-color-emphasis-800: var(--yupiik-color-gray-800);
-            --yupiik-color-emphasis-900: var(--yupiik-color-gray-900);
-            --yupiik-color-emphasis-1000: var(--yupiik-color-gray-1000);
-            --yupiik-color-content: var(--yupiik-color-emphasis-900);
-
-            --yupiik-font-family-base: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
-            --yupiik-font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-            --yupiik-font-size-base: 100%;
-
-            --yupiik-font-weight-light: 300;
-            --yupiik-font-weight-normal: 400;
-            --yupiik-font-weight-semibold: 500;
-            --yupiik-font-weight-bold: 700;
-
-            --yupiik-font-weight-base: var(--yupiik-font-weight-normal);
-            --yupiik-line-height-base: 1.65;
-            --yupiik-font-weight-light: 300;
-            --yupiik-font-weight-normal: 400;
-            --yupiik-font-weight-semibold: 500;
-            --yupiik-font-weight-bold: 700;
-
-            --yupiik-font-weight-base: var(--yupiik-font-weight-normal);
-            --yupiik-line-height-base: 1.65;
-
-            --yupiik-global-spacing: 1rem;
-            --yupiik-spacing-vertical: var(--yupiik-global-spacing);
-            --yupiik-spacing-horizontal: var(--yupiik-global-spacing);
-
-            --yupiik-h1-font-size: 2rem;
-            --yupiik-h2-font-size: 1.5rem;
-            --yupiik-h3-font-size: 1.25rem;
-            --yupiik-h4-font-size: 1rem;
-            --yupiik-h5-font-size: 0.875rem;
-            --yupiik-h6-font-size: 0.85rem;
-
-            --yupiik-heading-color: var(--yupiik-blue1);
-            --yupiik-heading-margin-top: 0;
-            --yupiik-heading-margin-bottom: var(--yupiik-spacing-vertical);
-            --yupiik-heading-font-family: var(--yupiik-font-family-base);
-            --yupiik-heading-font-weight: var(--yupiik-font-weight-bold);
-            --yupiik-heading-line-height: 1.25;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="//www.yupiik.io/bundlebee/css/syntax-highlighting.css?v=2.0.0">
+    <link id="theme-style" rel="stylesheet" href="//www.yupiik.io/bundlebee/css/theme.css?v=2.0.0">
+    
     <style>
             .first-version {border-top-width:1px !important;}
             </style>
-    <link id="theme-style" rel="stylesheet" href="//www.yupiik.io/bundlebee/css/theme.css?v=1.0.32-SNAPSHOT">
+<script>/* inline to avoid flicker */try{var t=localStorage.getItem('yupiik-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
 </head>
 <body>
-    <header class="header fixed-top">
-        <div class="branding docs-branding">
-            <div class="container-fluid position-relative py-2">
-                <div class="docs-logo-wrapper">
-	                <div class="site-logo"><a title="Home" class="navbar-brand" href="//www.yupiik.io/bundlebee/index.html">
-	                <img class="logo-icon mr-2" src="//www.yupiik.io/bundlebee/images/logo.svg" alt="logo">
-	                <span class="logo-text">Bundlebee <span class="text-alt">Documentation</span></span></a></div>
-                </div>
-	            <div class="docs-top-utilities d-flex justify-content-end align-items-center">
-					
-					<li class="list-inline-item"><a title="Search" id="search-button" href="#" data-toggle="modal" data-target="#searchModal"><i data-toggle="tooltip" data-placement="top" title="Search" class="fas fa-search"></i></a></li>
-
-					<ul class="social-list list-inline mx-md-3 mx-lg-5 mb-0 d-none d-lg-flex">
-						
-						<li class="list-inline-item"><a title="LinkedIn" target="_blank" href="https://www.linkedin.com/company/yupiik/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+<header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <a class="brand-link" title="Home" href="//www.yupiik.io/bundlebee/index.html">
+                    <img class="brand-logo" src="//www.yupiik.io/bundlebee/images/logo.svg" alt="logo">
+                    <span class="brand-text">Bundlebee<span class="brand-side">Documentation</span></span>
+                </a>
+            </div>
+            <div class="header-actions">
+                
+                <button class="icon-btn" id="search-button" type="button" title="Search" aria-label="Search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+    </button>
+                
+				<ul class="social-list">
+				<li class="list-inline-item"><a title="LinkedIn" target="_blank" href="https://www.linkedin.com/company/yupiik/"><i class="fab fa-linkedin fa-fw"></i></a></li>
               <li class="list-inline-item"><a title="Twitter" target="_blank" href="https://twitter.com/Yupiik/"><i class="fab fa-twitter fa-fw"></i></a></li>
               <li class="list-inline-item"><a title="Github" target="_blank" href="https://www.github.com/yupiik/bundlebee"><i class="fab fa-github fa-fw"></i></a></li>
-		            </ul>
-	            </div>
+				</ul>
+				<button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+					<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm0-16a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM6.34 4.93a1 1 0 1 1 1.41 1.41 1 1 0 0 1-1.41-1.41zm11.32 12.73a1 1 0 1 1 1.41 1.41 1 1 0 0 1-1.41-1.41zM4 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm16 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM4.93 17.66a1 1 0 1 1 1.41-1.41 1 1 0 0 1-1.41 1.41zm12.73-11.32a1 1 0 1 1 1.41-1.41 1 1 0 0 1-1.41 1.41z"/></svg>
+					<svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+				</button>
             </div>
         </div>
     </header>
 	<div class="page">
-        <div class="page-navigation-left">
-            <h3>Menu</h3>
-            <ul>
-                <li>
-                    <a title="Getting Started" href="//www.yupiik.io/bundlebee/getting-started.html">
-                        <i class="fas fa-play"></i>Getting Started
-                    </a>
-                </li>                <li>
-                    <a title="How it works" href="//www.yupiik.io/bundlebee/how-it-works.html">
-                        <i class="fas fa-car-battery"></i>How it works
-                    </a>
-                </li>                <li>
-                    <a title="Available commands" href="//www.yupiik.io/bundlebee/commands.html">
-                        <i class="fas fa-terminal"></i>Commands
-                    </a>
-                </li>                <li>
-                    <a title="Available Alveoli" href="//www.yupiik.io/bundlebee/alveoli.html">
-                        <i class="fas fa-puzzle-piece"></i>Alveoli
-                    </a>
-                </li>                <li>
-                    <a title="BundleBee Maven Plugin" href="//www.yupiik.io/bundlebee/maven-plugin.html">
-                        <i class="fas fa-building"></i>Maven Plugin
-                    </a>
-                </li>
-            </ul>
-        </div>
-
-        <div id="how-it-works-html-container" class="container page-content how-it-works-html ">
-                        <div class="page-header">
+<div class="page-navigation-left">
+    <h3 class="menu-label">Menu</h3>
+    <ul>
+<li>
+    <a title="Getting Started" href="//www.yupiik.io/bundlebee/getting-started.html">
+        <i class="fas fa-play"></i>Getting Started
+    </a>
+</li><li>
+    <a title="How it works" href="//www.yupiik.io/bundlebee/how-it-works.html" aria-current="page">
+        <i class="fas fa-car-battery"></i>How it works
+    </a>
+</li><li>
+    <a title="Available commands" href="//www.yupiik.io/bundlebee/commands.html">
+        <i class="fas fa-terminal"></i>Commands
+    </a>
+</li><li>
+    <a title="Helm Support" href="//www.yupiik.io/bundlebee/helm.html">
+        <i class="fas fa-cube"></i>Helm
+    </a>
+</li><li>
+    <a title="Available Alveoli" href="//www.yupiik.io/bundlebee/alveoli.html">
+        <i class="fas fa-puzzle-piece"></i>Alveoli
+    </a>
+</li><li>
+    <a title="BundleBee Maven Plugin" href="//www.yupiik.io/bundlebee/maven-plugin.html">
+        <i class="fas fa-building"></i>Maven Plugin
+    </a>
+</li><li>
+    <a title="Migrating to BundleBee 2" href="//www.yupiik.io/bundlebee/migration-2.html">
+        <i class="fas fa-exchange-alt"></i>Migration to 2.0
+    </a>
+</li><li>
+    <a title="Writing Java extensions" href="//www.yupiik.io/bundlebee/extensions.html">
+        <i class="fas fa-plug"></i>Java extensions
+    </a>
+</li>
+    </ul>
+</div>
+<div id="how-it-works-html-container" class="container page-content how-it-works-html ">
+            <div class="page-header">
                 <h1>How it works</h1>
             </div>
             <div class="page-content-body">
@@ -166,8 +105,8 @@ BundleBee is a light Java package manager for Kubernetes applications. This page
  </div></p>
  </div>
  </div>
- <div class="sect1" id="_overall_architecture">
-  <h2>Overall architecture</h2>
+ <div class="sect1">
+  <h2 id="_overall_architecture">Overall architecture</h2>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -182,14 +121,15 @@ One direct benefit is that it becomes very easy to have an immutable system once
  <div class="paragraph">
  <p>Overall, BundleBee will manipulate what we call <code>alveolus</code> which are basically just a set of descriptors. An <code>alveolus</code> is a zip or a jar which is structured this way:</p>
  </div>
- <div class="listingblock">
+ <div class="literalblock">
  <div class="content">
- <pre class="highlightjs highlight"><code class="null hljs">.root
- `- bundlebee <b class="conum">(1)</b>
-      |- manifest.json <b class="conum">(2)</b>
-      `- kubernetes <b class="conum">(3)</b>
+ <pre>.root
+ `- bundlebee
+      |- manifest.json
+      `- kubernetes
            |- my-descriptor-1.yaml
-           `- my-descriptor-2.yaml</code></pre>
+           `- my-descriptor-2.yaml
+</pre>
  </div>
  </div>
  <div class="colist arabic">
@@ -222,8 +162,8 @@ A
  </div>
  </div>
  </div>
- <div class="sect1" id="_manifest">
-  <h2>Manifest</h2>
+ <div class="sect1">
+  <h2 id="_manifest">Manifest</h2>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -235,8 +175,8 @@ Manifest is the central point of the system. It provides the unique identifier o
 Here is its configuration specification:
  </p>
  </div>
- <div class="sect2" id="_manifest_descriptor">
-  <h3>Manifest Descriptor</h3>
+ <div class="sect2">
+  <h3 id="_manifest_descriptor">Manifest Descriptor</h3>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -246,103 +186,122 @@ BundleBee manifest descriptor.
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Manifest Descriptor</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-interpolateAlveoli    </td>
-    <td>
-<code>interpolateAlveoli</code>    </td>
-    <td>
-bool    </td>
-    <td>
- <div class="paragraph">
- <p>Enables to consider all alveoli have their <code>interpolateDescriptors</code> descriptor set to <code>true</code>, you can still set it to <code>false</code> if you want to disable it for one.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+interpolateAlveoli</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>interpolateAlveoli</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+bool</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Enables to consider all alveoli have their <code>interpolateDescriptors</code> descriptor set to <code>true</code>, you can still set it to <code>false</code> if you want to disable it for one.</p>
     </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Alveolus">io_yupiik_bundlebee_core_descriptor_Manifest_Alveolus</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Alveolus">Manifest.alveoli</a>
 </p>
- </div>
     </td>
-    <td>
-<code>alveoli</code>    </td>
-    <td>
-array of object    </td>
-    <td>
-List of described applications/libraries.    </td>
-   </tr>
-   <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_IgnoredLintingRule">io_yupiik_bundlebee_core_descriptor_Manifest_IgnoredLintingRule</a>
-</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>alveoli</code></p>
     </td>
-    <td>
-<code>ignoredLintingRules</code>    </td>
-    <td>
-array of object    </td>
-    <td>
- <div class="paragraph">
- <p>Ignored linting rule names when using <code>lint</code> command.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+List of described applications/libraries.</p>
     </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_ManifestReference">io_yupiik_bundlebee_core_descriptor_Manifest_ManifestReference</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_IgnoredLintingRule">Manifest.ignoredLintingRules</a>
 </p>
- </div>
     </td>
-    <td>
-<code>references</code>    </td>
-    <td>
-array of object    </td>
-    <td>
- <div class="paragraph">
- <p>List of files referenced as other manifests. They are merged with this (main) manifest by <b>appending</b> <i>requirements</i> and <i>alveoli</i>. It is relative to this manifest location. Important: it is only about the same module references, external references are dependencies in an alveoli. It enables to split a huge <code>manifest.json</code> for an easier maintenance.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>ignoredLintingRules</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Ignored linting rule names when using <code>lint</code> command.</p>
     </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Requirement">io_yupiik_bundlebee_core_descriptor_Manifest_Requirement</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_ManifestReference">Manifest.references</a>
 </p>
- </div>
     </td>
-    <td>
-<code>requirements</code>    </td>
-    <td>
-array of object    </td>
-    <td>
-Pre manifest execution checks (bundlebee version typically). Avoids to install using a bundlebee version not compatible with the alveoli. Can be fully omitted.    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>references</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+List of files referenced as other manifests. They are merged with this (main) manifest by <strong>appending</strong> <em>requirements</em> and <em>alveoli</em>. It is relative to this manifest location. Important: it is only about the same module references, external references are dependencies in an alveoli. It enables to split a huge <code>manifest.json</code> for an easier maintenance.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Requirement">Manifest.requirements</a>
+</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>requirements</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Pre manifest execution checks (bundlebee version typically). Avoids to install using a bundlebee version not compatible with the alveoli. Can be fully omitted.</p>
+    </td>
    </tr>
   </tbody>
  </table>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_Alveolus">
-  <h4>Manifest.alveoli</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_Alveolus">Manifest.alveoli</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -352,148 +311,196 @@ List of described applications/libraries.
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Manifest.alveoli</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-chainDependencies    </td>
-    <td>
-<code>chainDependencies</code>    </td>
-    <td>
-bool    </td>
-    <td>
-Should dependencies be installed one after the other or in parallel (default). It is useful when you install a namespace for example which must be awaited before next dependencies are installed.    </td>
-   </tr>
-   <tr>
-    <td>
-interpolateDescriptors    </td>
-    <td>
-<code>interpolateDescriptors</code>    </td>
-    <td>
-bool    </td>
-    <td>
- <div class="paragraph">
- <p>Enables to consider all descriptors have their <code>interpolate</code> descriptor set to <code>true</code>, you can still set it to <code>false</code> if you want to disable it for one. If not set, <code>interpolateAlveoli</code> flag from the manifest.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+chainDependencies</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>chainDependencies</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+bool</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Should dependencies be installed one after the other or in parallel (default). It is useful when you install a namespace for example which must be awaited before next dependencies are installed.</p>
     </td>
    </tr>
    <tr>
-    <td>
-name    </td>
-    <td>
-<code>name</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Name of the alveolus (recipe). It must be unique accross the whole classpath. Using maven style identifier, it is recommended to name it <code>&lt;groupId&gt;:&lt;artifactId&gt;:&lt;version&gt;</code> using maven filtering but it is not enforced.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+interpolateDescriptors</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>interpolateDescriptors</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+bool</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Enables to consider all descriptors have their <code>interpolate</code> descriptor set to <code>true</code>, you can still set it to <code>false</code> if you want to disable it for one. If not set, <code>interpolateAlveoli</code> flag from the manifest.</p>
     </td>
    </tr>
    <tr>
-    <td>
-version    </td>
-    <td>
-<code>version</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>If name does not follow <code>&lt;groupId&gt;:&lt;artifactId&gt;:&lt;version&gt;</code> naming (i.e. version can't be extracted from the name) then you can specify the version there. Note that if set, this is used in priority (explicit versus deduced).</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+name</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>name</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Name of the alveolus (recipe). It must be unique accross the whole classpath. Using maven style identifier, it is recommended to name it <code>&lt;groupId&gt;:&lt;artifactId&gt;:&lt;version&gt;</code> using maven filtering but it is not enforced.</p>
     </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_AlveolusDependency">io_yupiik_bundlebee_core_descriptor_Manifest_AlveolusDependency</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+version</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>version</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+If name does not follow <code>&lt;groupId&gt;:&lt;artifactId&gt;:&lt;version&gt;</code> naming (i.e. version can't be extracted from the name) then you can specify the version there. Note that if set, this is used in priority (explicit versus deduced).</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_AlveolusDependency">Alveolus.dependencies</a>
 </p>
- </div>
     </td>
-    <td>
-<code>dependencies</code>    </td>
-    <td>
-array of object    </td>
-    <td>
-Dependencies of this alveolus. It is a way to import transitively a set of descriptors.    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>dependencies</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Dependencies of this alveolus. It is a way to import transitively a set of descriptors.</p>
+    </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Descriptor">io_yupiik_bundlebee_core_descriptor_Manifest_Descriptor</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Descriptor">Alveolus.descriptors</a>
 </p>
- </div>
     </td>
-    <td>
-<code>descriptors</code>    </td>
-    <td>
-array of object    </td>
-    <td>
-List of descriptors to install for this alveolus. This is required even if an empty array.    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>descriptors</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+List of descriptors to install for this alveolus. This is required even if an empty array.</p>
+    </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_DescriptorRef">io_yupiik_bundlebee_core_descriptor_Manifest_DescriptorRef</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_DescriptorRef">Alveolus.excludedDescriptors</a>
 </p>
- </div>
     </td>
-    <td>
-<code>excludedDescriptors</code>    </td>
-    <td>
-array of object    </td>
-    <td>
-List of descriptors to ignore for this alveolus (generally coming from dependencies).    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>excludedDescriptors</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+List of descriptors to ignore for this alveolus (generally coming from dependencies).</p>
+    </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Patch">io_yupiik_bundlebee_core_descriptor_Manifest_Patch</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Patch">Alveolus.patches</a>
 </p>
- </div>
     </td>
-    <td>
-<code>patches</code>    </td>
-    <td>
-array of object    </td>
-    <td>
- <div class="paragraph">
- <p>Patches on descriptors. It enables to inject configuration in descriptors by patching (using JSON-Patch or plain interpolation with <code>${key}</code> values) their JSON representation. The key is the descriptor name and each time the descriptor is found it will be applied.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>patches</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Patches on descriptors. It enables to inject configuration in descriptors by patching (using JSON-Patch or plain interpolation with <code>${key}</code> values) their JSON representation. The key is the descriptor name and each time the descriptor is found it will be applied.</p>
     </td>
    </tr>
    <tr>
-    <td>
-placeholders    </td>
-    <td>
-<code>placeholders</code>    </td>
-    <td>
-object    </td>
-    <td>
-Local placeholders for this particular alveolus and its dependencies. It is primarly intended to be able to create a template alveolus and inject the placeholders inline.    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+placeholders</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>placeholders</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Local placeholders for this particular alveolus and its dependencies. It is primarly intended to be able to create a template alveolus and inject the placeholders inline.</p>
+    </td>
    </tr>
   </tbody>
  </table>
  </div>
  </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_AlveolusDependency">
-  <h4>Alveolus.dependencies</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_AlveolusDependency">Alveolus.dependencies</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -503,67 +510,85 @@ Dependencies of this alveolus. It is a way to import transitively a set of descr
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Alveolus.dependencies</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-location    </td>
-    <td>
-<code>location</code>    </td>
-    <td>
-string    </td>
-    <td>
-Where to find the alveolus. Note it will ensure the jar is present on the local maven repository.    </td>
-   </tr>
-   <tr>
-    <td>
-name    </td>
-    <td>
-<code>name</code>    </td>
-    <td>
-string    </td>
-    <td>
-Alveolus name.    </td>
-   </tr>
-   <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Conditions">io_yupiik_bundlebee_core_descriptor_Manifest_Conditions</a>
-</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+location</p>
     </td>
-    <td>
-<code>includeIf</code>    </td>
-    <td>
-object    </td>
-    <td>
- <div class="paragraph">
- <p>Conditions to include this dependency. Enables for example to have an environment variable enabling part of the stack (ex: <code>MONITORING=true</code>)</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>location</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Where to find the alveolus. Note it will ensure the jar is present on the local maven repository.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+name</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>name</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Alveolus name.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Conditions">Descriptor.includeIf</a>
+</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>includeIf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Conditions to include this dependency. Enables for example to have an environment variable enabling part of the stack (ex: <code>MONITORING=true</code>)</p>
     </td>
    </tr>
   </tbody>
  </table>
  </div>
  </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_Descriptor">
-  <h4>Alveolus.descriptors</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_Descriptor">Alveolus.descriptors</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -573,136 +598,355 @@ List of descriptors to install for this alveolus. This is required even if an em
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Alveolus.descriptors</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-await    </td>
-    <td>
-<code>await</code>    </td>
-    <td>
-bool    </td>
-    <td>
- <div class="paragraph">
- <p>If set to <code>true</code>, apply/delete commands will await the actual creation of the resource (<code>GET /x</code> returns a HTTP 200) before continuing to process next resources. It is useful for namespaces for example to ensure applications can be created in the newly created namespace. It avoids to run and rerun apply command in practise. For more advanced tests, use <code>awaitConditions</code>.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+await</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>await</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+bool</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+If set to <code>true</code>, apply/delete commands will await the actual creation of the resource (<code>GET /x</code> returns a HTTP 200) before continuing to process next resources. It is useful for namespaces for example to ensure applications can be created in the newly created namespace. It avoids to run and rerun apply command in practise. For more advanced tests, use <code>awaitConditions</code>.</p>
     </td>
    </tr>
    <tr>
-    <td>
-awaitOnDelete    </td>
-    <td>
-<code>awaitOnDelete</code>    </td>
-    <td>
-bool    </td>
-    <td>
- <div class="paragraph">
- <p>On delete we rarely want to check the resource exists before but in these rare case you can set this toggle to <code>true</code>.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+awaitOnDelete</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>awaitOnDelete</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+bool</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+On delete we rarely want to check the resource exists before but in these rare case you can set this toggle to <code>true</code>.</p>
     </td>
    </tr>
    <tr>
-    <td>
-interpolate    </td>
-    <td>
-<code>interpolate</code>    </td>
-    <td>
-bool    </td>
-    <td>
- <div class="paragraph">
- <p>If set to <code>true</code>, it will interpolate the descriptor just before applying it - i.e. after it had been patched if needed. You can use <code>--&lt;config-key&gt; &lt;value&gt;</code> to inject bindings set as <code>{{config-key:-default value}}</code>. If not set, <code>interpolateDescriptors</code> flag from the alveolus will be used.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+interpolate</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>interpolate</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+bool</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+If set to <code>true</code>, it will interpolate the descriptor just before applying it - i.e. after it had been patched if needed. You can use <code>--&lt;config-key&gt; &lt;value&gt;</code> to inject bindings set as <code>{{config-key:-default value}}</code>. If not set, <code>interpolateDescriptors</code> flag from the alveolus will be used.</p>
     </td>
    </tr>
    <tr>
-    <td>
-location    </td>
-    <td>
-<code>location</code>    </td>
-    <td>
-string    </td>
-    <td>
-Optional, if coming from another manifest, the dependency to download to get the alveolus.    </td>
-   </tr>
-   <tr>
-    <td>
-name    </td>
-    <td>
-<code>name</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Name of the descriptor to install. For kubernetes descriptors you can omit the <code>.yaml</code> extension.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+location</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>location</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Optional, if coming from another manifest, the dependency to download to get the alveolus.</p>
     </td>
    </tr>
    <tr>
-    <td>
-type    </td>
-    <td>
-<code>type</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Type of this descriptor. For now only <code>kubernetes</code> is supported. It also defines in which folder under <code>bundlebee</code> the descriptor(s) are looked for from its name.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+name</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>name</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Name of the descriptor to install. For kubernetes descriptors you can omit the <code>.yaml</code> extension.</p>
     </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_AwaitConditions">io_yupiik_bundlebee_core_descriptor_Manifest_AwaitConditions</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+type</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>type</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Type of this descriptor. For now only <code>kubernetes</code> and <code>helm</code> are supported. It also defines in which folder under <code>bundlebee</code> the descriptor(s) are looked for from its name. For <code>helm</code>, see  <a href="helm.html">Helm Support</a>
+.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_AwaitConditions">Descriptor.awaitConditions</a>
 </p>
- </div>
     </td>
-    <td>
-<code>awaitConditions</code>    </td>
-    <td>
-array of object    </td>
-    <td>
- <div class="paragraph">
- <p>Test to do on created/destroyed resources, enables to synchronize and await kubernetes actually starts some resource. For <code>apply</code> and <code>delete</code> commands, <code>descriptorAwaitTimeout</code> is still applied. Note that if you use multiple array entries for the same command it will be evaluated with an <code>AND</code>.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>awaitConditions</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Test to do on created/destroyed resources, enables to synchronize and await kubernetes actually starts some resource. For <code>apply</code> and <code>delete</code> commands, <code>descriptorAwaitTimeout</code> is still applied. Note that if you use multiple array entries for the same command it will be evaluated with an <code>AND</code>.</p>
     </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Conditions">io_yupiik_bundlebee_core_descriptor_Manifest_Conditions</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_HelmConfig">Descriptor.helm</a>
 </p>
- </div>
     </td>
-    <td>
-<code>includeIf</code>    </td>
-    <td>
-object    </td>
-    <td>
-Conditions to include this descriptor.    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>helm</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Helm chart configuration. Only used when <code>type</code> is <code>helm</code>. Points to a local Helm chart directory path. See  <a href="helm.html">Helm Support</a>
+ for details.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Conditions">Descriptor.includeIf</a>
+</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>includeIf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Conditions to include this descriptor.</p>
+    </td>
    </tr>
   </tbody>
  </table>
  </div>
  </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_Conditions">
-  <h4>Descriptor.includeIf</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_HelmConfig">Descriptor.helm</h4>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>Helm chart configuration. Only used when <code>type</code> is <code>helm</code>. Points to a local Helm chart directory path. See  <a href="helm.html">Helm Support</a>
+ for details.</p>
+ </div>
+ <table class="tableblock frame-all grid-all stretch">
+  <caption class="title">Descriptor.helm</caption>
+  <colgroup>
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Name    </th>
+    <th class="tableblock halign-left">
+JSON Name    </th>
+    <th class="tableblock halign-left">
+Type    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+chart</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>chart</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Path or URI to the Helm chart. Can be a local path, http/https URI to a tgz, or oci:// URI.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+password</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>password</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Password for remote chart authentication. Can start with maven:xxxx to use Maven server credentials.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+releaseName</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>releaseName</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Release name for the Helm context. Defaults to the alveolus name if not set.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+releaseNamespace</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>releaseNamespace</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Release namespace for the Helm context. Defaults to the current kubernetes namespace.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+resolveDependencies</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>resolveDependencies</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+bool</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Whether to resolve Chart.yaml dependencies. Defaults to true.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+username</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>username</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Username for remote chart authentication. Password can use maven:serverId syntax.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ignoredDescriptors</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>ignoredDescriptors</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+List of template relative paths to ignore (e.g. NOTES.txt).</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_Conditions">Descriptor.includeIf</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -712,60 +956,67 @@ Conditions to include this descriptor.
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Descriptor.includeIf</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-operator    </td>
-    <td>
-<code>operator</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Operator to combine the conditions. Potential values: <code>ANY</code> (At least one condition must match.),<code>ALL</code> (All conditions must match.).</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+operator</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>operator</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Operator to combine the conditions. Potential values: <code>ANY</code> (At least one condition must match.),<code>ALL</code> (All conditions must match.).</p>
     </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Condition">io_yupiik_bundlebee_core_descriptor_Manifest_Condition</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Condition">Conditions.conditions</a>
 </p>
- </div>
     </td>
-    <td>
-<code>conditions</code>    </td>
-    <td>
-array of object    </td>
-    <td>
- <div class="paragraph">
- <p>List of condition to match according <code>operator</code>.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>conditions</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+List of condition to match according <code>operator</code>.</p>
     </td>
    </tr>
   </tbody>
  </table>
  </div>
  </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_Condition">
-  <h4>Conditions.conditions</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_Condition">Conditions.conditions</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>List of condition to match according <code>operator</code>.</p>
@@ -773,76 +1024,102 @@ array of object    </td>
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Conditions.conditions</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-key    </td>
-    <td>
-<code>key</code>    </td>
-    <td>
-string    </td>
-    <td>
-Expected key. If empty/null condition is ignored. If read value is null it defaults to an empty string.    </td>
-   </tr>
-   <tr>
-    <td>
-negate    </td>
-    <td>
-<code>negate</code>    </td>
-    <td>
-bool    </td>
-    <td>
-Should the condition be reversed (ie &quot;not in this case&quot;).    </td>
-   </tr>
-   <tr>
-    <td>
-type    </td>
-    <td>
-<code>type</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Type of condition. Potential values: <code>ENV</code> (Key is read is process environment variables.),<code>SYSTEM_PROPERTY</code> (Key is read is process system properties.).</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+key</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>key</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Expected key. If empty/null condition is ignored. If read value is null it defaults to an empty string.</p>
     </td>
    </tr>
    <tr>
-    <td>
-value    </td>
-    <td>
-<code>value</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Expected value. If empty/null, <code>true</code> is assumed. Note that empty is allowed.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+negate</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>negate</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+bool</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Should the condition be reversed (ie &quot;not in this case&quot;).</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+type</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>type</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Type of condition. Potential values: <code>ENV</code> (Key is read is process environment variables.),<code>SYSTEM_PROPERTY</code> (Key is read is process system properties.).</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+value</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>value</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Expected value. If empty/null, <code>true</code> is assumed. Note that empty is allowed.</p>
     </td>
    </tr>
   </tbody>
  </table>
  </div>
  </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_AwaitConditions">
-  <h4>Descriptor.awaitConditions</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_AwaitConditions">Descriptor.awaitConditions</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>Test to do on created/destroyed resources, enables to synchronize and await kubernetes actually starts some resource. For <code>apply</code> and <code>delete</code> commands, <code>descriptorAwaitTimeout</code> is still applied. Note that if you use multiple array entries for the same command it will be evaluated with an <code>AND</code>.</p>
@@ -850,73 +1127,85 @@ string    </td>
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Descriptor.awaitConditions</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-command    </td>
-    <td>
-<code>command</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Command to apply these conditions to, if not set it will be applied on <code>apply</code> command only. Note that for now only <code>apply</code> and <code>delete</code> commands are supported, others will be ignored.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+command</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>command</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Command to apply these conditions to, if not set it will be applied on <code>apply</code> command only. Note that for now only <code>apply</code> and <code>delete</code> commands are supported, others will be ignored.</p>
     </td>
    </tr>
    <tr>
-    <td>
-operator    </td>
-    <td>
-<code>operator</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Operator to combine the conditions. Potential values: <code>ANY</code> (At least one condition must match.),<code>ALL</code> (All conditions must match.).</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+operator</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>operator</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Operator to combine the conditions. Potential values: <code>ANY</code> (At least one condition must match.),<code>ALL</code> (All conditions must match.).</p>
     </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_AwaitCondition">io_yupiik_bundlebee_core_descriptor_Manifest_AwaitCondition</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_AwaitCondition">AwaitConditions.conditions</a>
 </p>
- </div>
     </td>
-    <td>
-<code>conditions</code>    </td>
-    <td>
-array of object    </td>
-    <td>
- <div class="paragraph">
- <p>List of condition to match according <code>operator</code>.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>conditions</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+List of condition to match according <code>operator</code>.</p>
     </td>
    </tr>
   </tbody>
  </table>
  </div>
  </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_AwaitCondition">
-  <h4>AwaitConditions.conditions</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_AwaitCondition">AwaitConditions.conditions</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>List of condition to match according <code>operator</code>.</p>
@@ -924,105 +1213,138 @@ array of object    </td>
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">AwaitConditions.conditions</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-conditionType    </td>
-    <td>
-<code>conditionType</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>When condition type is <code>STATUS_CONDITION</code> it is the expected type of the condition. This is ignored when condition type is <code>JSON_POINTER</code>.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+conditionType</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>conditionType</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+When condition type is <code>STATUS_CONDITION</code> it is the expected type of the condition. This is ignored when condition type is <code>JSON_POINTER</code>.</p>
     </td>
    </tr>
    <tr>
-    <td>
-failMessage    </td>
-    <td>
-<code>failMessage</code>    </td>
-    <td>
-string    </td>
-    <td>
-If set and not blank, such a condition will trigger an exception making the deployment stop there and process fail. In other cases this is a success condition which just stops the awaiting.    </td>
-   </tr>
-   <tr>
-    <td>
-operatorType    </td>
-    <td>
-<code>operatorType</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>The operation to evaluate if this condition is true or not. (for <code>type=JSON_POINTER</code>). Potential values: <code>EXISTS</code> (JSON Pointer exists model.),<code>MISSING</code> (JSON Pointer does not exist in the resource model.),<code>EQUALS</code> (JSON Pointer value is equal to (stringified comparison) value.),<code>NOT_EQUALS</code> (JSON Pointer is different from the provided value.),<code>EQUALS_IGNORE_CASE</code> (JSON Pointer value is equal (ignoring case) to (stringified comparison) value.),<code>NOT_EQUALS_IGNORE_CASE</code> (JSON Pointer is different (ignoring case) from the provided value.),<code>CONTAINS</code> (JSON Pointer contains the configured value.).</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+failMessage</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>failMessage</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+If set and not blank, such a condition will trigger an exception making the deployment stop there and process fail. In other cases this is a success condition which just stops the awaiting.</p>
     </td>
    </tr>
    <tr>
-    <td>
-pointer    </td>
-    <td>
-<code>pointer</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>JSON Pointer to read from the resource. It can for example be on <code>/status/phase</code> to await a namespace creation. (for <code>type=JSON_POINTER</code>).</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+operatorType</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>operatorType</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+The operation to evaluate if this condition is true or not. (for <code>type=JSON_POINTER</code>). Potential values: <code>EXISTS</code> (JSON Pointer exists model.),<code>MISSING</code> (JSON Pointer does not exist in the resource model.),<code>EQUALS</code> (JSON Pointer value is equal to (stringified comparison) value.),<code>NOT_EQUALS</code> (JSON Pointer is different from the provided value.),<code>EQUALS_IGNORE_CASE</code> (JSON Pointer value is equal (ignoring case) to (stringified comparison) value.),<code>NOT_EQUALS_IGNORE_CASE</code> (JSON Pointer is different (ignoring case) from the provided value.),<code>CONTAINS</code> (JSON Pointer contains the configured value.).</p>
     </td>
    </tr>
    <tr>
-    <td>
-type    </td>
-    <td>
-<code>type</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Type of condition. Potential values: <code>JSON_POINTER</code> (JSON Pointer evaluation (fully custom).),<code>STATUS_CONDITION</code> (Evaluate items in <code>/status/conditions</code>.).</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+pointer</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>pointer</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+JSON Pointer to read from the resource. It can for example be on <code>/status/phase</code> to await a namespace creation. (for <code>type=JSON_POINTER</code>).</p>
     </td>
    </tr>
    <tr>
-    <td>
-value    </td>
-    <td>
-<code>value</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>When condition type is <code>JSON_POINTER</code> and <code>operatorType</code> needs a value (<code>EQUALS</code> for example), the related value. It can be <code>Active</code> if you test namespace <code>/status/phase</code> for example. When condition type is <code>STATUS_CONDITION</code> it is the expected status.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+type</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>type</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Type of condition. Potential values: <code>JSON_POINTER</code> (JSON Pointer evaluation (fully custom).),<code>STATUS_CONDITION</code> (Evaluate items in <code>/status/conditions</code>.).</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+value</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>value</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+When condition type is <code>JSON_POINTER</code> and <code>operatorType</code> needs a value (<code>EQUALS</code> for example), the related value. It can be <code>Active</code> if you test namespace <code>/status/phase</code> for example. When condition type is <code>STATUS_CONDITION</code> it is the expected status.</p>
     </td>
    </tr>
   </tbody>
  </table>
  </div>
  </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_DescriptorRef">
-  <h4>Alveolus.excludedDescriptors</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_DescriptorRef">Alveolus.excludedDescriptors</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -1032,50 +1354,66 @@ List of descriptors to ignore for this alveolus (generally coming from dependenc
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Alveolus.excludedDescriptors</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-location    </td>
-    <td>
-<code>location</code>    </td>
-    <td>
-string    </td>
-    <td>
-The container of the descriptor (maven coordinates generally).    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+location</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>location</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+The container of the descriptor (maven coordinates generally).</p>
+    </td>
    </tr>
    <tr>
-    <td>
-name    </td>
-    <td>
-<code>name</code>    </td>
-    <td>
-string    </td>
-    <td>
-Name of the descriptor (as declared, ie potentially without the extension).    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+name</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>name</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Name of the descriptor (as declared, ie potentially without the extension).</p>
+    </td>
    </tr>
   </tbody>
  </table>
  </div>
  </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_Patch">
-  <h4>Alveolus.patches</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_Patch">Alveolus.patches</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>Patches on descriptors. It enables to inject configuration in descriptors by patching (using JSON-Patch or plain interpolation with <code>${key}</code> values) their JSON representation. The key is the descriptor name and each time the descriptor is found it will be applied.</p>
@@ -1083,83 +1421,103 @@ Name of the descriptor (as declared, ie potentially without the extension).    <
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Alveolus.patches</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-descriptorName    </td>
-    <td>
-<code>descriptorName</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>The descriptor to patch. It can be any descriptor, including transitive ones. It can be <code>*</code> to patch all descriptors (<code>/metadata/label/app</code> for example) or <code>regex:&lt;java pattern&gt;</code> to match descriptor names with a regex.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+descriptorName</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>descriptorName</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+The descriptor to patch. It can be any descriptor, including transitive ones. It can be <code>*</code> to patch all descriptors (<code>/metadata/label/app</code> for example) or <code>regex:&lt;java pattern&gt;</code> to match descriptor names with a regex.</p>
     </td>
    </tr>
    <tr>
-    <td>
-interpolate    </td>
-    <td>
-<code>interpolate</code>    </td>
-    <td>
-bool    </td>
-    <td>
- <div class="paragraph">
- <p>If set to <code>true</code>, it will interpolate the patch from the execution configuration which means you can use <code>--&lt;config-key&gt; &lt;value&gt;</code> to inject bindings too. An interesting interpolation is the ability to extract the ip/host of the host machine (<code>minikube ip</code> equivalent) using the kubeconfig file. Syntax is the following one: <code>{{kubeconfig.cluster.minikube.ip}}</code> or more generally <code>{{kubeconfig.cluster.&lt;cluster name&gt;.ip}}</code>. You can also await for some secret with this syntax <code>{{kubernetes.&lt;namespace&gt;.serviceaccount.&lt;account name&gt;.secrets.&lt;secret name prefix&gt;.data.&lt;entry name&gt;[.&lt;timeout in seconds, default to 2mn&gt;]}}</code>. This is particular useful to access freshly created service account tokens for example.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+interpolate</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>interpolate</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+bool</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+If set to <code>true</code>, it will interpolate the patch from the execution configuration which means you can use <code>--&lt;config-key&gt; &lt;value&gt;</code> to inject bindings too. An interesting interpolation is the ability to extract the ip/host of the host machine (<code>minikube ip</code> equivalent) using the kubeconfig file. Syntax is the following one: <code>{{kubeconfig.cluster.minikube.ip}}</code> or more generally <code>{{kubeconfig.cluster.&lt;cluster name&gt;.ip}}</code>. You can also await for some secret with this syntax <code>{{kubernetes.&lt;namespace&gt;.serviceaccount.&lt;account name&gt;.secrets.&lt;secret name prefix&gt;.data.&lt;entry name&gt;[.&lt;timeout in seconds, default to 2mn&gt;]}}</code>. This is particular useful to access freshly created service account tokens for example.</p>
     </td>
    </tr>
    <tr>
-    <td>
-patch    </td>
-    <td>
-<code>patch</code>    </td>
-    <td>
-array of object    </td>
-    <td>
-JSON-Patch to apply on the JSON representation of the descriptor. It enables to inject configuration in descriptors for example, or changing some name/application.    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+patch</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>patch</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+JSON-Patch to apply on the JSON representation of the descriptor. It enables to inject configuration in descriptors for example, or changing some name/application.</p>
+    </td>
    </tr>
    <tr>
-    <td>
- <div class="paragraph">
- <p> <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Conditions">io_yupiik_bundlebee_core_descriptor_Manifest_Conditions</a>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+ <a href="#io_yupiik_bundlebee_core_descriptor_Manifest_Conditions">Descriptor.includeIf</a>
 </p>
- </div>
     </td>
-    <td>
-<code>includeIf</code>    </td>
-    <td>
-object    </td>
-    <td>
- <div class="paragraph">
- <p>Conditions to include this patch. Enables for example to have an environment variable enabling part of the stack (ex: <code>MONITORING=true</code>)</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>includeIf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+object</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Conditions to include this patch. Enables for example to have an environment variable enabling part of the stack (ex: <code>MONITORING=true</code>)</p>
     </td>
    </tr>
   </tbody>
  </table>
  </div>
  </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_IgnoredLintingRule">
-  <h4>Manifest.ignoredLintingRules</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_IgnoredLintingRule">Manifest.ignoredLintingRules</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>Ignored linting rule names when using <code>lint</code> command.</p>
@@ -1167,84 +1525,97 @@ object    </td>
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Manifest.ignoredLintingRules</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-name    </td>
-    <td>
-<code>name</code>    </td>
-    <td>
-string    </td>
-    <td>
-Name of the rule to ignore.    </td>
-   </tr>
-  </tbody>
- </table>
- </div>
- </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_ManifestReference">
-  <h4>Manifest.references</h4>
- <div class="sectionbody">
- <div class="paragraph">
- <p>List of files referenced as other manifests. They are merged with this (main) manifest by <b>appending</b> <i>requirements</i> and <i>alveoli</i>. It is relative to this manifest location. Important: it is only about the same module references, external references are dependencies in an alveoli. It enables to split a huge <code>manifest.json</code> for an easier maintenance.</p>
- </div>
- <table class="tableblock frame-all grid-all stretch">
-  <caption class="title">Manifest.references</caption>
-  <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
-  </colgroup>
-  <thead>
-   <tr>
-    <th>
-Name    </th>
-    <th>
-JSON Name    </th>
-    <th>
-Type    </th>
-    <th>
-Description    </th>
-   </tr>
-  </thead>
-  <tbody>
-   <tr>
-    <td>
-path    </td>
-    <td>
-<code>path</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Relative or absolute - starting by a <code>/</code> - location (referenced to the base directory of <code>manifest.json</code>). For example <code>my-manifest.json</code> will resolve to <code>/path/to/bundlebee/my-manifest.json</code> in a folder and <code>/bundlebee/my-manifest.json</code> in a jar. Important: for resources (jar/classpath), the classloader is used so ensure your name is unique accross your classpath (we recommend you to prefix it with the module name, ex :<code>/bundlebee/my-module.sub-manifest.json</code> or use a dedicated subfolder (<code>/bundlebee/my-module/sub.json</code>).</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+name</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>name</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Name of the rule to ignore.</p>
     </td>
    </tr>
   </tbody>
  </table>
  </div>
  </div>
- <div class="sect3" id="io_yupiik_bundlebee_core_descriptor_Manifest_Requirement">
-  <h4>Manifest.requirements</h4>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_ManifestReference">Manifest.references</h4>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>List of files referenced as other manifests. They are merged with this (main) manifest by <strong>appending</strong> <em>requirements</em> and <em>alveoli</em>. It is relative to this manifest location. Important: it is only about the same module references, external references are dependencies in an alveoli. It enables to split a huge <code>manifest.json</code> for an easier maintenance.</p>
+ </div>
+ <table class="tableblock frame-all grid-all stretch">
+  <caption class="title">Manifest.references</caption>
+  <colgroup>
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Name    </th>
+    <th class="tableblock halign-left">
+JSON Name    </th>
+    <th class="tableblock halign-left">
+Type    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+path</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>path</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Relative or absolute - starting by a <code>/</code> - location (referenced to the base directory of <code>manifest.json</code>). For example <code>my-manifest.json</code> will resolve to <code>/path/to/bundlebee/my-manifest.json</code> in a folder and <code>/bundlebee/my-manifest.json</code> in a jar. Important: for resources (jar/classpath), the classloader is used so ensure your name is unique accross your classpath (we recommend you to prefix it with the module name, ex :<code>/bundlebee/my-module.sub-manifest.json</code> or use a dedicated subfolder (<code>/bundlebee/my-module/sub.json</code>).</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect3">
+  <h4 id="io_yupiik_bundlebee_core_descriptor_Manifest_Requirement">Manifest.requirements</h4>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -1254,61 +1625,76 @@ Pre manifest execution checks (bundlebee version typically). Avoids to install u
  <table class="tableblock frame-all grid-all stretch">
   <caption class="title">Manifest.requirements</caption>
   <colgroup>
-   <col width="20%">
-   <col width="20%">
-   <col width="10%">
-   <col width="50%">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 10%;">
+   <col style="width: 50%;">
   </colgroup>
   <thead>
    <tr>
-    <th>
+    <th class="tableblock halign-left">
 Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 JSON Name    </th>
-    <th>
+    <th class="tableblock halign-left">
 Type    </th>
-    <th>
+    <th class="tableblock halign-left">
 Description    </th>
    </tr>
   </thead>
   <tbody>
    <tr>
-    <td>
-maxBundlebeeVersion    </td>
-    <td>
-<code>maxBundlebeeVersion</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Minimum bundlebee version, use <code>*</code>to replace any digit in a segment. Note that snapshot is ignored in the comparison for convenience. It is an inclusive comparison.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+maxBundlebeeVersion</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>maxBundlebeeVersion</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Minimum bundlebee version, use <code>*</code>to replace any digit in a segment. Note that snapshot is ignored in the comparison for convenience. It is an inclusive comparison.</p>
     </td>
    </tr>
    <tr>
-    <td>
-minBundlebeeVersion    </td>
-    <td>
-<code>minBundlebeeVersion</code>    </td>
-    <td>
-string    </td>
-    <td>
- <div class="paragraph">
- <p>Minimum bundlebee version, use <code>*</code> to replace any digit in a segment. Note that snapshot is ignored in the comparison for convenience. It is an inclusive comparison.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+minBundlebeeVersion</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>minBundlebeeVersion</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Minimum bundlebee version, use <code>*</code> to replace any digit in a segment. Note that snapshot is ignored in the comparison for convenience. It is an inclusive comparison.</p>
     </td>
    </tr>
    <tr>
-    <td>
-forbiddenVersions    </td>
-    <td>
-<code>forbiddenVersions</code>    </td>
-    <td>
-array of string    </td>
-    <td>
- <div class="paragraph">
- <p>List of forbidden version (due to a bug or equivalent). Here too snapshot suffix is ignored. <code>*</code> is usable there too to replace any digit in a segment (ex: <code>1.*.*</code>). Note that <code>1.*</code> would <b>NOT</b> match <code>1.*.*</code>, version are always 3 segments.</p>
- </div>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+forbiddenVersions</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>forbiddenVersions</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+array of string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+List of forbidden version (due to a bug or equivalent). Here too snapshot suffix is ignored. <code>*</code> is usable there too to replace any digit in a segment (ex: <code>1.*.*</code>). Note that <code>1.*</code> would <strong>NOT</strong> match <code>1.*.*</code>, version are always 3 segments.</p>
     </td>
    </tr>
   </tbody>
@@ -1333,8 +1719,8 @@ array of string    </td>
       </tbody>
   </table>
  </div>
- <div class="sect2" id="_jsonschema">
-  <h3>JSON-Schema</h3>
+ <div class="sect2">
+  <h3 id="_json_schema">JSON-Schema</h3>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -1348,12 +1734,23 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
   &quot;type&quot;:&quot;object&quot;,
   &quot;title&quot;:&quot;Manifest Descriptor&quot;,
   &quot;description&quot;:&quot;BundleBee manifest descriptor.&quot;,
+  &quot;required&quot;:[
+    &quot;ignoredLintingRules&quot;,
+    &quot;interpolateAlveoli&quot;,
+    &quot;references&quot;,
+    &quot;requirements&quot;,
+    &quot;alveoli&quot;
+  ],
   &quot;definitions&quot;:{
     &quot;io_yupiik_bundlebee_core_descriptor_Manifest_Conditions&quot;:{
       &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_Conditions&quot;,
       &quot;type&quot;:&quot;object&quot;,
       &quot;title&quot;:&quot;Descriptor.includeIf&quot;,
       &quot;description&quot;:&quot;Conditions to include this descriptor.&quot;,
+      &quot;required&quot;:[
+        &quot;operator&quot;,
+        &quot;conditions&quot;
+      ],
       &quot;properties&quot;:{
         &quot;conditions&quot;:{
           &quot;type&quot;:&quot;array&quot;,
@@ -1362,6 +1759,12 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
           &quot;items&quot;:{
             &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_Condition&quot;,
             &quot;type&quot;:&quot;object&quot;,
+            &quot;required&quot;:[
+              &quot;type&quot;,
+              &quot;negate&quot;,
+              &quot;key&quot;,
+              &quot;value&quot;
+            ],
             &quot;properties&quot;:{
               &quot;key&quot;:{
                 &quot;type&quot;:&quot;string&quot;,
@@ -1414,6 +1817,17 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
       &quot;items&quot;:{
         &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_Alveolus&quot;,
         &quot;type&quot;:&quot;object&quot;,
+        &quot;required&quot;:[
+          &quot;interpolateDescriptors&quot;,
+          &quot;name&quot;,
+          &quot;version&quot;,
+          &quot;descriptors&quot;,
+          &quot;dependencies&quot;,
+          &quot;chainDependencies&quot;,
+          &quot;excludedDescriptors&quot;,
+          &quot;patches&quot;,
+          &quot;placeholders&quot;
+        ],
         &quot;properties&quot;:{
           &quot;chainDependencies&quot;:{
             &quot;type&quot;:&quot;boolean&quot;,
@@ -1427,6 +1841,11 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
             &quot;items&quot;:{
               &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_AlveolusDependency&quot;,
               &quot;type&quot;:&quot;object&quot;,
+              &quot;required&quot;:[
+                &quot;name&quot;,
+                &quot;location&quot;,
+                &quot;includeIf&quot;
+              ],
               &quot;properties&quot;:{
                 &quot;includeIf&quot;:{
                   &quot;$ref&quot;:&quot;#/definitions/io_yupiik_bundlebee_core_descriptor_Manifest_Conditions&quot;,
@@ -1454,6 +1873,17 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
             &quot;items&quot;:{
               &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_Descriptor&quot;,
               &quot;type&quot;:&quot;object&quot;,
+              &quot;required&quot;:[
+                &quot;type&quot;,
+                &quot;name&quot;,
+                &quot;location&quot;,
+                &quot;helm&quot;,
+                &quot;await&quot;,
+                &quot;awaitOnDelete&quot;,
+                &quot;awaitConditions&quot;,
+                &quot;interpolate&quot;,
+                &quot;includeIf&quot;
+              ],
               &quot;properties&quot;:{
                 &quot;await&quot;:{
                   &quot;type&quot;:&quot;boolean&quot;,
@@ -1467,6 +1897,11 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
                   &quot;items&quot;:{
                     &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_AwaitConditions&quot;,
                     &quot;type&quot;:&quot;object&quot;,
+                    &quot;required&quot;:[
+                      &quot;operator&quot;,
+                      &quot;conditions&quot;,
+                      &quot;command&quot;
+                    ],
                     &quot;properties&quot;:{
                       &quot;command&quot;:{
                         &quot;type&quot;:&quot;string&quot;,
@@ -1480,6 +1915,14 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
                         &quot;items&quot;:{
                           &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_AwaitCondition&quot;,
                           &quot;type&quot;:&quot;object&quot;,
+                          &quot;required&quot;:[
+                            &quot;type&quot;,
+                            &quot;pointer&quot;,
+                            &quot;operatorType&quot;,
+                            &quot;conditionType&quot;,
+                            &quot;value&quot;,
+                            &quot;failMessage&quot;
+                          ],
                           &quot;properties&quot;:{
                             &quot;conditionType&quot;:{
                               &quot;type&quot;:&quot;string&quot;,
@@ -1524,9 +1967,12 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
                               &quot;nullable&quot;:true
                             },
                             &quot;value&quot;:{
-                              &quot;type&quot;:&quot;string&quot;,
+                              &quot;type&quot;:&quot;object&quot;,
                               &quot;title&quot;:&quot;AwaitCondition.value&quot;,
-                              &quot;description&quot;:&quot;When condition type is `JSON_POINTER` and `operatorType` needs a value (`EQUALS` for example), the related value. It can be `Active` if you test namespace `/status/phase` for example. When condition type is `STATUS_CONDITION` it is the expected status.&quot;
+                              &quot;description&quot;:&quot;When condition type is `JSON_POINTER` and `operatorType` needs a value (`EQUALS` for example), the related value. It can be `Active` if you test namespace `/status/phase` for example. When condition type is `STATUS_CONDITION` it is the expected status.&quot;,
+                              &quot;properties&quot;:{
+
+                              }
                             }
                           }
                         }
@@ -1550,11 +1996,71 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
                   &quot;title&quot;:&quot;Descriptor.awaitOnDelete&quot;,
                   &quot;description&quot;:&quot;On delete we rarely want to check the resource exists before but in these rare case you can set this toggle to `true`.&quot;
                 },
+                &quot;helm&quot;:{
+                  &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_HelmConfig&quot;,
+                  &quot;type&quot;:&quot;object&quot;,
+                  &quot;title&quot;:&quot;Descriptor.helm&quot;,
+                  &quot;description&quot;:&quot;Helm chart configuration. Only used when `type` is `helm`. Points to a local Helm chart directory path. See xref:helm.adoc[Helm Support] for details.&quot;,
+                  &quot;required&quot;:[
+                    &quot;chart&quot;,
+                    &quot;releaseName&quot;,
+                    &quot;releaseNamespace&quot;,
+                    &quot;username&quot;,
+                    &quot;password&quot;,
+                    &quot;resolveDependencies&quot;,
+                    &quot;ignoredDescriptors&quot;
+                  ],
+                  &quot;properties&quot;:{
+                    &quot;chart&quot;:{
+                      &quot;type&quot;:&quot;string&quot;,
+                      &quot;title&quot;:&quot;HelmConfig.chart&quot;,
+                      &quot;description&quot;:&quot;Path or URI to the Helm chart. Can be a local path, http/https URI to a tgz, or oci:// URI.&quot;
+                    },
+                    &quot;ignoredDescriptors&quot;:{
+                      &quot;type&quot;:&quot;array&quot;,
+                      &quot;title&quot;:&quot;HelmConfig.ignoredDescriptors&quot;,
+                      &quot;description&quot;:&quot;List of template relative paths to ignore (e.g. NOTES.txt).&quot;,
+                      &quot;items&quot;:{
+                        &quot;type&quot;:&quot;string&quot;
+                      }
+                    },
+                    &quot;password&quot;:{
+                      &quot;type&quot;:&quot;string&quot;,
+                      &quot;title&quot;:&quot;HelmConfig.password&quot;,
+                      &quot;description&quot;:&quot;Password for remote chart authentication. Can start with maven:xxxx to use Maven server credentials.&quot;
+                    },
+                    &quot;releaseName&quot;:{
+                      &quot;type&quot;:&quot;string&quot;,
+                      &quot;title&quot;:&quot;HelmConfig.releaseName&quot;,
+                      &quot;description&quot;:&quot;Release name for the Helm context. Defaults to the alveolus name if not set.&quot;
+                    },
+                    &quot;releaseNamespace&quot;:{
+                      &quot;type&quot;:&quot;string&quot;,
+                      &quot;title&quot;:&quot;HelmConfig.releaseNamespace&quot;,
+                      &quot;description&quot;:&quot;Release namespace for the Helm context. Defaults to the current kubernetes namespace.&quot;
+                    },
+                    &quot;resolveDependencies&quot;:{
+                      &quot;type&quot;:&quot;boolean&quot;,
+                      &quot;title&quot;:&quot;HelmConfig.resolveDependencies&quot;,
+                      &quot;description&quot;:&quot;Whether to resolve Chart.yaml dependencies. Defaults to true.&quot;,
+                      &quot;nullable&quot;:true
+                    },
+                    &quot;username&quot;:{
+                      &quot;type&quot;:&quot;string&quot;,
+                      &quot;title&quot;:&quot;HelmConfig.username&quot;,
+                      &quot;description&quot;:&quot;Username for remote chart authentication. Password can use maven:serverId syntax.&quot;
+                    }
+                  }
+                },
                 &quot;includeIf&quot;:{
                   &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_Conditions&quot;,
                   &quot;type&quot;:&quot;object&quot;,
                   &quot;title&quot;:&quot;Descriptor.includeIf&quot;,
                   &quot;description&quot;:&quot;Conditions to include this descriptor.&quot;,
+                  &quot;required&quot;:[
+                    &quot;operator&quot;,
+                    &quot;conditions&quot;
+                  ],
                   &quot;properties&quot;:{
                     &quot;conditions&quot;:{
                       &quot;type&quot;:&quot;array&quot;,
@@ -1563,6 +2069,12 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
                       &quot;items&quot;:{
                         &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_Condition&quot;,
                         &quot;type&quot;:&quot;object&quot;,
+                        &quot;required&quot;:[
+                          &quot;type&quot;,
+                          &quot;negate&quot;,
+                          &quot;key&quot;,
+                          &quot;value&quot;
+                        ],
                         &quot;properties&quot;:{
                           &quot;key&quot;:{
                             &quot;type&quot;:&quot;string&quot;,
@@ -1625,7 +2137,7 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
                 &quot;type&quot;:{
                   &quot;type&quot;:&quot;string&quot;,
                   &quot;title&quot;:&quot;Descriptor.type&quot;,
-                  &quot;description&quot;:&quot;Type of this descriptor. For now only `kubernetes` is supported. It also defines in which folder under `bundlebee` the descriptor(s) are looked for from its name.&quot;
+                  &quot;description&quot;:&quot;Type of this descriptor. For now only `kubernetes` and `helm` are supported. It also defines in which folder under `bundlebee` the descriptor(s) are looked for from its name. For `helm`, see xref:helm.adoc[Helm Support].&quot;
                 }
               }
             }
@@ -1637,6 +2149,10 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
             &quot;items&quot;:{
               &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_DescriptorRef&quot;,
               &quot;type&quot;:&quot;object&quot;,
+              &quot;required&quot;:[
+                &quot;name&quot;,
+                &quot;location&quot;
+              ],
               &quot;properties&quot;:{
                 &quot;location&quot;:{
                   &quot;type&quot;:&quot;string&quot;,
@@ -1669,6 +2185,12 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
             &quot;items&quot;:{
               &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_Patch&quot;,
               &quot;type&quot;:&quot;object&quot;,
+              &quot;required&quot;:[
+                &quot;includeIf&quot;,
+                &quot;descriptorName&quot;,
+                &quot;interpolate&quot;,
+                &quot;patch&quot;
+              ],
               &quot;properties&quot;:{
                 &quot;descriptorName&quot;:{
                   &quot;type&quot;:&quot;string&quot;,
@@ -1723,6 +2245,9 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
       &quot;items&quot;:{
         &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_IgnoredLintingRule&quot;,
         &quot;type&quot;:&quot;object&quot;,
+        &quot;required&quot;:[
+          &quot;name&quot;
+        ],
         &quot;properties&quot;:{
           &quot;name&quot;:{
             &quot;type&quot;:&quot;string&quot;,
@@ -1745,6 +2270,9 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
       &quot;items&quot;:{
         &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_ManifestReference&quot;,
         &quot;type&quot;:&quot;object&quot;,
+        &quot;required&quot;:[
+          &quot;path&quot;
+        ],
         &quot;properties&quot;:{
           &quot;path&quot;:{
             &quot;type&quot;:&quot;string&quot;,
@@ -1761,6 +2289,11 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
       &quot;items&quot;:{
         &quot;$id&quot;:&quot;io_yupiik_bundlebee_core_descriptor_Manifest_Requirement&quot;,
         &quot;type&quot;:&quot;object&quot;,
+        &quot;required&quot;:[
+          &quot;minBundlebeeVersion&quot;,
+          &quot;maxBundlebeeVersion&quot;,
+          &quot;forbiddenVersions&quot;
+        ],
         &quot;properties&quot;:{
           &quot;forbiddenVersions&quot;:{
             &quot;type&quot;:&quot;array&quot;,
@@ -1784,7 +2317,8 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
       }
     }
   }
-}</code></pre>
+}
+</code></pre>
  </div>
  </div>
  <div class="admonitionblock tip">
@@ -1813,7 +2347,7 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
        </td>
       <td class="content">
  <div class="paragraph">
- <p>for kubernetes descriptors you can also use the descriptors listed at  <a href="generated/kubernetes/jsonschema">Kubernetes JSON-Schema</a>
+ <p>for kubernetes descriptors you can also use the descriptors listed at  <a href="#generated/kubernetes/jsonschema">Kubernetes JSON-Schema</a>
 .</p>
  </div>
     </td>
@@ -1825,8 +2359,8 @@ If you use JSON-Schema facilities in your preferred editor, here is the raw JSON
  </div>
  </div>
  </div>
- <div class="sect1" id="_deployment_and_dependency_management">
-  <h2>Deployment and Dependency Management</h2>
+ <div class="sect1">
+  <h2 id="_deployment_and_dependency_management">Deployment and Dependency Management</h2>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -1838,6 +2372,7 @@ A manifest can reference descriptors in other alveoli, it just requires to refer
 There are mainly two ways to deploy an alveolus:
  </p>
  </div>
+ <div class="olist">
  <ol>
   <li>
  <p>
@@ -1852,8 +2387,9 @@ Classpath mode: you put all your zip/jar in the classpath. This mode requires th
  </ol>
  </div>
  </div>
- <div class="sect1" id="_customize_descriptors">
-  <h2>Customize descriptors</h2>
+ </div>
+ <div class="sect1">
+  <h2 id="_customize_descriptors">Customize descriptors</h2>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -1869,6 +2405,7 @@ Here are some examples.
  </p>
  </div>
  <div class="listingblock">
+  <div class="title">Patch using CLI option</div>
  <div class="content">
  <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
   &quot;alveoli&quot;: [
@@ -1895,7 +2432,8 @@ Here are some examples.
       ]
     }
   ]
-}</code></pre>
+}
+</code></pre>
  </div>
  </div>
  <div class="colist arabic">
@@ -1912,7 +2450,7 @@ We reference the descriptor to patch
    </li>
    <li>
  <span>
-We enable interpolation from Microprofile Config (which include CLI args)
+We enable interpolation from Fusion-backed BundleBee configuration (which include CLI args)
  </span>
    </li>
    <li>
@@ -1939,7 +2477,7 @@ We use an interpolation in the configuration in the JSON-Patch
        </td>
       <td class="content">
  <div class="paragraph">
- <p>this mecanism is very useful for <code>ConfigMap</code> descriptors but also <code>PersistenceVolume</code> since you can now patch <code>/spec/hostPath</code>easily too.</p>
+ <p>this mecanism is very useful for <code>ConfigMap</code> descriptors but also <code>PersistenceVolume</code> since you can now patch <code>/spec/hostPath </code>easily too.</p>
  </div>
     </td>
    </tr>
@@ -1948,8 +2486,8 @@ We use an interpolation in the configuration in the JSON-Patch
  </div>
  </div>
  </div>
- <div class="sect1" id="_deploy_a_dependency_or_descriptor_conditionally">
-  <h2>Deploy a dependency (or descriptor) conditionally</h2>
+ <div class="sect1">
+  <h2 id="_deploy_a_dependency_or_descriptor_conditionally">Deploy a dependency (or descriptor) conditionally</h2>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -1957,6 +2495,7 @@ In some case it can be neat to be able to not deploy part of the stack. It is ty
  </p>
  </div>
  <div class="listingblock">
+  <div class="title">Deploy monitoring alveolus only if MONITORING option is set</div>
  <div class="content">
  <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
   &quot;alveoli&quot;: [
@@ -1976,7 +2515,8 @@ In some case it can be neat to be able to not deploy part of the stack. It is ty
       ]
     }
   ]
-}</code></pre>
+}
+</code></pre>
  </div>
  </div>
  <div class="admonitionblock tip">
@@ -1997,13 +2537,14 @@ In some case it can be neat to be able to not deploy part of the stack. It is ty
  </div>
  </div>
  </div>
- <div class="sect1" id="_filter_manifest_at_command_time">
-  <h2>Filter manifest at command time</h2>
+ <div class="sect1">
+  <h2 id="_filter_manifest_at_command_time">Filter manifest at command time</h2>
  <div class="sectionbody">
  <div class="paragraph">
  <p>In some case it can be needed to evaluate some values of the manifest when executing the command. Even if not recommended it can be done using <code>{{xxx}}</code> placeholders - read from environment variables and system properties.</p>
  </div>
  <div class="listingblock">
+  <div class="title">Filter manifest.json at command time</div>
  <div class="content">
  <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
   &quot;alveoli&quot;: [
@@ -2017,7 +2558,8 @@ In some case it can be neat to be able to not deploy part of the stack. It is ty
       ]
     }
   ]
-}</code></pre>
+}
+</code></pre>
  </div>
  </div>
  <div class="paragraph">
@@ -2028,11 +2570,12 @@ In some case it can be neat to be able to not deploy part of the stack. It is ty
  <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">bundlebee \
     [your command and options] \
     --project.version 1.2.1 \
-    --bundlebee.version 1.0.1</code></pre>
+    --bundlebee.version 1.0.1
+</code></pre>
  </div>
  </div>
- <div class="sect2" id="_more_placeholders">
-  <h3>More placeholders</h3>
+ <div class="sect2">
+  <h3 id="_more_placeholders">More placeholders</h3>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -2138,7 +2681,7 @@ Placeholders can use some keywords to get some particular values:
   </li>
   <li>
  <div class="paragraph">
- <p><code>bundlebee-decipher</code>: use Maven ciphering logic (<code>AES/CBC/PKCS5Padding</code>) to read a clear value. Syntax is as follow <code>{{bundlebee-decipher:$masterKey,$cipheredValue}}</code> with <code>masterKey</code> another <b>placeholder</b> name which contains the master key and <code>cipheredValue</code> the value to decipher. Indeed we recommend to reference the master key with another shared placeholder if you use a single one (<code>{{bundlebee-decipher:{{myMasyterKey}},$cipheredValue}}</code>). Last, since the value will be surrounded by <code>{</code> and <code>}</code>, we tolerate spaces before/after to avoid any confusion with the mustable like syntax we use for placeholders: <code>{{bundlebee-decipher:{{my.master.key}}, {...base64....} }}</code>,</p>
+ <p><code>bundlebee-decipher</code>: use Maven ciphering logic (<code>AES/CBC/PKCS5Padding</code>) to read a clear value. Syntax is as follow <code>{{bundlebee-decipher:$masterKey,$cipheredValue}}</code> with <code>masterKey</code> another <strong>placeholder</strong> name which contains the master key and <code>cipheredValue</code> the value to decipher. Indeed we recommend to reference the master key with another shared placeholder if you use a single one (<code>{{bundlebee-decipher:{{myMasyterKey}},$cipheredValue}}</code>). Last, since the value will be surrounded by <code>{</code> and <code>}</code>, we tolerate spaces before/after to avoid any confusion with the mustable like syntax we use for placeholders: <code>{{bundlebee-decipher:{{my.master.key}}, {...base64....} }}</code>,</p>
  </div>
   </li>
   <li>
@@ -2183,7 +2726,7 @@ Placeholders can use some keywords to get some particular values:
   </li>
   <li>
  <div class="paragraph">
- <p><code>jsr223:&lt;script path as file or resource or inline script&gt;</code>: executes a JSR223 script to get the result, assumes that the script engine implementation is available in the JVM (not by default). To find the engine it uses the file extension or a comment in the file (for inline script) containing <code>bundlebee.language: &lt;lang&gt;</code>. The script contains the two functions <code>lookupByName</code> and <code>lookupByType</code> which can lookup a CDI bean to reuse BundleBee utilities (ex: <code>const bean = lookupByType.apply(getType('io.yupiik.bundlebee.core.kube.KubeClient'))</code>). If no language is found it defaults on <code>js</code>.</p>
+ <p><code>jsr223:&lt;script path as file or resource or inline script&gt;</code>: executes a JSR223 script using an engine supplied on the application classpath (none is bundled). The engine is selected by file extension or an inline <code>bundlebee.language: &lt;lang&gt;</code> comment, defaulting to <code>js</code>. <code>lookupByType</code> accepts a Java class and resolves its Fusion bean; the old CDI <code>lookupByName</code> binding has been removed. Lookup handles are closed after evaluation, including on failure.</p>
  </div>
   </li>
   <li>
@@ -2200,7 +2743,7 @@ Placeholders can use some keywords to get some particular values:
  </div>
  <div class="paragraph">
  <p>
-If none of these placeholders match, then Microprofile Config is used to lookup the value (so system properties, environment variables and BundleBee args are used).
+If none of these placeholders match, then Fusion-backed BundleBee configuration is used to lookup the value (so system properties, environment variables and BundleBee args are used).
  </p>
  </div>
  <div class="admonitionblock tip">
@@ -2220,8 +2763,8 @@ file placeholders can also read a resource from the classpath if the path does n
  </div>
  </div>
  </div>
- <div class="sect1" id="_use_handlebars_instead_of_plain_placeholders">
-  <h2>Use Handlebars instead of plain placeholders</h2>
+ <div class="sect1">
+  <h2 id="_use_handlebars_instead_of_plain_placeholders">Use Handlebars instead of plain placeholders</h2>
  <div class="sectionbody">
  <div class="admonitionblock important">
   <table>
@@ -2237,7 +2780,7 @@ this feature is still experimental and value interpolation can be refined.    </
   </table>
  </div>
  <div class="paragraph">
- <p>Sometimes it can be more convenient to use handlebars language to templatize the <b>descriptors</b> (not the manifest) rather than placeholders. It is the case when you have some logic depending some placeholder or value.</p>
+ <p>Sometimes it can be more convenient to use handlebars language to templatize the <strong>descriptors</strong> (not the manifest) rather than placeholders. It is the case when you have some logic depending some placeholder or value.</p>
  </div>
  <div class="admonitionblock important">
   <table>
@@ -2286,8 +2829,8 @@ we still recommend to use JSON format instead of YAML since it is harder to brea
  </div>
  </div>
  </div>
- <div class="sect1" id="_windows_and_cli">
-  <h2>Windows and CLI</h2>
+ <div class="sect1">
+  <h2 id="_windows_and_cli">Windows and CLI</h2>
  <div class="sectionbody">
  <div class="paragraph">
  <p>
@@ -2303,7 +2846,7 @@ On windows, the usage of the Java mode is recommended and the most reliable, how
        </td>
       <td class="content">
  <div class="paragraph">
- <p>ensure to test this solution <b>on your machine</b>, on our test machine gain can be x2 but it depends the docker setup too.</p>
+ <p>ensure to test this solution <strong>on your machine</strong>, on our test machine gain can be x2 but it depends the docker setup too.</p>
  </div>
     </td>
    </tr>
@@ -2318,11 +2861,12 @@ On windows, the usage of the Java mode is recommended and the most reliable, how
 Here are the step to use this solution:
  </p>
  </div>
+ <div class="olist">
  <ol>
   <li>
  <div class="paragraph">
- <p>Download bundlebee native binary, for that go on  <a href="https://repo.maven.apache.org/maven2/io/yupiik/bundlebee-core/,">https://repo.maven.apache.org/maven2/io/yupiik/bundlebee-core/,</a>
- select the version you want and download the file ending with <code>Linux-amd64</code>,</p>
+ <p>Download bundlebee native binary, for that go on  <a href="https://repo.maven.apache.org/maven2/io/yupiik/bundlebee-core/">https://repo.maven.apache.org/maven2/io/yupiik/bundlebee-core/</a>
+, select the version you want and download the file ending with <code>Linux-amd64</code>,</p>
  </div>
   </li>
   <li>
@@ -2351,7 +2895,8 @@ COPY --from=builder /lib64/ld-linux-x86-64.so.2 /lib/ld-linux
 
 COPY bundlebee-core /bin/bundlebee-core
 
-CMD [&quot;/lib/ld-linux&quot;, &quot;/bin/bundlebee-core&quot;]</code></pre>
+CMD [&quot;/lib/ld-linux&quot;, &quot;/bin/bundlebee-core&quot;]
+</code></pre>
  </div>
  </div>
  </div>
@@ -2362,6 +2907,7 @@ CMD [&quot;/lib/ld-linux&quot;, &quot;/bin/bundlebee-core&quot;]</code></pre>
  </div>
   </li>
  </ol>
+ </div>
  <div class="admonitionblock important">
   <table>
     <tbody>
@@ -2377,8 +2923,8 @@ this dockerfile works as of today because binaries are build on Ubuntu 20.10, yo
  </div>
  </div>
  </div>
- <div class="sect1" id="_linting">
-  <h2>Linting</h2>
+ <div class="sect1">
+  <h2 id="_linting">Linting</h2>
  <div class="sectionbody">
  <div class="paragraph">
  <p>Linting is quite specific so it has its own  <a href="linting.html">documentation</a>
@@ -2390,67 +2936,116 @@ this dockerfile works as of today because binaries are build on Ubuntu 20.10, yo
                 
             </div>
         </div>
-    <div class="page-navigation-right">
+<div class="page-navigation-right">
         <h3>Navigation</h3>
         <nav class="generated-nav-menu"></nav>
     </div>
     </div>
-    <footer class="footer pb-5">
-	    <div class="text-center">
-		    <ul class="social-list list-unstyled">
+<footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-social">
+                <ul class="social-list">
                 <li class="list-inline-item"><a title="LinkedIn" target="_blank" href="https://www.linkedin.com/company/yupiik/"><i class="fab fa-linkedin fa-fw"></i></a></li>
               <li class="list-inline-item"><a title="Twitter" target="_blank" href="https://twitter.com/Yupiik/"><i class="fab fa-twitter fa-fw"></i></a></li>
               <li class="list-inline-item"><a title="Github" target="_blank" href="https://www.github.com/yupiik/bundlebee"><i class="fab fa-github fa-fw"></i></a></li>
-	        </ul>
-            <small class="copyright">© 2025 <strong><a href="https://www.yupiik.com">Yupiik</a></strong>. All Rights Reserved</small> | <a href="https://www.yupiik.com/terms-of-use/">Terms of use</a> | <a href="https://www.yupiik.com/privacy-policy/">Privacy policy</a>
-	    </div>
+                </ul>
+            </div>
+            <nav class="footer-bar"><small class="copyright">© 2025 <strong><a href="https://www.yupiik.com">Yupiik</a></strong>. All Rights Reserved</small><a class="legal-link" href="https://www.yupiik.com/terms-of-use/">Terms of use</a><a class="legal-link" href="https://www.yupiik.com/privacy-policy/">Privacy policy</a></nav>
+        </div>
     </footer>
 
-    <div class="modal fade" id="searchModal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="searchModalLabel">Search</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <form onsubmit="return false;" class="form-inline">
-          <div class="form-group">
-            <label for="searchInput"><b>Search: </b></label>
-            <input class="form-control" id="searchInput" placeholder="Enter search text and hit enter...">
-          </div>
-        </form>
-        <div class="search-hits"></div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
-      </div>
+    <div class="modal" id="searchModal" role="dialog" aria-label="Search site">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title">Search</h5>
+            <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input class="form-control" id="searchInput" placeholder="Search the docs..." autocomplete="off">
+            <div class="search-hits"></div>
+        </div>
     </div>
-  </div>
 </div>
 
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" ></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.3/js/bootstrap.min.js" integrity="sha512-8qmis31OQi6hIRgvkht0s6mCOittjMa9GMqtK9hes5iEQBQE/Ca6yGE5FsW36vyipGoWQswBj/QBm2JR086Rkw==" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.1/highlight.min.js" integrity="sha512-d00ajEME7cZhepRqSIVsQVGDJBdZlfHyQLNC6tZXYKTG7iwcF8nhlFuppanz8hYgXr8VvlfKh4gLC25ud3c90A==" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.1/languages/bash.min.js" integrity="sha512-Hg0ufGEvn0AuzKMU0psJ1iH238iUN6THh7EI0CfA0n1sd3yu6PYet4SaDMpgzN9L1yQHxfB3yc5ezw3PwolIfA==" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.1/languages/bash.min.js" integrity="sha512-Hg0ufGEvn0AuzKMU0psJ1iH238iUN6THh7EI0CfA0n1sd3yu6PYet4SaDMpgzN9L1yQHxfB3yc5ezw3PwolIfA==" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.1/languages/json.min.js" integrity="sha512-37sW1XqaJmseHAGNg4N4Y01u6g2do6LZL8tsziiL5CMXGy04Th65OXROw2jeDeXLo5+4Fsx7pmhEJJw77htBFg==" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.1/languages/dockerfile.min.js" integrity="sha512-eRNl3ty7GOJPBN53nxLgtSSj2rkYj5/W0Vg0MFQBw8xAoILeT6byOogENHHCRRvHil4pKQ/HbgeJ5DOwQK3SJA==" crossorigin="anonymous"></script>
-    <script>if (!(window.minisite || {}).skipHighlightJs) { hljs.highlightAll();
-function addCopyButtons(clipboard) {
-  document.querySelectorAll('pre > code').forEach(function (codeBlock) {
-  var button = document.createElement('button');  button.className = 'copy-code-button';  button.type = 'button';  button.innerText = 'Copy';  button.addEventListener('click', function () {   clipboard.writeText(codeBlock.innerText).then(function () {   button.blur();   button.innerText = 'Copied!';   setTimeout(function () { button.innerText = 'Copy'; }, 2000); }, function (error) { button.innerText = 'Error'; });  });  var pre = codeBlock.parentNode;  if (pre.parentNode.classList.contains('highlight')) {   var highlight = pre.parentNode; highlight.parentNode.insertBefore(button, highlight);  } else { pre.parentNode.insertBefore(button, pre); } });}
-if (navigator && navigator.clipboard) { addCopyButtons(navigator.clipboard);} else { var script = document.createElement('script'); script.src = '//cdnjs.cloudflare.com/ajax/libs/clipboard-polyfill/2.7.0/clipboard-polyfill.promise.js'; script.integrity = 'sha256-waClS2re9NUbXRsryKoof+F9qc1gjjIhc2eT7ZbIv94='; script.crossOrigin = 'anonymous'; script.onload = function() {addCopyButtons(clipboard);}; document.body.appendChild(script);} }</script>
-    <script src="//www.yupiik.io/bundlebee/js/minisite.js?v=1.0.32-SNAPSHOT"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/highlight.min.js" integrity="sha384-pZ4gLQJIEk/VKnGk59xUSQK8Ne/erZQR9cpnPXPLB9iN1tXsVkRVfHYGdFYrSkv1" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/languages/bash.min.js" integrity="sha384-efs9Q+5nnPiBO0WMrHtZ2b4ZbGnY0xWwGyXD6wEdpsx5FloMqm1cIVIKG1Bdvg40" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/languages/json.min.js" integrity="sha384-NnOc9XV+udt/++RdhhzykFpOtc2D05945J+tYJKxgDKzBhgT/v7WDgIYAfP5LaSa" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/languages/dockerfile.min.js" integrity="sha384-0zNCDFuDropscQQX105Gh/3QcoGRmz/FNUFCljVEETiDYRYMhSEyRydgyjQTlgds" crossorigin="anonymous"></script>
+    <script>if (!(window.minisite || {}).skipHighlightJs) {
+        document.querySelectorAll('.page-content-body pre code').forEach(function (codeBlock) {
+            hljs.highlightElement(codeBlock);
+        });
+        function addCopyButtons(clipboard) {
+          document.querySelectorAll('.page-content-body pre').forEach(function (codeBlock) {
+            var button = document.createElement('button');
+            button.className = 'copy-code-button';
+            button.type = 'button';
+            button.setAttribute('aria-label', 'Copy code to clipboard');
+            button.innerHTML = '<svg class="copy-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 5.5v-1A2 2 0 0 0 8.5 2.5h-5A2 2 0 0 0 1.5 4.5v5a2 2 0 0 0 2 2h1"></path></svg>' +
+                '<svg class="copy-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>';
+            button.addEventListener('click', function () {
+              clipboard.writeText(codeBlock.querySelector('code') ? codeBlock.querySelector('code').innerText : codeBlock.innerText).then(function () {
+                button.classList.add('is-copied');
+                button.blur();
+                setTimeout(function () { button.classList.remove('is-copied'); }, 2000);
+              }, function () {
+                button.classList.add('is-copied');
+                button.querySelector('.copy-check').style.stroke = 'var(--brand-purple)';
+              });
+            });
+            codeBlock.appendChild(button);
+          });
+        }
+        if (navigator && navigator.clipboard) {
+         addCopyButtons(navigator.clipboard);
+        } else {
+         var script = document.createElement('script');
+         script.src = '//cdnjs.cloudflare.com/ajax/libs/clipboard-polyfill/2.7.0/clipboard-polyfill.promise.js';
+         script.integrity = 'sha256-waClS2re9NUbXRsryKoof+F9qc1gjjIhc2eT7ZbIv94=';
+         script.crossOrigin = 'anonymous';
+         script.onload = function() {addCopyButtons(clipboard);};
+         document.body.appendChild(script);
+        }
+    }</script>
+    <script src="//www.yupiik.io/bundlebee/js/minisite.js?v=2.0.0"></script>
     <script>$('.page-content-body').generatedNavMenu();</script>
+    
     <script>
             document.querySelector('div.site-logo > a').href =
             document.location.pathname.indexOf('/bundlebee') == 0 ? '/bundlebee/index.html' : '/index.html';
             </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.3/fuse.min.js" integrity="sha512-neoBxVNv0UMXjoilAYGxfWrSsW6iAVclx7vQKdPJ9Peet1bM5YQjU0aIB8LtH8iNPa+pAyMZprBBw2ZQ/Q1LjQ==" crossorigin="anonymous"></script>
 
+<script>
+    (function () {
+        // theme toggle
+        var root = document.documentElement;
+        var toggle = document.getElementById('theme-toggle');
+        if (toggle) {
+            function currentDark() {
+                var stored = root.getAttribute('data-theme');
+                if (stored === 'light' || stored === 'dark') return stored === 'dark';
+                // no explicit attribute yet: follow the OS preference
+                return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            toggle.addEventListener('click', function () {
+                var next = currentDark() ? 'light' : 'dark';
+                root.setAttribute('data-theme', next);
+                try { localStorage.setItem('yupiik-theme', next); } catch (e) {}
+            });
+        }
+        // search modal
+        var modal = document.getElementById('searchModal');
+        function openModal() { if (modal) modal.classList.add('open'); }
+        function closeModal() { if (modal) modal.classList.remove('open'); }
+        var sb = document.getElementById('search-button');
+        if (sb) sb.addEventListener('click', function (e) { e.preventDefault(); openModal(); });
+        if (modal) {
+            modal.addEventListener('click', function (e) { if (e.target.closest('[data-close-modal]')) closeModal(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+        }
+    })();
+</script>
 </body>
 </html>

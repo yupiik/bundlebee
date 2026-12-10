@@ -1,0 +1,3385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Helm</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BundleBee is a light Java Kubernetes package manager.">
+    <meta name="author" content="Yupiik Minisite Generator">
+    <meta name="generator" content="Yupiik Minisite Generator">
+    
+    <link rel="shortcut icon" href="//www.yupiik.io/bundlebee/images/favicon.png">
+    <meta name="theme-color" content="#191b20" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#191b20" media="(prefers-color-scheme: light)">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="//www.yupiik.io/bundlebee/css/syntax-highlighting.css?v=2.0.0">
+    <link id="theme-style" rel="stylesheet" href="//www.yupiik.io/bundlebee/css/theme.css?v=2.0.0">
+    
+    <style>
+            .first-version {border-top-width:1px !important;}
+            </style>
+<script>/* inline to avoid flicker */try{var t=localStorage.getItem('yupiik-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+</head>
+<body>
+<header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <a class="brand-link" title="Home" href="//www.yupiik.io/bundlebee/index.html">
+                    <img class="brand-logo" src="//www.yupiik.io/bundlebee/images/logo.svg" alt="logo">
+                    <span class="brand-text">Bundlebee<span class="brand-side">Documentation</span></span>
+                </a>
+            </div>
+            <div class="header-actions">
+                
+                <button class="icon-btn" id="search-button" type="button" title="Search" aria-label="Search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+    </button>
+                
+				<ul class="social-list">
+				<li class="list-inline-item"><a title="LinkedIn" target="_blank" href="https://www.linkedin.com/company/yupiik/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+              <li class="list-inline-item"><a title="Twitter" target="_blank" href="https://twitter.com/Yupiik/"><i class="fab fa-twitter fa-fw"></i></a></li>
+              <li class="list-inline-item"><a title="Github" target="_blank" href="https://www.github.com/yupiik/bundlebee"><i class="fab fa-github fa-fw"></i></a></li>
+				</ul>
+				<button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+					<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm0-16a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM6.34 4.93a1 1 0 1 1 1.41 1.41 1 1 0 0 1-1.41-1.41zm11.32 12.73a1 1 0 1 1 1.41 1.41 1 1 0 0 1-1.41-1.41zM4 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm16 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM4.93 17.66a1 1 0 1 1 1.41-1.41 1 1 0 0 1-1.41 1.41zm12.73-11.32a1 1 0 1 1 1.41-1.41 1 1 0 0 1-1.41 1.41z"/></svg>
+					<svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+				</button>
+            </div>
+        </div>
+    </header>
+	<div class="page">
+<div class="page-navigation-left">
+    <h3 class="menu-label">Menu</h3>
+    <ul>
+<li>
+    <a title="Getting Started" href="//www.yupiik.io/bundlebee/getting-started.html">
+        <i class="fas fa-play"></i>Getting Started
+    </a>
+</li><li>
+    <a title="How it works" href="//www.yupiik.io/bundlebee/how-it-works.html">
+        <i class="fas fa-car-battery"></i>How it works
+    </a>
+</li><li>
+    <a title="Available commands" href="//www.yupiik.io/bundlebee/commands.html">
+        <i class="fas fa-terminal"></i>Commands
+    </a>
+</li><li>
+    <a title="Helm Support" href="//www.yupiik.io/bundlebee/helm.html" aria-current="page">
+        <i class="fas fa-cube"></i>Helm
+    </a>
+</li><li>
+    <a title="Available Alveoli" href="//www.yupiik.io/bundlebee/alveoli.html">
+        <i class="fas fa-puzzle-piece"></i>Alveoli
+    </a>
+</li><li>
+    <a title="BundleBee Maven Plugin" href="//www.yupiik.io/bundlebee/maven-plugin.html">
+        <i class="fas fa-building"></i>Maven Plugin
+    </a>
+</li><li>
+    <a title="Migrating to BundleBee 2" href="//www.yupiik.io/bundlebee/migration-2.html">
+        <i class="fas fa-exchange-alt"></i>Migration to 2.0
+    </a>
+</li><li>
+    <a title="Writing Java extensions" href="//www.yupiik.io/bundlebee/extensions.html">
+        <i class="fas fa-plug"></i>Java extensions
+    </a>
+</li>
+    </ul>
+</div>
+<div id="helm-html-container" class="container page-content helm-html ">
+            <div class="page-header">
+                <h1>Helm Support</h1>
+            </div>
+            <div class="page-content-body">
+                <div id="preamble">
+ <div class="sectionbody">
+ <p> <div class="paragraph">
+ <p>
+Bundlebee supports consuming local Helm charts as descriptors, rendering them with a Java-native Go template engine and deploying the resulting Kubernetes resources.
+ </p>
+ </div>
+</p>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_quick_start">Quick Start</h2>
+ <div class="sectionbody">
+ <div class="sect2">
+  <h3 id="_define_a_helm_descriptor_in_your_manifest">Define a Helm descriptor in your manifest</h3>
+ <div class="sectionbody">
+ <div class="listingblock">
+ <div class="content">
+ <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  &quot;alveoli&quot;: [
+    {
+      &quot;name&quot;: &quot;my-app&quot;,
+      &quot;descriptors&quot;: [
+        {
+          &quot;type&quot;: &quot;helm&quot;,
+          &quot;name&quot;: &quot;my-chart&quot;,
+          &quot;helm&quot;: {
+            &quot;chart&quot;: &quot;path/to/chart&quot;,
+            &quot;releaseName&quot;: &quot;my-release&quot;,
+            &quot;releaseNamespace&quot;: &quot;default&quot;
+          }
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_apply_it">Apply it</h3>
+ <div class="sectionbody">
+ <div class="listingblock">
+ <div class="content">
+ <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">bundlebee apply --alveolus my-app
+</code></pre>
+ </div>
+ </div>
+ <div class="paragraph">
+ <p>
+The Helm chart is rendered locally using the Java Go template engine and the resulting YAML documents are applied to Kubernetes as regular descriptors.
+ </p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_configuration">Configuration</h2>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 60%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Field    </th>
+    <th class="tableblock halign-left">
+Type    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>type</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Must be set to <code>helm</code>.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>name</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Name of this descriptor (used for tracking and logging).</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>helm.chart</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Path to the Helm chart directory (relative to manifest or absolute), or an HTTP/HTTPS URI to a <code>.tgz</code> archive.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>helm.releaseName</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Release name for the Helm context. Defaults to the alveolus name if not set.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>helm.releaseNamespace</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Release namespace for the Helm context. Defaults to the current Kubernetes namespace.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>helm.username</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Username for remote chart authentication.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>helm.password</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Password for remote chart authentication. Can use <code>maven:serverId</code> syntax to read from Maven <code>settings.xml</code>.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>helm.resolveDependencies</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+boolean</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Whether to resolve <code>Chart.yaml</code> dependencies. Defaults to <code>true</code>. Downloads sub-charts from their configured repositories.</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>helm.ignoredDescriptors</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+string[]</p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+List of template file names or relative paths to skip during rendering (e.g. <code>NOTES.txt</code>).</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_how_it_works">How It Works</h2>
+ <div class="sectionbody">
+ <div class="olist arabic">
+ <ol class="arabic">
+  <li>
+ <div class="paragraph">
+ <p>Bundlebee reads the chart's <code>Chart.yaml</code>, <code>values.yaml</code>, and template files.</p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>If <code>Chart.yaml</code> declares <code>dependencies</code>, they are resolved from their configured repositories and downloaded into the <code>charts/</code> subdirectory.</p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Subchart templates and helpers are loaded and available for <code>include</code> calls.</p>
+ </div>
+  </li>
+  <li>
+ <p>
+The Java-native Go template engine renders each template with the provided release context and any value overrides.
+ </p>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Defines in <code>_helpers.tpl</code> (main chart and subcharts) are extracted and available for <code>include</code> calls.</p>
+ </div>
+  </li>
+  <li>
+ <p>
+The rendered YAML documents are applied to Kubernetes using the standard apply flow.
+ </p>
+  </li>
+ </ol>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_supported_go_template_features">Supported Go Template Features</h2>
+ <div class="sectionbody">
+ <div class="ulist">
+ <ul>
+  <li>
+ <div class="paragraph">
+ <p>Variable resolution: <code>.Values.*</code>, <code>.Chart.*</code>, <code>.Release.*</code>, <code>.Capabilities.*</code></p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Pipeline syntax: <code>{{ .val | func arg }}</code></p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Conditional blocks: <code>{{ if }}</code>, <code>{{ else }}</code>, <code>{{ end }}</code></p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Loop constructs: <code>{{ range }}</code>, <code>{{ with }}</code></p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Template defines: <code>{{ define &quot;name&quot; }}</code>, <code>{{ template &quot;name&quot; }}</code>, <code>{{ include &quot;name&quot; }}</code></p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Whitespace trimming: <code>{{-</code> and <code>-}}</code></p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Comments: <code>{{/* ... */}}</code></p>
+ </div>
+  </li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_built_in_functions">Built-in Functions</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+Bundlebee provides 239 built-in template functions. These are compatible with the Sprig function library used by Helm. <div class="sect2">
+  <h3 id="_string">String</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>abbrev</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Truncates a string with ellipses</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>camelcase</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts snake_case to CamelCase</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>cat</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Concatenates multiple strings with spaces</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>contains</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a string contains a substring</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>hasPrefix</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a string has a given prefix</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>hasSuffix</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a string has a given suffix</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>indent</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Indents every line in a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>initials</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Extracts initials from a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>kebabcase</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts camelCase to kebab-case</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>lower</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts string to lowercase</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>nindent</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Indents every line and prepends a newline</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>pad</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Pads a string to a given width, centering it with spaces on both sides</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>padBoth</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Pads a string to a given width, centering it with spaces on both sides</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>padLeft</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Pads a string on the right side (left-aligns the text) with spaces to a given width</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>padRight</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Pads a string on the left side (right-aligns the text) with spaces to a given width</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>plural</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Pluralizes a string based on count</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>quote</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Wraps a string in double quotes</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>randAlpha</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a random alphabetic string of given length</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>randAlphaNum</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a random alphanumeric string of given length</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>randAscii</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a random printable ASCII string of given length</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>randNumeric</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a random numeric string of given length</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>repeat</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Repeats a string n times</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>replace</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Replaces occurrences of a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>shuffle</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Randomizes the characters in a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>smallest</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the smallest number</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>snakecase</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts CamelCase to snake_case</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>squote</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Wraps a string in single quotes</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>substr</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns a substring from start to end</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>swapcase</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Swaps the case of each character</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>title</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts string to title case</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>trim</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Trims whitespace from both sides of a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>trimAll</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Trims given characters from both sides of a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>trimPrefix</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Trims a prefix from a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>trimSuffix</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Trims a suffix from a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>trunc</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Truncates a string to a given length</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>upper</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts string to uppercase</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>wrap</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Wraps text at a given column count</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>wrapWith</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Wraps text with a custom separator</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_other">Other</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>abbrevboth</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Abbreviates both sides of a string with ellipses</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>adler32sum</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Computes the Adler-32 checksum</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>b64dec</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Decodes a Base64 string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>b64enc</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Encodes a string to Base64</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>md5sum</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Computes the MD5 hex digest of a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>nospace</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Removes all whitespace from a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>print</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Prints a value as a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>printf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns a formatted string using fmt.Sprintf</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>println</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Prints a value as a string with a trailing newline</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>regexFind</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the first match of a regex</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>sha1sum</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Computes the SHA-1 hex digest of a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>sha256sum</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Computes the SHA-256 hex digest of a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>sha512sum</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Computes the SHA-512 hex digest of a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>untitle</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Removes title casing from a string</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_math">Math</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>add</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Adds two or more numbers</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>add1</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Increments a number by 1</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>add1f</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Increments a float by 1</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>addf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Adds two or more floats</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>avg</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Computes the average of a list of numbers</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>biggest</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the largest number</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>ceil</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Rounds up to the nearest integer</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>div</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Divides numbers</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>divf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Divides two floats</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>floor</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Rounds down to the nearest integer</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>max</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the largest of a series of integers</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>maxf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the largest of a series of floats</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>min</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the smallest of a series of integers</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>minf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the smallest of a series of floats</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mod</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Computes the modulus of two numbers</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mul</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Multiplies two or more numbers</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mulf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Multiplies two or more floats</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>rand</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns a random integer</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>randInt</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns a random integer between min and max</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>round</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Rounds to a given number of decimal places</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>sub</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Subtracts numbers</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>sub1</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Decrements a number by 1</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>subf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Subtracts two floats</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_date">Date</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>ago</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the duration from a timestamp to now</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>date</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Formats a date using a Go-style layout</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>dateInZone</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Formats a date with a specific timezone</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>dateModify</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Modifies a date by a Go-style duration</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>duration</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Formats seconds as a duration string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>durationRound</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Rounds a duration to the most significant unit</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>htmlDate</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Formats a date for HTML date inputs</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>htmlDateInZone</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Formats a date for HTML inputs with timezone</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustDateModify</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Modifies a date, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustToDate</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a string to a date, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>now</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the current date/time as ISO string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toDate</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a string to a date</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>unixEpoch</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns seconds since the Unix epoch</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_defaults">Defaults</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>all</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns true if all values are non-empty</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>and</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the logical AND of two values, returning the last truthy value or the first falsy one</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>any</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns true if any value is non-empty</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>coalesce</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the first non-empty value</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>default</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns a default value if the input is empty</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>empty</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns true if the value is empty</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>eq</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns true if two values are equal</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>fail</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Unconditionally fails with an error message</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>has</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns true if a string contains a substring or a list contains an element</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>not</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Computes the logical NOT of a value</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>notEmpty</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns true if the value is not empty</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>or</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the logical OR of two values, returning the first truthy value or the last falsy one</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>required</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Fails if the value is empty</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>ternary</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns one of two values based on a condition</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_list">List</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>append</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Appends an item to a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>chunk</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Splits a list into chunks of given size</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>compact</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Removes empty values from a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>concat</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Concatenates multiple lists</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>diff</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the difference of lists</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>first</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the first element of a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>flatten</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Flattens a list by one level</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>flattenDeep</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Flattens a list recursively</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>index</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the element at the given index from a list or map</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>initial</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns all but the last element</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>intersect</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the intersection of lists</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>join</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Joins a list into a string with a separator</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>largest</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the largest numeric value from a set of arguments</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>last</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the last element of a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>list</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Creates a list from arguments</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustAppend</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Appends an item to a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustCompact</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Removes empty values from a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustFirst</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the first element, throws if empty</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustHas</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a list contains an element</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustInitial</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns all but the last element, throws if empty</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustLast</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the last element, throws if empty</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustPrepend</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Prepends an item to a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustRest</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns all but the first element, throws if empty</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustReverse</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Reverses a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustSlice</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns a sub-range of a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustUniq</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Removes duplicates from a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustWithout</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Filters items out of a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>prepend</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Prepends an item to a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>rest</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns all but the first element</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>reverse</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Reverses a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>seq</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a sequence of integers like bash seq</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>slice</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns a sub-range of a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>sort</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Sorts a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>sortAlpha</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Sorts a list of strings alphabetically</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>split</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Splits a string into a dict by separator</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>splitList</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Splits a string into a list by separator</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>splitn</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Splits a string into a dict with n parts</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>union</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the union of lists</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>uniq</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Removes duplicates from a list</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>until</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a list of integers from 0 to n-1</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>untilStep</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a range with start, stop, and step</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>without</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Filters items out of a list</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_type">Type</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>atoi</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a string to an integer</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>float64</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a value to a float64</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>int</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a value to an int</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>int64</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a value to a 64-bit integer</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>kindIs</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a value is of a given kind</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>kindOf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the kind of a value</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toBool</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a value to a boolean</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toDecimal</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a unix octal to an integer</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toFloat64</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a value to a float64</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toInt</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a value to an integer</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toString</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a value to a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toStrings</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a list to a list of strings</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toUint</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Converts a value to an unsigned integer</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>typeIs</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a value is of a given type</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>typeOf</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the type of a value</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_path">Path</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>base</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the last element of a path</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>clean</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Cleans a path</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>dir</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the directory of a path</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>ext</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the file extension</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>isAbs</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a path is absolute (Unix)</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>osBase</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the last element of a filepath (OS)</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>osClean</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Cleans a filepath (OS)</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>osDir</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the directory of a filepath (OS)</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>osExt</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the file extension (OS)</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>osIsAbs</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a filepath is absolute (OS)</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_crypto">Crypto</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>bcrypt</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a bcrypt hash of a password</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>buildCustomCert</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Builds a certificate object from PEM data</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>decryptAES</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Decrypts AES-256 CBC encrypted text</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>derivePassword</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Derives a password using the Spectre algorithm</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>encryptAES</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Encrypts text with AES-256 CBC</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>genCA</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a self-signed certificate authority</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>genCAWithKey</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a CA with a given private key</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>genPrivateKey</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a PEM-encoded private key</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>genSelfSignedCert</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a self-signed certificate</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>genSelfSignedCertWithKey</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a self-signed cert with a given key</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>genSignedCert</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a certificate signed by a CA</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>genSignedCertWithKey</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a signed cert with a given key</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>htpasswd</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates an htpasswd entry</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>randBytes</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates random bytes as a Base64 string</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_dictionary">Dictionary</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>deepCopy</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Deep copies a value</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>dict</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Creates a dictionary from key-value pairs</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>dig</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Traverses nested dicts with a default value</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>get</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Gets a value from a dict by key</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>hasKey</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a dict has a given key</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>keys</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns all keys of a dict</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>merge</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Merges dicts, first wins</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mergeOverwrite</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Merges dicts, last wins</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustDeepCopy</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Deep copies a value</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustMerge</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Merges dicts, first wins</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustMergeOverwrite</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Merges dicts, last wins</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>omit</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Excludes given keys from a dict</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>pick</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Selects given keys from a dict</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>set</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Sets a key-value pair in a dict</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>unset</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Removes a key from a dict</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>values</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns all values of a dict</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_encoding">Encoding</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>escape</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Escapes HTML special characters</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>urldecode</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+URL-decodes a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>urlencode</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+URL-encodes a string</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_jsonyaml">JSON/YAML</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>fromJson</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Decodes a JSON string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>fromYaml</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Decodes a YAML string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustFromJson</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Decodes a JSON string, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustFromYaml</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Decodes a YAML string, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustToJson</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Encodes a value to JSON, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustToPrettyJson</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Encodes a value to pretty JSON, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustToRawJson</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Encodes a value to raw JSON, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toJson</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Encodes a value to JSON, returns empty string on null</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toPrettyJson</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Encodes a value to pretty JSON</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toRawJson</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Encodes a value to JSON with unescaped HTML</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>toYaml</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Encodes a value to YAML</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_comparison">Comparison</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>ge</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests whether a value is greater than or equal to another</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>gt</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests whether a value is greater than another</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>le</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests whether a value is less than or equal to another</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>lt</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests whether a value is less than another</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>ne</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests whether two values are not equal</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_network">Network</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>getHostByName</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Resolves a hostname to an IP address</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_generic">Generic</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>len</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the integer length of a given value</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_helm">Helm</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>lookup</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Queries the Kubernetes API (placeholder)</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>nil</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns nil</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_regex">Regex</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustRegexFind</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the first regex match, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustRegexFindAll</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns all regex matches, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustRegexMatch</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a string matches a regex, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustRegexReplaceAll</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Replaces regex matches, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustRegexReplaceAllLiteral</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Literal regex replace, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>mustRegexSplit</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Splits a string by regex, throws on error</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>regexFindAll</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns all matches of a regex in a string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>regexFindAllSubmatch</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns all submatches of a regex</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>regexMatch</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Tests if a string matches a regular expression</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>regexQuoteMeta</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Escapes all regex metacharacters</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>regexReplaceAll</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Replaces regex matches with a replacement string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>regexReplaceAllLiteral</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Replaces regex matches literally without expansion</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>regexSplit</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Splits a string by regex</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_semver">Semver</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>semver</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Parses a semantic version string</p>
+    </td>
+   </tr>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>semverCompare</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Compares a semantic version against a constraint</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_url">URL</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>urlquery</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Returns the URL-encoded form of the input string</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="sect2">
+  <h3 id="_uuid">UUID</h3>
+ <div class="sectionbody">
+ <table class="tableblock frame-all grid-all stretch">
+  <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="tableblock halign-left">
+Function    </th>
+    <th class="tableblock halign-left">
+Description    </th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+<code>uuidv4</code></p>
+    </td>
+    <td class="tableblock halign-left">
+<p class="tableblock">
+Generates a UUID v4</p>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_placeholder_overrides">Placeholder Overrides</h2>
+ <div class="sectionbody">
+ <div class="paragraph">
+ <p>
+You can override Helm values using the standard Bundlebee placeholder mechanism:
+ </p>
+ </div>
+ <div class="listingblock">
+ <div class="content">
+ <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  &quot;alveoli&quot;: [
+    {
+      &quot;name&quot;: &quot;my-app&quot;,
+      &quot;placeholders&quot;: {
+        &quot;service.type&quot;: &quot;LoadBalancer&quot;,
+        &quot;service.port&quot;: &quot;8080&quot;
+      },
+      &quot;descriptors&quot;: [
+        {
+          &quot;type&quot;: &quot;helm&quot;,
+          &quot;name&quot;: &quot;my-chart&quot;,
+          &quot;helm&quot;: {
+            &quot;chart&quot;: &quot;path/to/chart&quot;,
+            &quot;releaseName&quot;: &quot;my-release&quot;
+          }
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="sect1">
+  <h2 id="_limitations">Limitations</h2>
+ <div class="sectionbody">
+ <div class="ulist">
+ <ul>
+  <li>
+ <div class="paragraph">
+ <p>The Java Go template engine is a reimplementation; some edge cases may differ from the official <code>helm</code> CLI.</p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>OCI registry (<code>oci://</code>) is not yet supported as a remote chart source.</p>
+ </div>
+  </li>
+  <li>
+ <div class="paragraph">
+ <p>Recursive dependency resolution (nested dependencies in subcharts) is not supported; dependencies must be declared in the root <code>Chart.yaml</code>.</p>
+ </div>
+  </li>
+ </ul>
+ </div>
+ </div>
+ </div>
+                
+                
+            </div>
+        </div>
+<div class="page-navigation-right">
+        <h3>Navigation</h3>
+        <nav class="generated-nav-menu"></nav>
+    </div>
+    </div>
+<footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-social">
+                <ul class="social-list">
+                <li class="list-inline-item"><a title="LinkedIn" target="_blank" href="https://www.linkedin.com/company/yupiik/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+              <li class="list-inline-item"><a title="Twitter" target="_blank" href="https://twitter.com/Yupiik/"><i class="fab fa-twitter fa-fw"></i></a></li>
+              <li class="list-inline-item"><a title="Github" target="_blank" href="https://www.github.com/yupiik/bundlebee"><i class="fab fa-github fa-fw"></i></a></li>
+                </ul>
+            </div>
+            <nav class="footer-bar"><small class="copyright">© 2025 <strong><a href="https://www.yupiik.com">Yupiik</a></strong>. All Rights Reserved</small><a class="legal-link" href="https://www.yupiik.com/terms-of-use/">Terms of use</a><a class="legal-link" href="https://www.yupiik.com/privacy-policy/">Privacy policy</a></nav>
+        </div>
+    </footer>
+
+    <div class="modal" id="searchModal" role="dialog" aria-label="Search site">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title">Search</h5>
+            <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input class="form-control" id="searchInput" placeholder="Search the docs..." autocomplete="off">
+            <div class="search-hits"></div>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/highlight.min.js" integrity="sha384-pZ4gLQJIEk/VKnGk59xUSQK8Ne/erZQR9cpnPXPLB9iN1tXsVkRVfHYGdFYrSkv1" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/languages/bash.min.js" integrity="sha384-efs9Q+5nnPiBO0WMrHtZ2b4ZbGnY0xWwGyXD6wEdpsx5FloMqm1cIVIKG1Bdvg40" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/languages/json.min.js" integrity="sha384-NnOc9XV+udt/++RdhhzykFpOtc2D05945J+tYJKxgDKzBhgT/v7WDgIYAfP5LaSa" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.2/languages/dockerfile.min.js" integrity="sha384-0zNCDFuDropscQQX105Gh/3QcoGRmz/FNUFCljVEETiDYRYMhSEyRydgyjQTlgds" crossorigin="anonymous"></script>
+    <script>if (!(window.minisite || {}).skipHighlightJs) {
+        document.querySelectorAll('.page-content-body pre code').forEach(function (codeBlock) {
+            hljs.highlightElement(codeBlock);
+        });
+        function addCopyButtons(clipboard) {
+          document.querySelectorAll('.page-content-body pre').forEach(function (codeBlock) {
+            var button = document.createElement('button');
+            button.className = 'copy-code-button';
+            button.type = 'button';
+            button.setAttribute('aria-label', 'Copy code to clipboard');
+            button.innerHTML = '<svg class="copy-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 5.5v-1A2 2 0 0 0 8.5 2.5h-5A2 2 0 0 0 1.5 4.5v5a2 2 0 0 0 2 2h1"></path></svg>' +
+                '<svg class="copy-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>';
+            button.addEventListener('click', function () {
+              clipboard.writeText(codeBlock.querySelector('code') ? codeBlock.querySelector('code').innerText : codeBlock.innerText).then(function () {
+                button.classList.add('is-copied');
+                button.blur();
+                setTimeout(function () { button.classList.remove('is-copied'); }, 2000);
+              }, function () {
+                button.classList.add('is-copied');
+                button.querySelector('.copy-check').style.stroke = 'var(--brand-purple)';
+              });
+            });
+            codeBlock.appendChild(button);
+          });
+        }
+        if (navigator && navigator.clipboard) {
+         addCopyButtons(navigator.clipboard);
+        } else {
+         var script = document.createElement('script');
+         script.src = '//cdnjs.cloudflare.com/ajax/libs/clipboard-polyfill/2.7.0/clipboard-polyfill.promise.js';
+         script.integrity = 'sha256-waClS2re9NUbXRsryKoof+F9qc1gjjIhc2eT7ZbIv94=';
+         script.crossOrigin = 'anonymous';
+         script.onload = function() {addCopyButtons(clipboard);};
+         document.body.appendChild(script);
+        }
+    }</script>
+    <script src="//www.yupiik.io/bundlebee/js/minisite.js?v=2.0.0"></script>
+    <script>$('.page-content-body').generatedNavMenu();</script>
+    
+    <script>
+            document.querySelector('div.site-logo > a').href =
+            document.location.pathname.indexOf('/bundlebee') == 0 ? '/bundlebee/index.html' : '/index.html';
+            </script>
+
+<script>
+    (function () {
+        // theme toggle
+        var root = document.documentElement;
+        var toggle = document.getElementById('theme-toggle');
+        if (toggle) {
+            function currentDark() {
+                var stored = root.getAttribute('data-theme');
+                if (stored === 'light' || stored === 'dark') return stored === 'dark';
+                // no explicit attribute yet: follow the OS preference
+                return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            toggle.addEventListener('click', function () {
+                var next = currentDark() ? 'light' : 'dark';
+                root.setAttribute('data-theme', next);
+                try { localStorage.setItem('yupiik-theme', next); } catch (e) {}
+            });
+        }
+        // search modal
+        var modal = document.getElementById('searchModal');
+        function openModal() { if (modal) modal.classList.add('open'); }
+        function closeModal() { if (modal) modal.classList.remove('open'); }
+        var sb = document.getElementById('search-button');
+        if (sb) sb.addEventListener('click', function (e) { e.preventDefault(); openModal(); });
+        if (modal) {
+            modal.addEventListener('click', function (e) { if (e.target.closest('[data-close-modal]')) closeModal(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+        }
+    })();
+</script>
+</body>
+</html>

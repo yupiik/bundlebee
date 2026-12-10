@@ -3,12 +3,23 @@
   "type":"object",
   "title":"Manifest Descriptor",
   "description":"BundleBee manifest descriptor.",
+  "required":[
+    "ignoredLintingRules",
+    "interpolateAlveoli",
+    "references",
+    "requirements",
+    "alveoli"
+  ],
   "definitions":{
     "io_yupiik_bundlebee_core_descriptor_Manifest_Conditions":{
       "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_Conditions",
       "type":"object",
       "title":"Descriptor.includeIf",
       "description":"Conditions to include this descriptor.",
+      "required":[
+        "operator",
+        "conditions"
+      ],
       "properties":{
         "conditions":{
           "type":"array",
@@ -17,6 +28,12 @@
           "items":{
             "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_Condition",
             "type":"object",
+            "required":[
+              "type",
+              "negate",
+              "key",
+              "value"
+            ],
             "properties":{
               "key":{
                 "type":"string",
@@ -69,6 +86,17 @@
       "items":{
         "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_Alveolus",
         "type":"object",
+        "required":[
+          "interpolateDescriptors",
+          "name",
+          "version",
+          "descriptors",
+          "dependencies",
+          "chainDependencies",
+          "excludedDescriptors",
+          "patches",
+          "placeholders"
+        ],
         "properties":{
           "chainDependencies":{
             "type":"boolean",
@@ -82,6 +110,11 @@
             "items":{
               "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_AlveolusDependency",
               "type":"object",
+              "required":[
+                "name",
+                "location",
+                "includeIf"
+              ],
               "properties":{
                 "includeIf":{
                   "$ref":"#/definitions/io_yupiik_bundlebee_core_descriptor_Manifest_Conditions",
@@ -109,6 +142,17 @@
             "items":{
               "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_Descriptor",
               "type":"object",
+              "required":[
+                "type",
+                "name",
+                "location",
+                "helm",
+                "await",
+                "awaitOnDelete",
+                "awaitConditions",
+                "interpolate",
+                "includeIf"
+              ],
               "properties":{
                 "await":{
                   "type":"boolean",
@@ -122,6 +166,11 @@
                   "items":{
                     "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_AwaitConditions",
                     "type":"object",
+                    "required":[
+                      "operator",
+                      "conditions",
+                      "command"
+                    ],
                     "properties":{
                       "command":{
                         "type":"string",
@@ -135,6 +184,14 @@
                         "items":{
                           "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_AwaitCondition",
                           "type":"object",
+                          "required":[
+                            "type",
+                            "pointer",
+                            "operatorType",
+                            "conditionType",
+                            "value",
+                            "failMessage"
+                          ],
                           "properties":{
                             "conditionType":{
                               "type":"string",
@@ -179,9 +236,12 @@
                               "nullable":true
                             },
                             "value":{
-                              "type":"string",
+                              "type":"object",
                               "title":"AwaitCondition.value",
-                              "description":"When condition type is `JSON_POINTER` and `operatorType` needs a value (`EQUALS` for example), the related value. It can be `Active` if you test namespace `/status/phase` for example. When condition type is `STATUS_CONDITION` it is the expected status."
+                              "description":"When condition type is `JSON_POINTER` and `operatorType` needs a value (`EQUALS` for example), the related value. It can be `Active` if you test namespace `/status/phase` for example. When condition type is `STATUS_CONDITION` it is the expected status.",
+                              "properties":{
+
+                              }
                             }
                           }
                         }
@@ -205,11 +265,71 @@
                   "title":"Descriptor.awaitOnDelete",
                   "description":"On delete we rarely want to check the resource exists before but in these rare case you can set this toggle to `true`."
                 },
+                "helm":{
+                  "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_HelmConfig",
+                  "type":"object",
+                  "title":"Descriptor.helm",
+                  "description":"Helm chart configuration. Only used when `type` is `helm`. Points to a local Helm chart directory path. See xref:helm.adoc[Helm Support] for details.",
+                  "required":[
+                    "chart",
+                    "releaseName",
+                    "releaseNamespace",
+                    "username",
+                    "password",
+                    "resolveDependencies",
+                    "ignoredDescriptors"
+                  ],
+                  "properties":{
+                    "chart":{
+                      "type":"string",
+                      "title":"HelmConfig.chart",
+                      "description":"Path or URI to the Helm chart. Can be a local path, http/https URI to a tgz, or oci:// URI."
+                    },
+                    "ignoredDescriptors":{
+                      "type":"array",
+                      "title":"HelmConfig.ignoredDescriptors",
+                      "description":"List of template relative paths to ignore (e.g. NOTES.txt).",
+                      "items":{
+                        "type":"string"
+                      }
+                    },
+                    "password":{
+                      "type":"string",
+                      "title":"HelmConfig.password",
+                      "description":"Password for remote chart authentication. Can start with maven:xxxx to use Maven server credentials."
+                    },
+                    "releaseName":{
+                      "type":"string",
+                      "title":"HelmConfig.releaseName",
+                      "description":"Release name for the Helm context. Defaults to the alveolus name if not set."
+                    },
+                    "releaseNamespace":{
+                      "type":"string",
+                      "title":"HelmConfig.releaseNamespace",
+                      "description":"Release namespace for the Helm context. Defaults to the current kubernetes namespace."
+                    },
+                    "resolveDependencies":{
+                      "type":"boolean",
+                      "title":"HelmConfig.resolveDependencies",
+                      "description":"Whether to resolve Chart.yaml dependencies. Defaults to true.",
+                      "nullable":true
+                    },
+                    "username":{
+                      "type":"string",
+                      "title":"HelmConfig.username",
+                      "description":"Username for remote chart authentication. Password can use maven:serverId syntax."
+                    }
+                  }
+                },
                 "includeIf":{
                   "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_Conditions",
                   "type":"object",
                   "title":"Descriptor.includeIf",
                   "description":"Conditions to include this descriptor.",
+                  "required":[
+                    "operator",
+                    "conditions"
+                  ],
                   "properties":{
                     "conditions":{
                       "type":"array",
@@ -218,6 +338,12 @@
                       "items":{
                         "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_Condition",
                         "type":"object",
+                        "required":[
+                          "type",
+                          "negate",
+                          "key",
+                          "value"
+                        ],
                         "properties":{
                           "key":{
                             "type":"string",
@@ -280,7 +406,7 @@
                 "type":{
                   "type":"string",
                   "title":"Descriptor.type",
-                  "description":"Type of this descriptor. For now only `kubernetes` is supported. It also defines in which folder under `bundlebee` the descriptor(s) are looked for from its name."
+                  "description":"Type of this descriptor. For now only `kubernetes` and `helm` are supported. It also defines in which folder under `bundlebee` the descriptor(s) are looked for from its name. For `helm`, see xref:helm.adoc[Helm Support]."
                 }
               }
             }
@@ -292,6 +418,10 @@
             "items":{
               "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_DescriptorRef",
               "type":"object",
+              "required":[
+                "name",
+                "location"
+              ],
               "properties":{
                 "location":{
                   "type":"string",
@@ -324,6 +454,12 @@
             "items":{
               "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_Patch",
               "type":"object",
+              "required":[
+                "includeIf",
+                "descriptorName",
+                "interpolate",
+                "patch"
+              ],
               "properties":{
                 "descriptorName":{
                   "type":"string",
@@ -378,6 +514,9 @@
       "items":{
         "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_IgnoredLintingRule",
         "type":"object",
+        "required":[
+          "name"
+        ],
         "properties":{
           "name":{
             "type":"string",
@@ -400,6 +539,9 @@
       "items":{
         "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_ManifestReference",
         "type":"object",
+        "required":[
+          "path"
+        ],
         "properties":{
           "path":{
             "type":"string",
@@ -416,6 +558,11 @@
       "items":{
         "$id":"io_yupiik_bundlebee_core_descriptor_Manifest_Requirement",
         "type":"object",
+        "required":[
+          "minBundlebeeVersion",
+          "maxBundlebeeVersion",
+          "forbiddenVersions"
+        ],
         "properties":{
           "forbiddenVersions":{
             "type":"array",
