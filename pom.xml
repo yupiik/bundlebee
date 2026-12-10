@@ -21,7 +21,7 @@
 
   <groupId>io.yupiik</groupId>
   <artifactId>bundlebee</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>BundleBee</name>
   <description>A light Kubernetes package manager inheriting from Apache Maven infrastructure.</description>
@@ -74,7 +74,7 @@
   <scm>
     <connection>scm:git:https://github.com/yupiik/bundlebee.git</connection>
     <developerConnection>scm:git:https://github.com/yupiik/bundlebee.git</developerConnection>
-    <tag>bundlebee-2.0.0</tag>
+    <tag>HEAD</tag>
     <url>https://github.com/yupiik/bundlebee.git</url>
   </scm>
 
@@ -99,7 +99,7 @@
     -->
     <m2.location>${session.repositorySession.localRepository.basedir.absolutePath}</m2.location>
 
-    <project.build.outputTimestamp>2026-12-10T21:04:07Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-12-10T21:05:07Z</project.build.outputTimestamp>
   </properties>
 
   <dependencyManagement>
