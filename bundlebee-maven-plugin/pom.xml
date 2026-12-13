@@ -29,7 +29,7 @@
   <name>BundleBee :: Maven Plugin</name>
 
   <properties>
-    <mvn.version>3.10.2</mvn.version>
+    <mvn.version>3.10.3</mvn.version>
     <mvn-plugin.version>3.16.0</mvn-plugin.version>
     <slf4j.version>2.0.20</slf4j.version>
   </properties>
