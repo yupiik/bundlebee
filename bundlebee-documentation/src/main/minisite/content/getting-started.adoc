@@ -8,7 +8,7 @@
 BundleBee is a light Java package manager for Kubernetes applications.
 This page explains how to get started with it.
 
-The current development line is `2.0.0-SNAPSHOT`, based on released Yupiik Fusion `1.3.0` artifacts.
+The current development line is `2.0.1-SNAPSHOT`, based on released Yupiik Fusion `1.3.1` artifacts.
 BundleBee 2 raises the Java runtime baseline from 11 to 17, replaces CDI/MicroProfile/JSON extension APIs, rejects XML `DOCTYPE` declarations and removes script `lookupByName` support.
 See xref:migration-2.adoc[the migration guide] before upgrading an existing deployment or Java extension from BundleBee 1.
 
@@ -30,7 +30,7 @@ The runtime baseline is Java 17 (Java 11 in BundleBee 1), but the build requires
 Spotless uses Palantir Java Format 2.103.0 consistently in both builds; compiler and Javadoc targets remain Java 17.
 Running BundleBee or using its Maven plugin still requires only Java 17 or newer.
 To test the Java 17 runtime, keep Maven on JDK 21+ and select the Surefire fork with `-Djvm=/path/to/jdk17/bin/java`.
-Fusion `1.3.0` dependencies are resolved from Maven Central; no locally patched Fusion snapshot is required.
+Fusion `1.3.1` dependencies are resolved from Maven Central; no locally patched Fusion snapshot is required.
 
 === Binary
 

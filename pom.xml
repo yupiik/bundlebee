@@ -88,7 +88,7 @@
 
   <properties>
     <asm.version>9.11.1</asm.version>
-    <fusion.version>1.3.0</fusion.version>
+    <fusion.version>1.3.1</fusion.version>
     <junit5.version>6.1.3</junit5.version>
     <arthur.version>1.0.10</arthur.version>
     <yupiik-logging.version>1.0.9</yupiik-logging.version>
